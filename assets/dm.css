@@ -1,0 +1,217 @@
+@font-face{font-family:DM Sans;src:url(fonts/handbook-sans-regular.woff) format("woff");font-display:swap}
+@font-face{font-family:DM Sans;src:url(fonts/handbook-sans-bold.woff) format("woff");font-weight:700;font-display:swap}
+@font-face{font-family:DM Serif;src:url(fonts/handbook-serif-bold.woff) format("woff");font-weight:700;font-display:swap}
+:root{color-scheme:light;--paper:#fdfbf5;--ink:#232820;--quiet:#4c574c;--rule:#c6c3b8;--pine:#254f47;--mist:#e8ede5;--warn:#813b2d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.65 "DM Sans","PingFang TC","Microsoft JhengHei",sans-serif}
+a{color:var(--pine);text-underline-offset:.18em;text-decoration-thickness:.08em}
+a:hover{text-decoration-thickness:.15em}
+button,input,select{font:inherit;color:inherit}
+button,select,input,.action{border:1px solid var(--pine);border-radius:4px;min-height:44px;background:white}
+button,.action{padding:.48em .8em;background:transparent;text-align:center}
+button:disabled{opacity:.65}
+button[aria-pressed="true"],.primary{background:var(--pine);color:white}
+.action{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+input{width:100%;min-width:0;padding:.48em .65em}
+select{max-width:100%;padding:.3em}
+:focus-visible{outline:3px solid #a75334;outline-offset:3px}
+[hidden]{display:none!important}
+.skip{position:absolute;top:-4em;left:1em;background:white;padding:.6em;z-index:3}
+.skip:focus{top:1em}
+.head{border-bottom:2px solid var(--pine);padding:.85em 1.25em}
+.head-inner,main,footer{max-width:900px;margin:auto}
+.head-inner{display:flex;justify-content:space-between;align-items:center;gap:.35em 1em;flex-wrap:wrap}
+.head a{font-weight:700;text-decoration:none}
+main{padding:1.35em 1.25em 2.2em}
+h1,h2{font-family:"DM Serif","Noto Serif TC",serif;line-height:1.25}
+h1{font-size:clamp(1.8rem,5vw,2.9rem);margin:.25em 0 .45em}
+h2{font-size:1.42rem;margin:1.25em 0 .55em}
+h3{font-size:1.12rem;line-height:1.48;margin:.1em 0 .25em}
+p{margin:.35em 0 .75em}
+.muted{color:var(--quiet);font-size:.94rem}
+.light-label{color:var(--pine);font-size:.94rem;font-weight:700}
+.back{display:inline-flex;align-items:center;min-height:44px}
+.search{margin:1.35em 0;max-width:40rem}
+label{display:block;font-weight:700;margin-bottom:.32em}
+.fields{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.4em}
+.categories,.product-list,.sellers{list-style:none;margin:0;padding:0}
+.categories>li,.product-list>li{border-top:1px solid var(--rule)}
+.categories>li:last-child,.product-list>li:last-child{border-bottom:1px solid var(--rule)}
+.category-link{display:block;text-decoration:none;padding:.8em 0}
+.category-link strong,.product-link strong{display:block;color:var(--ink);font-size:1.15rem}
+.category-link:hover strong,.product-link:hover strong{text-decoration:underline}
+.tags,.actions,.filters{display:flex;gap:.45em;align-items:center;flex-wrap:wrap}
+.filters{margin:.7em 0}
+.filters label{margin:0}
+.catalog-row{padding:.85em 0;display:grid;grid-template-columns:1fr auto;gap:.3em .65em;align-items:center}
+.product-link{min-width:0;display:block;text-decoration:none;padding:.12em 0}
+.product-link strong,.spec,.compare th,.compare td{overflow-wrap:anywhere}
+.product-link .muted{display:block}
+.line-link{display:inline-flex;align-items:center;min-height:44px}
+.spec{margin:.8em 0 1.2em;font-variant-numeric:tabular-nums}
+.spec>div{display:grid;grid-template-columns:minmax(5.5em,.7fr) minmax(0,1.5fr);gap:.6em;border-top:1px solid var(--rule);padding:.5em 0}
+.spec>div:last-child{border-bottom:1px solid var(--rule)}
+.spec dd{margin:0;text-align:right;font-weight:700}
+.product-source{display:block;margin:.9em 0}
+.callout{margin:1em 0;background:var(--mist);padding:.85em 1em;border-left:3px solid var(--pine)}
+.callout h2{margin:0 0 .45em}
+.sellers>li{padding:.5em 0;border-top:1px solid var(--rule)}
+.sellers a{display:inline-flex;align-items:center;min-height:44px}
+.tray{position:sticky;bottom:0;background:var(--mist);border-top:1px solid var(--pine);padding:.6em .75em;z-index:1;margin:1em 0;display:flex;align-items:center;justify-content:space-between;gap:.6em;flex-wrap:wrap}
+.compare{width:100%;table-layout:fixed;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.compare caption{text-align:left;padding:0 0 .6em;color:var(--quiet)}
+.compare th,.compare td{text-align:left;vertical-align:top;padding:.58em .4em;border-bottom:1px solid var(--rule)}
+.compare thead{background:var(--mist)}
+.compare th:first-child{width:24%}
+footer{padding:1em 1.25em 2em;border-top:1px solid var(--rule)}
+footer .actions{gap:.45em 1em}
+@media(max-width:400px){main,footer,.head{padding-left:1em;padding-right:1em}.catalog-row{grid-template-columns:1fr}.catalog-row button{justify-self:start}.compare th,.compare td{padding:.45em .24em}.compare th:first-child{width:25%}}
+
+.dm-evidence-menu{margin:0 0 1em}
+
+.dm-quick{margin:0 0 1em;padding:.65em 0;border-top:1px solid var(--rule)}
+.dm-quick .muted{margin:.5em 0 0}
+
+.dm-quick details{margin:.65em 0}
+.dm-quick summary{min-height:44px;padding:.6em 0;cursor:pointer;font-weight:700}
+.dm-quick details .actions .muted{padding:.35em .45em}
+
+/* v46: consistent source placement and plain-language links. */
+.head a {display:inline-flex;align-items:center;min-height:44px}
+.head .head-official{text-decoration:underline}
+#dm-official h2{margin-top:0}
+.official-links-dm,.source-links{display:flex;flex-wrap:wrap;column-gap:1.15em;row-gap:0}
+.official-links-dm>a{display:inline-flex;align-items:center;min-height:44px}
+.official-links-dm{margin-bottom:.65em}
+.product-source{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:.5em 0;margin:.75em 0}
+.product-source h2{font-family:inherit;font-size:1rem;margin:0 0 .1em}
+.product-source summary{min-height:44px;padding:.55em 0;cursor:pointer;color:var(--pine)}
+.product-source .muted{margin:0 0 .2em}
+.product-jump{display:flex;align-items:center;gap:.5em 1em;flex-wrap:wrap;margin:0 0 .85em}
+#stores-heading,#dm-official{scroll-margin-top:1rem}
+@media(max-width:480px){
+ .source-links,.official-links-dm{display:grid;grid-template-columns:minmax(0,1fr)}
+ .source-links a,.official-links-dm a{overflow-wrap:anywhere}
+ .spec dd{text-align:left}
+}
+
+.service-routes {border-top:1px solid var(--line,#c7d1ca);padding-block:1rem;margin-block:1rem}
+.service-routes details {margin:.5rem 0}
+.service-routes summary {min-height:44px;padding:.55rem .5rem;cursor:pointer}
+.service-routes a {overflow-wrap:anywhere}
+.service-actions {margin:.35rem 0 .7rem}
+.service-note {margin-top:1rem}
+
+/* v62：沿用臺東縣輔具資源中心官網（taitung-at.org）的配色、字級與卡片樣式。 */
+:root{--paper:#fff8e9;--ink:#4b2b20;--quiet:#74584c;--rule:#eedfca;--pine:#c2410c;--mist:#fff0e3;--warn:#9a3412;--orange:#f26522;--text-orange:#b83d0c;--blue:#17629b;--blue-soft:#e5f2fb;--cream:#fff0cf;--card:#fff;--shadow:0 7px 20px #6341231a;--nav-h:68px}
+body{background:radial-gradient(circle at 8% 2%,#ffbf572e,transparent 320px),radial-gradient(circle at 96% 28%,#2679b914,transparent 300px),var(--paper);font:1.1875rem/1.7 "DM Sans","Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;padding-bottom:calc(var(--nav-h) + 12px)}
+a{color:var(--text-orange)}
+h1,h2{font-family:inherit;font-weight:700;letter-spacing:.01em}
+h1{font-size:clamp(1.9rem,7vw,2.6rem);line-height:1.25;margin:.2em 0 .3em}
+h2{font-size:1.4rem}
+:focus-visible{outline:3px solid #005fcc;outline-offset:3px}
+button,select,input,.action{border:2px solid var(--rule);border-radius:12px;min-height:48px}
+button,.action{font-weight:700;color:var(--text-orange);border-color:var(--pine);background:#fff;padding:.45em 1em}
+button[aria-pressed="true"],.primary,.action.primary,[data-dm-share]{background:var(--pine);border-color:var(--pine);color:#fff}
+input{background:#fffaf1;border-color:#ebd8bb}
+.head{border:0;padding:12px 12px 0;position:sticky;top:0;z-index:5}
+.head-inner{background:#fffffff2;border-radius:18px;box-shadow:0 10px 32px #5f3d1e1a;padding:8px 14px;max-width:1000px}
+.head a{color:var(--ink)}
+.head a:first-child{font-size:1.15rem;gap:.5em}
+.head a:first-child::before{content:"";width:38px;height:38px;border-radius:50%;background:var(--orange) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='10' cy='4' r='2'/%3E%3Cpath d='M10 7v6h5l3 5M7.5 10.5a6 6 0 1 0 7.5 7.5'/%3E%3C/svg%3E") center/22px no-repeat;flex-shrink:0}
+.head .head-official{text-decoration:none;font-size:1rem;color:var(--text-orange)}
+main{max-width:1000px}
+.muted{color:var(--quiet);font-size:1rem}
+.light-label{color:var(--blue);font-size:.95rem;letter-spacing:.08em}
+.back{font-weight:700;font-size:1.05rem}
+.back::before{content:"‹";margin-right:.35em;font-size:1.3em;line-height:1}
+/* 種類清單：白底圓角卡片 */
+.categories{display:grid;gap:10px}
+.categories>li,.categories>li:last-child{border:0}
+.category-link{display:flex;align-items:center;gap:12px;min-height:76px;padding:12px 14px;background:var(--card);border:2px solid var(--rule);border-radius:18px;box-shadow:var(--shadow)}
+.category-link .dm-ico{width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0;background:#fff0e3;color:#c2410c}
+.category-link .dm-ico svg{width:26px;height:26px}
+.category-link .dm-cat-text{flex:1;min-width:0;line-height:1.45}
+.category-link .muted{display:block;font-size:.95rem}
+.category-link::after{content:"›";color:var(--text-orange);font-weight:700;font-size:1.5rem}
+/* 搜尋 */
+.search{margin:.6em 0 0;max-width:none}
+.search label{font-size:1rem}
+.fields input{height:52px}
+/* 類別頁：篩選收進一個按鈕 */
+.dm-cat-top .muted{margin:.1em 0 .4em}
+.dm-filter{margin:.8em 0 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:.6em 0}
+.dm-filter>summary{display:inline-flex;align-items:center;gap:.4em;min-height:48px;padding:0 1.1em;border-radius:24px;background:var(--pine);color:#fff;font-weight:700;cursor:pointer;list-style:none}
+.dm-filter>summary::-webkit-details-marker{display:none}
+.dm-filter>summary::before{content:"";width:18px;height:18px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round'%3E%3Cpath d='M4 6h16M7 12h10M10 18h4'/%3E%3C/svg%3E") center/contain no-repeat}
+.dm-filter[open]>summary{margin-bottom:.6em}
+.dm-filter-row{display:flex;align-items:center;gap:.4em 1em;flex-wrap:wrap}
+.dm-filter-body{background:var(--card);border:2px solid var(--rule);border-radius:18px;padding:.4em 1em .8em}
+.dm-filter-body .dm-quick{border-top:0}
+.dm-quick .actions a,.dm-quick .actions button{border-radius:22px}
+.dm-quick .actions a{display:inline-flex;align-items:center;min-height:44px;padding:0 .9em;border:2px solid var(--rule);border-radius:22px;background:#fff;color:var(--ink);text-decoration:none;font-size:1rem}
+.dm-quick .actions a[aria-current],.dm-quick .actions a[aria-pressed="true"]{background:var(--pine);border-color:var(--pine);color:#fff}
+/* 款式卡片 */
+.product-list{display:grid;gap:12px;margin-top:.4em}
+.product-list>li,.product-list>li:last-child{border:0}
+.catalog-row{background:var(--card);border:2px solid var(--rule);border-radius:18px;padding:14px 16px;box-shadow:var(--shadow);grid-template-columns:1fr}
+.catalog-row .product-link strong{font-size:1.2rem;line-height:1.45;margin:.1em 0 .25em}
+.catalog-row .product-link .muted{font-size:.98rem}
+.catalog-row button{justify-self:start}
+/* 產品頁 */
+.dm-product-actions{display:flex;gap:8px;flex-wrap:wrap;margin:.6em 0 .2em}
+.dm-product-actions>button{flex:1 1 9em}
+.dm-ask{margin:1em 0;padding:16px;background:var(--card);border-radius:21px;border-top:5px solid var(--orange);box-shadow:var(--shadow)}
+.dm-ask h2{margin:0 0 .3em;font-size:1.3rem}
+.dm-ask .action{width:100%;margin:.3em 0}
+.dm-ask .line-link{margin-right:1em}
+.spec>div{border-top:1px dashed var(--rule)}
+.spec>div:last-child{border-bottom:1px dashed var(--rule)}
+.spec dt{color:var(--quiet)}
+.product-source{background:var(--blue-soft);border:0;border-radius:18px;padding:.8em 1em}
+.product-source h2,.product-source a,.product-source summary{color:var(--blue)}
+.callout{background:var(--card);border:2px solid var(--rule);border-left:2px solid var(--rule);border-radius:18px;padding:1em}
+section[aria-labelledby$="subsidy"]{background:var(--card);border:2px solid var(--rule);border-radius:18px;padding:.4em 1em .8em;margin:1em 0}
+.calc-link{background:#fff0d6;border:1px solid #efd1a4;border-radius:14px;padding:.9em 1em;font-weight:700}
+.calc-link .line-link{display:flex;justify-content:center;margin-top:.5em;min-height:52px;border-radius:12px;background:var(--pine);color:#fff;text-decoration:none}
+.tray{bottom:var(--nav-h);background:#fffdf9;border:2px solid var(--rule);border-radius:16px;box-shadow:var(--shadow)}
+.compare thead{background:var(--cream)}
+/* 頁尾：深咖啡底 */
+footer{max-width:none;margin-top:2em;background:var(--ink);color:#fff;border:0;border-radius:24px 24px 0 0;padding:1.4em 1.25em 1.6em}
+footer>*{max-width:1000px;margin-left:auto;margin-right:auto}
+footer a{color:#ffe3c3}
+footer h2{color:#fff}
+/* 手機底部選單 */
+.dm-bottom-nav{position:fixed;left:0;right:0;bottom:0;z-index:6;background:#fffdf9f7;border-top:1px solid var(--rule);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:4px 4px calc(6px + env(safe-area-inset-bottom))}
+.dm-bottom-nav a{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:56px;border-radius:12px;color:var(--ink);font-size:.875rem;font-weight:700;text-decoration:none;line-height:1.3;text-align:center}
+.dm-bottom-nav a[aria-current]{background:#fff0e3}
+.dm-bottom-nav svg{width:22px;height:22px;stroke:#c2410c}
+@media(min-width:900px){.dm-bottom-nav{left:50%;right:auto;transform:translateX(-50%);width:560px;bottom:12px;border:1px solid var(--rule);border-radius:18px;box-shadow:var(--shadow)}}
+@media(max-width:400px){.head .head-official{font-size:1rem}}
+/* v62：畫面很矮（例如手機橫放或放大 200%）時，底部導覽不固定，避免擋住內容。 */
+@media (max-height:520px){.dm-bottom-nav{position:static;border-radius:18px;margin:0 8px 8px}body{padding-bottom:0}.tray{bottom:0}}
+/* ===== v63：照版面檢查報告修正 ===== */
+/* 字體大小：和首頁共用同一個設定 */
+.head-inner{align-items:center}
+.head-short{display:none}
+.font-ctl{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-left:auto}
+.font-ctl span{color:var(--quiet);font-size:1rem}
+.fbtn{min-height:48px;min-width:48px;padding:.2em .7em;font-size:1rem;border-radius:12px}
+@media(max-width:899px){.font-ctl{margin-left:0;width:100%;padding:2px 0 4px}}
+/* 手機：頁首不固定，底部導覽已提供常用功能，內容不被上方擋住 */
+@media(max-width:599px){.head{position:static}}
+@media(max-width:400px){.head-long{display:none}.head-short{display:inline}}
+/* 鍵盤或跳轉時，目前位置不會被頁首或底部導覽擋住 */
+html{scroll-padding-top:110px;scroll-padding-bottom:calc(var(--nav-h) + 20px)}
+@media(max-width:599px){html{scroll-padding-top:16px}}
+@media(max-height:520px){.head{position:static}html{scroll-padding-top:16px;scroll-padding-bottom:16px}}
+/* 放大或很窄的畫面：搜尋框和按鈕上下排，提示字不被切 */
+@media(max-width:300px){.fields{grid-template-columns:minmax(0,1fr)}.fields button{width:100%}}
+/* 篩選面板最後的「看結果」 */
+.dm-filter-done{display:flex;width:100%;justify-content:center;margin:.8em 0 .2em;min-height:52px;background:var(--pine);border-color:var(--pine);color:#fff}
+/* 字至少 16px */
+.dm-bottom-nav a{font-size:1rem}
+.light-label{font-size:1rem}
+.category-link .muted,.catalog-row .product-link .muted{font-size:1rem}
+/* 放大 200%：底部導覽改成兩排，每格夠寬 */
+@media(max-width:300px){.dm-bottom-nav{grid-template-columns:repeat(2,minmax(0,1fr))}}
