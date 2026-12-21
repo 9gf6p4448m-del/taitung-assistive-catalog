@@ -868,7 +868,7 @@ window.AT_CATEGORIES.wheelchair = {
       "unk": false,
       "license": "",
       "warranty": "",
-      "notes": "座叉可左右收折（收合總寬 310/330 mm），車重 13.3/13.5 kg（官網定價 NT$ 31,800 起）"
+      "notes": "座叉可左右收折（收合總寬 310/330 mm），車重 13.3/13.5 kg"
     },
     {
       "id": "康揚::KM-AT20",
@@ -906,7 +906,7 @@ window.AT_CATEGORIES.wheelchair = {
       "unk": false,
       "license": "",
       "warranty": "",
-      "notes": "座叉式收合骨架、單件最重 8.5 kg、最大載重 100 kg（官網定價 NT$ 31,800 起）"
+      "notes": "座叉式收合骨架、單件最重 8.5 kg、最大載重 100 kg"
     },
     {
       "id": "康揚::KM-8520",
@@ -1076,7 +1076,7 @@ window.AT_CATEGORIES.wheelchair = {
       "unk": false,
       "license": "",
       "warranty": "",
-      "notes": "官方手冊確認為無座叉剛性車架（不可左右收折，改為靠背前折＋快拆後輪），載重 100 kg（官網定價 NT$ 31,800 起）"
+      "notes": "官方手冊確認為無座叉剛性車架（不可左右收折，改為靠背前折＋快拆後輪），載重 100 kg"
     },
     {
       "id": "康揚::舒弧105 B款",
@@ -5585,7 +5585,7 @@ window.AT_CATEGORIES.wheelchair = {
       "brand": "大友 TiLite／Küschall",
       "type": "手動輪椅",
       "name": "TiLite AERO Z（鋁合金單管固定式）",
-      "summary": "剛性一體成型鋁合金單管固定式車架（不可左右收折，可選折疊背靠），官網標售價 NT$ 109,800 起。",
+      "summary": "剛性一體成型鋁合金單管固定式車架（不可左右收折，可選折疊背靠）。",
       "feats": [
         "高活動型"
       ],
@@ -5621,7 +5621,7 @@ window.AT_CATEGORIES.wheelchair = {
       "brand": "大友 TiLite／Küschall",
       "type": "手動輪椅",
       "name": "TiLite ZRA（鈦合金單管固定式）",
-      "summary": "剛性一體成型鈦合金單管固定式車架（不可左右收折，可選折疊背靠），官網標售價 NT$ 168,000 起。",
+      "summary": "剛性一體成型鈦合金單管固定式車架（不可左右收折，可選折疊背靠）。",
       "feats": [
         "高活動型"
       ],
@@ -5657,7 +5657,7 @@ window.AT_CATEGORIES.wheelchair = {
       "brand": "大友 TiLite／Küschall",
       "type": "手動輪椅",
       "name": "TiLite ZR（鈦合金單管固定式）",
-      "summary": "全訂製鈦合金單管固定式車架（不可左右收折，可選折疊或固定背靠），官網標售價 NT$ 188,000 起。",
+      "summary": "全訂製鈦合金單管固定式車架（不可左右收折，可選折疊或固定背靠）。",
       "feats": [
         "高活動型"
       ],
@@ -5693,7 +5693,7 @@ window.AT_CATEGORIES.wheelchair = {
       "brand": "大友 TiLite／Küschall",
       "type": "手動輪椅",
       "name": "TiLite Aero T（鋁合金雙管固定式）",
-      "summary": "剛性一體鋁合金雙管固定式車架（不可左右收折），穩定度高，官網標售價 NT$ 119,800 起。",
+      "summary": "剛性一體鋁合金雙管固定式車架（不可左右收折），穩定度高。",
       "feats": [
         "高活動型"
       ],
@@ -5729,7 +5729,7 @@ window.AT_CATEGORIES.wheelchair = {
       "brand": "大友 TiLite／Küschall",
       "type": "手動輪椅",
       "name": "TiLite TRA（鈦合金雙管固定式）",
-      "summary": "剛性一體鈦合金雙管固定式車架（不可左右收折），官網標售價 NT$ 178,000 起。",
+      "summary": "剛性一體鈦合金雙管固定式車架（不可左右收折）。",
       "feats": [
         "高活動型"
       ],
@@ -5765,7 +5765,7 @@ window.AT_CATEGORIES.wheelchair = {
       "brand": "大友 TiLite／Küschall",
       "type": "手動輪椅",
       "name": "TiLite TR（鈦合金雙管固定式）",
-      "summary": "全訂製雙管鈦合金固定式車架（不可左右收折，可選折疊／固定背靠），官網標售價 NT$ 198,000 起。",
+      "summary": "全訂製雙管鈦合金固定式車架（不可左右收折，可選折疊／固定背靠）。",
       "feats": [
         "高活動型"
       ],
@@ -5801,7 +5801,7 @@ window.AT_CATEGORIES.wheelchair = {
       "brand": "大友 TiLite／Küschall",
       "type": "手動輪椅",
       "name": "TiLite Aero X（鋁合金雙管可收折式）",
-      "summary": "可調式交叉雙管收折車架（可左右折疊），兼顧高活動操控與收合，官網標售價 NT$ 99,800 起。",
+      "summary": "可調式交叉雙管收折車架（可左右折疊），兼顧高活動操控與收合。",
       "feats": [
         "高活動型",
         "可收折"
@@ -5839,7 +5839,7 @@ window.AT_CATEGORIES.wheelchair = {
       "brand": "大友 TiLite／Küschall",
       "type": "手動輪椅",
       "name": "TiLite 2GX（鈦合金雙管可收折式）",
-      "summary": "鈦合金側向折疊高活動輪椅（可左右折疊縮小寬度），官網標售價 NT$ 168,000 起。",
+      "summary": "鈦合金側向折疊高活動輪椅（可左右折疊縮小寬度）。",
       "feats": [
         "高活動型",
         "可收折"
@@ -5877,7 +5877,7 @@ window.AT_CATEGORIES.wheelchair = {
       "brand": "大友 TiLite／Küschall",
       "type": "手動輪椅",
       "name": "Küschall Champion（折疊式高活動輪椅）",
-      "summary": "歐系經典折疊式高活動輪椅（整車約 9.2 kg，可選配 SK 摺疊機構），官網標售價 NT$ 158,000 起。",
+      "summary": "歐系經典折疊式高活動輪椅（整車約 9.2 kg，可選配 SK 摺疊機構）。",
       "feats": [
         "高活動型",
         "可收折"
@@ -6206,7 +6206,7 @@ window.AT_CATEGORIES.wheelchair = {
       "unk": true,
       "license": "衛署醫器製壹字第000936號",
       "warranty": "官網未標示保固年限",
-      "notes": "官網標建議售價 NT$ 27,300–43,420（未標身障高活動項次，僅標行動力等級）"
+      "notes": "未標身障高活動項次，僅標行動力等級"
     },
     {
       "id": "光星 NOVA::AS(01) 調整活動型手動輪椅",
@@ -6244,7 +6244,7 @@ window.AT_CATEGORIES.wheelchair = {
       "unk": true,
       "license": "衛署醫器製壹字第000936號",
       "warranty": "官網未標示保固年限",
-      "notes": "官網標建議售價 NT$ 28,600–45,420（未標身障高活動項次）"
+      "notes": "未標身障高活動項次"
     },
     {
       "id": "維順 Heartway::HW5 主動式高活動手動輪椅",

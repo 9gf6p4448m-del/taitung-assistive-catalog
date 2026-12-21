@@ -308,25 +308,25 @@ function subsidyRank(k,p){
  if(k==='smart'){const keys=Object.keys(S.classes),hits=(p.codes||[]).map(c=>keys.indexOf(c)).filter(i=>i>=0);return hits.length?Math.min(...hits):keys.length;}
  const i=subsidyIds.findIndex(id=>matchCode(k,p,id));return i<0?subsidyIds.length:i;
 }
-// 同一補助項目內各品牌輪流排：每家先排一款，再排下一輪；每輪的品牌依筆畫，同品牌內依型號。
-function rotateBrands(group){
+// v68：同一補助項目內各品牌輪流排：每家先排一款，再排下一輪；每輪的品牌依筆畫（中文品牌依筆畫，英文品牌排在後面），同品牌內依型號。不依廠商排前後。
+function brandSort(group){
  const by=new Map();
  group.slice().sort((a,b)=>brandOrder(a.x.p.brand||'',b.x.p.brand||'')||brandOrder(dmName(a.x.p),dmName(b.x.p))||a.i-b.i).forEach(g=>{const b=g.x.p.brand||'';if(!by.has(b))by.set(b,[]);by.get(b).push(g);});
  const lists=[...by.values()],out=[];
  for(let n=0;out.length<group.length;n++)lists.forEach(l=>{if(l[n])out.push(l[n]);});
  return out;
 }
-// 有選補助按鈕時才依補助項目分段；沒選時所有品牌從第一款就輪流排。
-const subsidyPicked=!!(policy||powerType||powerPart||smartCode);
 // v59：還不能確定補助項目（逐款核對不是「確認」）的款式排在同一段的後面。
 const pending=(k,p)=>{const r=window.AT_VERIFY_DEC18?.get(p);return r&&r.s!=='確認'?1:0;};
-function tiered(rows){return [0,1].flatMap(t=>rotateBrands(rows.filter(g=>pending(g.x.k,g.x.p)===t)));}
+// v69：有選上方補助按鈕時才依補助項目分段；沒選時所有品牌從第一款就輪流排（每輪依筆畫），還不能確定補助項目的款式排在後面。
+const subsidyPicked=!!(policy||powerType||powerPart||smartCode);
+function tiered(rows){return [0,1].flatMap(t=>brandSort(rows.filter(g=>pending(g.x.k,g.x.p)===t)));}
 function subsidySort(rows){
  const groups=new Map();
  rows.map((x,i)=>({x,i,r:subsidyRank(x.k,x.p)*2+pending(x.k,x.p)})).forEach(g=>{if(!groups.has(g.r))groups.set(g.r,[]);groups.get(g.r).push(g);});
- return [...groups.keys()].sort((a,b)=>a-b).flatMap(r=>rotateBrands(groups.get(r))).map(({x})=>x);
+ return [...groups.keys()].sort((a,b)=>a-b).flatMap(r=>brandSort(groups.get(r))).map(({x})=>x);
 }
-const sortNote=q?'搜尋結果依型號相符的程度排列，不是推薦順序。':!subsidyPicked&&(powerMode||smartMode||subsidyIds.length)?'排序不是推薦，也不代表補助一定通過。各品牌輪流排，還不能確定補助項目的款式排在後面。選了上方的補助項目，會改成依項目分段。':(powerMode||smartMode||subsidyIds.length)?'列表依補助項目排列：'+(powerMode?'先身障基礎型（14），再進階型（15）':smartMode?'依長照輔具類別（EI）的順序':'先長照給付項目，再身障補助項目，順序和上方按鈕相同')+'；同一項目內各品牌輪流排，還沒核到補助項目的款式排在最後。排序不是推薦，也不代表補助一定通過。':'排序不是推薦。各品牌輪流排，還沒查到原廠資料的款式排在後面。';
+const sortNote=q?'搜尋結果依型號相符的程度排列，不是推薦順序。':!subsidyPicked&&(powerMode||smartMode||subsidyIds.length)?'排序不是推薦，也不代表補助一定通過。各品牌輪流排（每輪依品牌名稱筆畫），還不能確定補助項目的款式排在後面。選了上方的補助項目，會改成依項目分段。':(powerMode||smartMode||subsidyIds.length)?'列表依補助項目排列：'+(powerMode?'先身障基礎型（14），再進階型（15）':smartMode?'依長照輔具類別（EI）的順序':'先長照給付項目，再身障補助項目，順序和上方按鈕相同')+'；同一項目內各品牌輪流排（每輪依品牌名稱筆畫），還沒核到補助項目的款式排在最後。排序不是推薦，也不代表補助一定通過。':'排序不是推薦。各品牌輪流排（每輪依品牌名稱筆畫），還沒查到原廠資料的款式排在後面。';
 function list(){
  const found=candidates().filter(({k,p})=>!feat||DM.features(k,p).includes(feat));
  const results=q?found:subsidyPicked?subsidySort(found):tiered(found.map((x,i)=>({x,i}))).map(({x})=>x);
@@ -390,13 +390,13 @@ function sourceLinks(k,p){
   }
  });
  const aLink=a=>'<a class="line-link" href="'+esc(a.url)+'">'+esc(a.label)+'</a>';
- if(!brand.length&&!gov.length&&!other.length)return '<p class="muted">本站未收錄可核對的同型號來源。</p>';
+ if(!brand.length&&!gov.length&&!other.length)return '<p class="muted">本站未收錄可核對的同型號來源。本型錄不列價格，價格請見原廠網站。</p>';
  const primary=[brand.find(a=>a.label==='看原廠產品頁')||brand[0],gov[0]].filter(Boolean);
  const secondary=[...brand,...gov,...other].filter(a=>!primary.includes(a));
  return '<section class="product-source" aria-labelledby="dm-source-heading"><h2 id="dm-source-heading">產品資料來源</h2>'+
  (primary.length?'<div class="source-links">'+primary.map(aLink).join('')+'</div>':'')+
  (secondary.length?(primary.length?'<details><summary>看其他來源與型錄</summary><div class="source-links">'+secondary.map(aLink).join('')+'</div></details>':'<div class="source-links">'+secondary.map(aLink).join('')+'</div>'):'')+
- (gov.length?'<p class="muted">政府登錄是查資料，不是個人補助核定。</p>':'<p class="muted">本站還沒連到這個型號在衛福部的產品登錄，不代表沒有登錄。可到<a href="https://newrepat.sfaa.gov.tw/">衛福部輔具資源入口網</a>用型號自己查。</p>')+'</section>';
+ '<p class="muted price-note">本型錄不列價格，價格請見原廠網站。</p>'+(gov.length?'<p class="muted">政府登錄是查資料，不是個人補助核定。</p>':'<p class="muted">本站還沒連到這個型號在衛福部的產品登錄，不代表沒有登錄。可到<a href="https://newrepat.sfaa.gov.tw/">衛福部輔具資源入口網</a>用型號自己查。</p>')+'</section>';
 }
 function product(k,p){
  document.title=dmName(p)+'｜'+title;
