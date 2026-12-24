@@ -657,7 +657,7 @@ header details.header-about summary{color:var(--text-orange);font-weight:700;cur
 .font-ctl span{color:var(--mute)}
 .fbtn{border:1.5px solid var(--line);background:#fffaf2;color:var(--ink);border-radius:12px;min-height:48px}
 .fbtn[aria-pressed="true"]{background:#c2410c;border-color:#c2410c;color:#fff}
-.quick-nav{background:#fffdf9f2;border-bottom:1px solid var(--line);margin-top:8px}
+.quick-nav{background:#fffdf9;border-bottom:1px solid var(--line);margin-top:8px}
 .quick-nav a{color:var(--ink);border:1.5px solid var(--line);background:#fff;border-radius:999px;min-height:48px}
 .quick-nav a:hover{background:var(--main-soft);border-color:var(--orange)}
 .catalog-official{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px 16px;box-shadow:var(--shadow)}
@@ -714,3 +714,5 @@ header h1::before{background:var(--orange) url("data:image/svg+xml,%3Csvg xmlns=
 html{scroll-padding-top:120px}
 /* 畫面很矮（手機橫放、放大 200%）：快速選單不固定 */
 @media(max-height:520px){.quick-nav{position:static}html{scroll-padding-top:16px}}
+/* v74 第三輪：頁尾淺色說明字對比 */
+footer .muted,footer small,footer [class*="note"]{color:#f3dccb}

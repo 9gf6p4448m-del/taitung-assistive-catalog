@@ -48,7 +48,7 @@
     var e=old.items[p.id],r=get(p);if(!e||!r)return;
     if(p.id.indexOf('JCS-102')>=0)e.wheels='無輪；原廠同號圖為四腳椅';
     if(p.id.indexOf('YH121-4')>=0)e.wheels='無輪；原廠同號圖為四腳椅，未確認腳墊止滑規格';
-    if(p.id.indexOf('AQUA 介護')>=0)e.locks='原廠列 4 個煞車輪；未確認實品各輪鎖定方式';
+    if(p.id.indexOf('AQUA 介護')>=0)e.locks='原廠列 4 個煞車輪';
     if(p.id.indexOf('AMiGO')>=0)e.locks='原廠列使用者手煞車；可鎖輪數未核實';
     if(e.wheel==='none')e.pelvic='無輪；身障附輪項次不適用';
     e.facts=[r.detail].concat(e.facts||[],r.note?[r.note]:[]);

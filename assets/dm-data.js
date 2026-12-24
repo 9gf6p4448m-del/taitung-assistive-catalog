@@ -99,7 +99,7 @@ function scope(cat,p){if(cat==='scooter')return !!root.AT_DM_SCOOTER.get(p);if(p
 const powerAudit=p=>root.AT_POWER_AUDIT.get(p);
 const powerSpec=p=>root.AT_POWER_COMPARE.get(p);
 const powerFacts=p=>root.AT_POWER_COMPARE.facts(p).map(([k,v])=>[k,v==='本站未核對同配置'?'尚未核對同型號、同配置':v]);
-function hasSpecs(cat,p){if(cat==='scooter')return !!root.AT_DM_SCOOTER.get(p)&&!root.AT_DM_SCOOTER.get(p).regOnly;return cat==='cushion'?!!root.AT_DM_CUSHION.get(p):cat==='mattress'?!!root.AT_DM_MATTRESS.get(p):cat==='power'?!!powerSpec(p)&&!p.govOnly:!!exact[p.id];}
+function hasSpecs(cat,p){if(cat==='scooter')return !!root.AT_DM_SCOOTER.get(p)&&!root.AT_DM_SCOOTER.get(p).regOnly;return cat==='cushion'?!!root.AT_DM_CUSHION.get(p):cat==='mattress'?!!root.AT_DM_MATTRESS.get(p):cat==='power'?!!powerSpec(p)&&!p.govOnly:!!exact[p.id]||!!root.AT_GAP_V74?.filled?.(p);}
 const powerSubsidy=p=>root.AT_DM_POWER_POLICY.subsidy(p);
 function dealer(p){
  const sc=root.AT_DM_SCOOTER.get(p);if(sc)return sc.dealer||null;
@@ -295,7 +295,7 @@ function walkFields(p){
  const f=r.fields;
  return [f[0],f[1],f[2],r.arm||'',f[3]||(r.flags.includes('D')?'後腳下壓止滑；非手煞車':r.k==='none'?'無輪，沒有輪煞可比較':''),f[4]].map((v,i)=>[mobilityLabels[i],v||'尚未核對']);
 }
-function matchesGroup(p,g){return g===mobilityGroup?!!walkReview(p):group(p)===g;}
+function matchesGroup(p,g){return g===mobilityGroup?(!!walkReview(p)||group(p)==='助行器'||group(p)==='帶輪助步車'):group(p)===g;}
 const directoryGroups=['全部','拐杖',mobilityGroup,'步態訓練器'];
 function caneReview(p){return root.AT_DM_CANE_REVIEW?.[p.id]||null;}
 function caneKind(p){return caneReview(p)?.type||caneTypes[p.type]||'';}

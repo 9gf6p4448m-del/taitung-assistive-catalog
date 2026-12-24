@@ -56,7 +56,8 @@
   };
   function brief(p,c){
     var what=type(p),f=(p.dispFeats||[]).slice(0,2).map(function(x){return (c.featPlain&&c.featPlain[x]||x)+(p.optFeats.indexOf(x)>=0?'（選配）':'');});
-    var diff=f.length?'資料列：'+f.join('；'):'來源未列足以比較的附加功能，請核對實際配置。';
+    var gs=window.AT_GAP_V74&&AT_GAP_V74.cs&&AT_GAP_V74.cs(c.key,p),ga=gs&&gs.b==='confirmed'?[['EC04','方便轉移位'],['EC05','可仰躺'],['EC06','整張椅子可後傾']].filter(function(a){return (gs.c||[]).indexOf(a[0])>=0;}).map(function(a){return a[1];}):[];
+    var diff=f.length?'資料列：'+f.join('；'):ga.length?'原廠資料列附加功能：'+ga.join('、')+'。':'附加功能請看下方補助項目對照；沒寫到的請向廠商確認。';
     if(c.key==='hoist'){var basic=(p.dispFeats||[]).filter(function(x){return !/載重|承重|公斤|kg/i.test(x);}).slice(0,2);diff=basic.length?'資料列：'+basic.join('；'):'請逐款核對主機與吊帶配置；不是通用配件。';}
     if(c.key==='mattress'){var fs=functions(p);diff=fs.length?fs.map(function(k){return mattress.find(function(x){return x.k===k;}).t;}).join('；'):'運作方式尚待確認，不從A／B款推定。';}
     if(c.key==='scooter')diff=p.id===foldId?'原廠明列電動摺疊；實際重量與收合尺寸請看規格。':'摺疊資料待確認；中型、大型與可否摺疊是不同資訊。';

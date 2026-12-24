@@ -41,7 +41,7 @@
     ['規格可對照','規格待確認'].forEach(function(key){if(order.indexOf(key)<0)order.push(key);});
     labels['規格可對照']='規格可對照（不是核定）';
     labels['規格待確認']='規格或臺灣版本待確認';
-    labels['未標示']='原來源未標示';
+    labels['未標示']='廠商沒有寫明';
   });
   var media=window.AT_OFFICIAL_MEDIA;
   function mediaFor(cat,pattern,url,label,detail,note){
@@ -69,11 +69,11 @@
     smart:[['登錄用途',null],['通知與連線條件',/通知|連線|網路|警報|定位/]]
   };
   var typedSpecs={
-    '康揚::飛揚825 (AGL)':{url:'https://www.karma.com.tw/featured_item/agl/',fields:{'座寬／座深':'座寬 40 或 45 公分；14 吋輪座深 42、22 吋輪座深 41.5 公分','整車寬／收折':'14 吋輪車寬 60／65 公分、收合寬 28 公分；22 吋輪車寬 61／66 公分、收合寬 26.5 公分（依座寬 40／45）','椅背／座姿調整':'可後掀扶手及可拆腳靠；最大載重 115 公斤'}},
+    '康揚::飛揚825 (AGL)':{url:'https://www.karma.com.tw/featured_item/agl/',fields:{'座寬／座深':'座寬 40 或 45 公分；14 吋輪座深 42、22 吋輪座深 41.5 公分','整車寬／收折':'14 吋輪車寬 60／65 公分、收合寬 28 公分；22 吋輪車寬 61／66 公分、收合寬 26.5 公分（依座寬 40／45）','椅背／座姿調整':'可後掀扶手及可拆腳靠','最大載重':'115 公斤'}},
     '耀宏儀器 YAHO::YH323 日式超低電動病床':{url:'https://www.yao-hong.com.tw/product/775',fields:{'床面升降／高度':'床面 27–61 公分（不含床墊）','背部／腿部調整':'原廠有列背部與腳部抬升；角度以實品手冊核對','整床尺寸／護欄':'外長×寬 212×103 公分；內徑 195×85 公分；旋轉式護欄','停電／備援':'原廠列可裝 9V 電池緊急使用；請核實品是否配備'}},
     '耀宏儀器 YAHO::YH322 耀宏電動病床（3馬達）':{url:'https://www.yao-hong.com.tw/product/750',fields:{'床面升降／高度':'床面 30–60 公分（不含床墊）','背部／腿部調整':'原廠列背部可上升至 80°、腳部至 30°','整床尺寸／護欄':'外長×寬 210×95 公分'}},
-    '康揚::Vicair 專家五 O2 氣墊座（Vicair Adjuster O2）':{url:'https://www.karma.com.tw/featured_item/vicair-adjuster-o2/',fields:{'尺寸／厚度':'原廠列寬×深 18×16 或 16×16 吋；厚 6 或 10 公分','保養／調整':'5 個氣囊區間；清洗方式依手冊'}},
-    '康揚::Vicair 專家九 O2 氣墊座（Vicair VECTOR O2）':{url:'https://www.karma.com.tw/featured_item/vicair-vector-o2/',fields:{'尺寸／厚度':'原廠列寬×深 18×16 或 16×16 吋；厚 6 或 10 公分','保養／調整':'9 個氣囊區間；清洗方式依手冊'}}
+    '康揚::Vicair 專家五 O2 氣墊座（Vicair Adjuster O2）':{url:'https://www.karma.com.tw/featured_item/vicair-adjuster-o2/',fields:{'尺寸／厚度':'原廠列寬×深 18×16 吋（約 46×41 公分）或 16×16 吋（約 41×41 公分）；厚 6 或 10 公分','保養／調整':'5 個氣囊區間；清洗方式依手冊'}},
+    '康揚::Vicair 專家九 O2 氣墊座（Vicair VECTOR O2）':{url:'https://www.karma.com.tw/featured_item/vicair-vector-o2/',fields:{'尺寸／厚度':'原廠列寬×深 18×16 吋（約 46×41 公分）或 16×16 吋（約 41×41 公分）；厚 6 或 10 公分','保養／調整':'9 個氣囊區間；清洗方式依手冊'}}
   };
   function compareFacts(p,c){
     var unknown='資料待確認',e=evidence.get(p);

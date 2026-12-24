@@ -238,7 +238,7 @@ window.AT_DM_MOBILITY_REVIEW={
       "",
       ""
     ],
-    "note": "R1 系列含尺寸與一般／定向／豪華配置，選配與承重不寫成全系列共通；依完整型號看原廠型錄。",
+    "note": "R1 系列有不同尺寸與一般／定向／豪華配置；選配與承重請依完整型號看原廠型錄。",
     "url": "https://www.ghg-medical.com.tw/upload/product/%E5%8A%A9%E8%A1%8C%E5%99%A8/R1/2025_R1_R2_%E7%94%A2%E5%93%81DM.pdf#page=8",
     "label": "看原廠型錄：依完整型號查版本"
   },

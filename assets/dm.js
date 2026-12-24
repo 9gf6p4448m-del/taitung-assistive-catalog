@@ -1,5 +1,9 @@
+/* v74 第五輪：比較列不要被底部導覽蓋住（依導覽實際高度，含 iPhone 底部安全區與放大字） */
+(function(){if(typeof document==='undefined'||typeof document.querySelector!=='function'||typeof getComputedStyle!=='function')return;function fit(){var n=document.querySelector('.dm-bottom-nav');if(!n)return;var fixed=getComputedStyle(n).position==='fixed';var h=fixed?Math.ceil(n.getBoundingClientRect().height)+(innerWidth>=900?20:6):0;if(h)document.documentElement.style.setProperty('--nav-h',h+'px');}
+try{fit();addEventListener('resize',fit);addEventListener('load',fit);}catch(e){}if(window.ResizeObserver){var n=document.querySelector('.dm-bottom-nav');if(n)new ResizeObserver(fit).observe(n);}})();
 (function(){
 'use strict';
+const GAP=window.AT_GAP_V74||{sub:(p,r)=>r,facts:r=>r,code:()=>false,no:()=>false,note:(p,o)=>o,exact:()=>false,summary:(k,p,o)=>o,bucket:()=>''};
 const DM=window.AT_DM,CATS=window.AT_CATEGORIES,L=window.AT_CATALOG_LOOKUP;
 const root=document.getElementById('dm-main'),params=new URLSearchParams(location.search);
 const title='臺東輔具電子型錄';
@@ -88,6 +92,9 @@ function returnTo(k){
 }
 function itemHref(k,p){return link({cat:k,item:p.id,from:cat?'':'search',q,group:catGroup,body:bodyType,feat,evidence:verified,...powerParams(),limit:get('limit')});}
 function dmName(p){if(SC.get(p))return SC.get(p).title;if(U.get(p))return U.get(p).title;if(A.get(p)?.model==='TS-70H')return 'TS-70H 泡棉混合式氣墊床';return T.get(p)?.oldName?T.get(p).model+' '+(T.get(p).model==='TV-120-ST'?'Flyer 移位滑板':'任我行移位滑墊組'):DM.walkReview(p)?.name||p.name;}
+// v74 第十輪：「只看有原廠規格」和清單卡片上的「有原廠規格／有原廠資料」用同一個判斷
+function specOK(k,p){if(k==='scooter'||k==='power')return !!(DM.hasSpecs(k,p)||GAP.filled?.(p));if(k==='walker'){const m=DM.walkReview(p);if(m&&(m.url||m.basis==='family'))return true;}return !!DM.hasSpecs(k,p);}
+function mdl(p){const m=String(p&&p.model||'');return /未列|沒有列|版本另|系列名/.test(m)?((x=>x&&/版本另|系列名/.test(m)?x+'（版本請向廠商確認）':x)(m.replace(/[（(][^）)]*[）)]/g,'').replace(/^(入口網|官方)?(未列|沒有列).*$/,'').trim())):m;}
 function type(p){return String(p.type||'').replace(/[（(][^）)]*[）)]/g,'');}
 function activeKey(){return selectionKey;}
 function comparisonHref(){return link({cat:activeKey(),q,group:catGroup,body:bodyType,feat,evidence:verified,...powerParams(),limit:get('limit'),pick:selected});}
@@ -109,7 +116,7 @@ function directory(){
  return '<h2 id="dm-directory">按輔具種類找</h2><ul class="categories">'+Object.entries(DM.names).map(([k,name])=>'<li><a class="category-link" href="'+esc(link({cat:k}))+'">'+catIcon(k)+'<span class="dm-cat-text"><strong>'+name+'</strong><span class="muted">'+hints[k]+'</span></span></a></li>').join('')+'</ul>';
 }
 function candidates(ignoreGroup=false,ignoreVerified=false,ignoreBody=false,ignorePower=false,ignorePolicy=false,ignoreBath=false,ignoreHoist=false,ignoreTransfer=false,ignoreSmart=false,ignoreBed=false,ignoreAir=false,ignoreCushion=false,ignoreScooter=false){
- return (q?L.search(lookup,q):lookup.filter(x=>!x.old)).map(x=>byId.get(x.id)).filter(x=>x&&(!cat||x.k===cat)&&(ignoreGroup||!catGroup||DM.matchesGroup(x.p,catGroup))&&(ignoreVerified||!verified||DM.hasSpecs(x.k,x.p))&&(ignorePower||!powerMode||matchesPower(x.p,powerType,powerPart))&&(ignorePolicy||!policy||matchCode(x.k,x.p,policy))&&(ignoreBath||!bathMode||B.matchesUse(x.p,bathUse)&&(!bathWheel||B.info(x.p).wheel===bathWheel))&&(ignoreHoist||!hoistMode||hoistMatch(x.p))&&(ignoreTransfer||!transferMode||transferMatch(x.p))&&(ignoreSmart||!smartMode||smartMatch(x.p))&&(ignoreScooter||!scooterMode||SC.matches(x.p,scooterW,scooterH))&&(ignoreCushion||!cushionMode||U.matches(x.p,cushionKind,cushionWidth))&&(ignoreAir||!airMode||A.matches(x.p,airChoice))&&(ignoreBed||!bedMode||CBed.matches(x.p,bedChoice))&&(ignoreBody||!bodyType||(caneMode?DM.caneKind(x.p):mobilityMode?DM.mobilityKind(x.p):DM.wheelType(x.p))===bodyType));
+ return (q?L.search(lookup,q):lookup.filter(x=>!x.old)).map(x=>byId.get(x.id)).filter(x=>x&&(!cat||x.k===cat)&&(ignoreGroup||!catGroup||DM.matchesGroup(x.p,catGroup))&&(ignoreVerified||!verified||specOK(x.k,x.p))&&(ignorePower||!powerMode||matchesPower(x.p,powerType,powerPart))&&(ignorePolicy||!policy||matchAny(x.k,x.p,policy))&&(ignoreBath||!bathMode||B.matchesUse(x.p,bathUse)&&(!bathWheel||B.info(x.p).wheel===bathWheel))&&(ignoreHoist||!hoistMode||hoistMatch(x.p))&&(ignoreTransfer||!transferMode||transferMatch(x.p))&&(ignoreSmart||!smartMode||smartMatch(x.p))&&(ignoreScooter||!scooterMode||SC.matches(x.p,scooterW,scooterH))&&(ignoreCushion||!cushionMode||U.matches(x.p,cushionKind,cushionWidth))&&(ignoreAir||!airMode||A.matches(x.p,airChoice))&&(ignoreBed||!bedMode||CBed.matches(x.p,bedChoice))&&(ignoreBody||!bodyType||(caneMode?DM.caneKind(x.p):mobilityMode?DM.mobilityKind(x.p):DM.wheelType(x.p))===bodyType));
 }
 function hoistMatch(p){
  const kind=H.get(p)?.kind||'';
@@ -124,33 +131,46 @@ function transferMatch(p){
  const x=T.get(p)||{use:[],kind:''};
  return (!transferUse||x.use.includes(transferUse))&&(!transferKind||x.kind===transferKind);
 }
+// v74：電動床附加功能要搭配本體；本體還沒確認的款式，附加項目也不放進已確認篩選
+const bedBody=a=>({l:a.l.includes('EH01')?a.l:[],d:a.d.includes('123')?a.d:[]});
 function matchCode(k,p,id){
- const a=k==='bath'?B.lookup(p):k==='hoist'?H.lookup(p):k==='transfer'?T.lookup(p):k==='bed'?CBed.lookup(p):k==='mattress'?A.lookup(p):k==='cushion'?U.lookup(p):MP.lookup(k,p);return a.l.includes(id)||a.d.includes(id);
+ if(GAP.exact&&GAP.exact(p))return GAP.code(p,id); // v74：補查確認的款式，篩選只用補查對到的項目
+ if(GAP.no(p)&&!GAP.code(p,id))return false; // v74：補查只到部分確認的款式不放進已確認篩選
+ const a=k==='bath'?B.lookup(p):k==='hoist'?H.lookup(p):k==='transfer'?T.lookup(p):k==='bed'?bedBody(CBed.lookup(p)):k==='mattress'?A.lookup(p):k==='cushion'?U.lookup(p):MP.lookup(k,p);return a.l.includes(id)||a.d.includes(id)||GAP.code(p,id);
 }
+// v74 第七輪：選補助項目時也列出「可能符合」的款式（排在已確認後面）
+function matchAny(k,p,id){return matchCode(k,p,id)||!!(GAP.poss&&GAP.poss(k,p,id));}
 function mobilityPolicyMenu(){
  if(!codeChoices)return '';
  const rows=candidates(true,false,true,false,true,bathMode,hoistMode,transferMode,false,bedMode,airMode,cushionMode);
  const option=([id,label])=>{
-  const n=rows.filter(({k,p})=>matchCode(k,p,id)).length;
+  const n0=rows.filter(({k,p})=>matchCode(k,p,id)).length,m=rows.filter(({k,p})=>!matchCode(k,p,id)&&matchAny(k,p,id)).length,n=n0+m;
   const title=label+'（'+id.replace(/^0/,'')+'）';
-  if(bathMode&&id==='169'&&!n)return '<span class="muted">附輪（169）：本站尚未核到任何一款同時有 2 輪可鎖固與骨盆帶，所以這一項不列款數。</span>';
-  return n||policy===id?QuickLink(title+'｜已核到 '+n+' 款',{cat,q,evidence:verified,policy:id,...(bathMode?{use:'',wheel:''}:hoistMode?{kind:'',path:['ED08','57'].includes(id)?'sling':''}:transferMode?{task:'',shape:''}:bedMode?{adjust:''}:airMode?{air:''}:cushionMode?{fill:'',width:''}:{})},policy===id):
-   '<span class="muted">'+esc(title)+'：尚無已核對款式</span>';
+  if(bathMode&&id==='169'&&!n)return '<span class="muted">附輪（169）：目前還沒有查到任何一款同時有 2 輪可鎖固與骨盆帶，所以這一項不列款數。</span>';
+  return n||policy===id?QuickLink(title+'｜'+(m?(n0?'已確認 '+n0+'＋':'')+'可能符合 '+m:'已確認 '+n0)+' 款',{cat,q,evidence:verified,policy:id,...(bathMode?{use:'',wheel:''}:hoistMode?{kind:'',path:['ED08','57'].includes(id)?'sling':''}:transferMode?{task:'',shape:''}:bedMode?{adjust:''}:airMode?{air:''}:cushionMode?{fill:'',width:''}:{})},policy===id):
+   '<span class="muted">'+esc(title)+'：還沒有查到相符的款式</span>';
  };
  const sections=[['長照給付項目',[...codeChoices.ltc,...codeChoices.ltcAdd]],['身障補助項目',[...codeChoices.dis,...codeChoices.disAdd]]];
  const current=Object.values(codeChoices).flat().find(([id])=>id===policy);
  return '<nav class="dm-quick" aria-label="按補助項目查找"><p class="light-label">按長照或身障補助項目找</p>'+
  sections.map(([name,list])=>'<details'+(list.some(([id])=>id===policy)?' open':'')+'><summary>'+name+'</summary><div class="actions">'+list.map(option).join('')+'</div></details>').join('')+
  (current?'<p>目前：'+esc(current[1]+'（'+policy.replace(/^0/,'')+'）')+'　'+QuickLink('清除補助項目條件',{cat,q,group:catGroup,feat,body:bodyType,evidence:verified,policy:''},false)+'</p>':'')+
- '<p class="muted"><strong>不套補助條件時共 '+rows.length+' 款'+(hoistMode?(()=>{const sl=rows.filter(({p})=>H.get(p)?.kind==='sling').length;return sl?'（移位機 '+(rows.length-sl)+' 款、吊帶 '+sl+' 款）':'';})():'')+'。按鈕上的數字是本站已核到原廠標示或規格的款數；沒列出的款式不代表不符合補助，請帶型號問照管專員、個管員或臺東輔具中心。</strong></p>'+
+ '<p class="muted"><strong>不套補助條件時共 '+rows.length+' 款'+(hoistMode?(()=>{const sl=rows.filter(({p})=>H.get(p)?.kind==='sling').length;return sl?'（移位機 '+(rows.length-sl)+' 款、吊帶 '+sl+' 款）':'';})():'')+'。按鈕上寫的是原廠資料已確認符合、和可能符合這一項的款數；沒列出的款式不代表不符合補助，請帶型號問照管專員、個管員或臺東輔具中心。</strong></p>'+
  (airMode?'<p class="muted">'+esc(A.abNote)+'</p>':'')+
- '<p class="muted">'+(bathMode?'本體依原廠用途查找，不是已通過補助規格；附加功能另核實際配備。'+B.condition:'型式、實際配備與個人核定是不同的事。')+'</p>'+
+ '<p class="muted">'+(bathMode?'本體依原廠用途查找，不是已通過補助規格；附加功能請另外確認實際配備。'+B.condition:'型式、實際配備與個人核定是不同的事。')+'</p>'+
  '<p><a class="line-link" href="'+esc(SR.urls.ltc)+'">查長照給付項目（衛福部長照管專員區）</a>　<a class="line-link" href="'+esc(SR.urls.disTable)+'">查身障補助基準表（全國法規資料庫）</a>　<a class="line-link" href="'+esc(SR.urls.crossTable)+'">查長照與身障對照表（衛福部）</a></p></nav>';
 }
-function matchesPower(p,scheme,part){
+function strictPower(p,scheme,part){
  if(!scheme&&!part)return true;
- const x=PP.get(p);
+ const x=GAP.no(p)?null:PP.get(p); // v74：補查只到部分確認的款式算「還沒核對」
  return (!scheme||scheme==='pending'&&!x&&!p.govOnly||x?.code===scheme)&&(!part||Object.hasOwn(x?.extras||{},part));
+}
+// v74 第九輪：和其他種類一樣，選身障項次時也列出「可能符合」的款式
+function matchesPower(p,scheme,part){
+ if(strictPower(p,scheme,part))return true;
+ if(scheme==='pending')return false;
+ const x=GAP.no(p)?null:PP.get(p),ok=id=>!!(GAP.poss&&GAP.poss('power',p,id));
+ return (!scheme||x?.code===scheme||ok(scheme))&&(!part||Object.hasOwn(x?.extras||{},part)||ok(part));
 }
 function QuickLink(label,target,active){
  return '<a class="action'+(active?' primary':'')+'"'+(active?' aria-current="true"':'')+' href="'+esc(link(target))+'">'+esc(label)+'</a>';
@@ -242,29 +262,31 @@ function filter(){
    return QuickLink(label+'（'+n+'）',{cat,q,[key]:id===value?'':id},value===id);
   }).join('');
   return mobilityPolicyMenu()+
-    '<nav class="dm-quick" aria-label="依用途及有輪無輪查找"><p class="light-label">您想怎麼用？</p><div class="actions">'+opts([['wash','可坐著洗澡'],...B.uses],bathUse,'use',B.use)+'</div><p class="muted">'+(bathUse==='wash'?'只顯示原廠明示可沐浴的款式，包括沐浴椅及兩用椅。':'「如廁用」是指原廠未標示可洗澡；兩用款另列。')+'</p>'+
+    '<nav class="dm-quick" aria-label="依用途及有輪無輪查找"><p class="light-label">您想怎麼用？</p><div class="actions">'+opts([['wash','可坐著洗澡'],...B.uses],bathUse,'use',B.use)+'</div><p class="muted">'+(bathUse==='wash'?'只顯示原廠明示可沐浴的款式，包括沐浴椅及兩用椅。':'「如廁用」是指原廠未標示可洗澡；兩用款另列。「可坐著洗澡」和有輪／無輪只篩出原廠資料寫明的款式，沒寫明的不會出現，請看全部款式或問輔具中心。')+'</p>'+
     '<p class="light-label">椅腳有沒有輪子？</p><div class="actions">'+opts(B.wheels,bathWheel,'wheel',p=>B.info(p).wheel)+'</div>'+
     (bathWheel==='wheeled'?'<p class="muted">'+B.condition+'</p>':'')+'</nav>'+
     (bathUse||bathWheel||policy||q?'<p><a class="line-link" href="dm.html?cat=bath">清除條件，回浴廁輔具列表</a></p>':'');
  }
  if(powerMode){
   const sourceRows=candidates(false,true,true,true);
-  const count=(scheme,part,only=false)=>sourceRows.filter(({p})=>matchesPower(p,scheme,part)&&(!only||DM.hasSpecs('power',p))).length;
+  const count=(scheme,part,only=false)=>sourceRows.filter(({p})=>matchesPower(p,scheme,part)&&(!only||specOK('power',p))).length;
+  const count0=(scheme,part,only=false)=>sourceRows.filter(({p})=>strictPower(p,scheme,part)&&(!only||specOK('power',p))).length;
+  const both=(n0,c)=>(c>n0?(n0?'已確認 '+n0+'＋':'')+'可能符合 '+(c-n0):'已確認 '+n0)+' 款';
   const byScheme=PP.types.map(([n,label])=>[n,label+'（'+n+'）']);
-  const linkCount=([n,label])=>QuickLink(label+'｜'+count(n,'',!!verified)+' 款',{...base,scheme:n},powerType===n);
+  const linkCount=([n,label])=>{const c=count(n,'',!!verified),c0=count0(n,'',!!verified);return c||powerType===n?QuickLink(label+'｜'+both(c0,c),{...base,scheme:n},powerType===n):'<span class="muted">'+esc(label+'：還沒有查到相符的款式')+'</span>';};
   const partButtons=PP.options.map(([n,label])=>{
-   const k=count(powerType,n,!!verified);
-   return k||n===powerPart?QuickLink(label+'（'+n+'）｜'+k+' 款',{...base,scheme:powerType,part:n},powerPart===n):'<span class="muted">'+esc(label+'（'+n+'）：本站尚無已核對款式')+'</span>';
+   const k=count(powerType,n,!!verified),k0=count0(powerType,n,!!verified);
+   return k||n===powerPart?QuickLink(label+'（'+n+'）｜'+both(k0,k),{...base,scheme:powerType,part:n},powerPart===n):'<span class="muted">'+esc(label+'（'+n+'）：還沒有查到相符的款式')+'</span>';
   }).join('');
   const all=count(powerType,powerPart), have=count(powerType,powerPart,true);
   return '<nav class="dm-quick" aria-label="按身障購置補助項目查找"><p class="light-label">按身障購置補助項目找</p>'+
    '<div class="actions">'+byScheme.map(linkCount).join('')+'</div>'+
-   '<p class="muted">依原廠同型號標示歸類，不是個人補助核定。</p>'+
+   '<p class="muted">按鈕上寫的是原廠資料已確認、和可能符合這一項的款數；可能符合的款式排在已確認的後面。這不是個人補助核定。</p>'+
    '<p><a class="line-link" href="'+esc(PP.rule.dis)+'">查身障補助基準表</a>　<a class="line-link" href="'+esc(PP.rule.ltc)+'">查長照 EC11 給付規定</a></p>'+
    (priorRentalLink?'<p class="callout">這是舊的 EC11 連結。下面是產品型錄，不是可租型號清單。</p>':'')+
    '<details'+(powerPart?' open':'')+'><summary>再選身障配件（項次 16–21）</summary><div class="actions">'+partButtons+'</div><p class="muted">配件與本體分開；是否標配、選配或可申請，依各款實際配置與評估。'+
    (powerPart?' <a href="'+esc(link({...base,scheme:powerType}))+'">清除配件條件</a>':'')+'</p></details>'+
-   '<p class="muted">'+(powerType==='pending'?'目前顯示本站還沒核對身障款別的型號；不代表不能申請。':'另有 '+count('pending','',!!verified)+' 款還沒核對是基礎型或進階型，不代表不能申請。'+QuickLink('看這 '+count('pending','',!!verified)+' 款',{...base,scheme:'pending'},false))+'</p>'+
+   '<p class="muted">'+(powerType==='pending'?'目前顯示本站還沒核對身障款別的型號；不代表不能申請。':'另有 '+count('pending','',!!verified)+' 款還不能確定是基礎型或進階型（有些原廠有標示，但還缺保固等條件），不代表不能申請。'+QuickLink('看這 '+count('pending','',!!verified)+' 款',{...base,scheme:'pending'},false))+'</p>'+
    '<div class="actions dm-evidence-menu">'+QuickLink('全部（'+all+'）',{cat,q,...powerParams()},!verified)+QuickLink('只看有原廠規格（'+have+'）',{cat,q,...powerParams(),evidence:'exact'},!!verified)+'</div>'+
    (powerType||powerPart||q||verified?'<p><a class="line-link" href="dm.html?cat=power">清除條件，回電動輪椅列表</a></p>':'')+'</nav>';
  }
@@ -297,7 +319,23 @@ function filter(){
 // v59：連到臺東輔具中心官網的補助試算。
 const askCard='<section class="dm-ask" aria-labelledby="dm-ask-heading"><h2 id="dm-ask-heading">不確定適不適合、能不能補助？</h2><a class="action primary" href="tel:089232263">撥 089-232263 問臺東輔具中心</a><a class="line-link" href="https://taitung-at.org/guide?view=calculator">到官網試算自己要付多少</a></section>';
 const calcLink='<p class="calc-link">想知道大概能補助多少、自己要付多少？<a class="line-link" href="https://taitung-at.org/guide?view=calculator">到臺東輔具中心官網試算</a></p>';
-function infoList(facts){return '<dl class="spec">'+facts.map(([k,v])=>'<div><dt>'+esc(k)+'</dt><dd>'+esc(v)+'</dd></div>').join('')+'</dl>';}
+function infoList(facts){return '<dl class="spec">'+facts.filter(([k,v])=>String((GAP.words||String)(String(v??''))).replace(/[\s。；，、]/g,'')).map(([k,v])=>'<div><dt>'+esc(k)+'</dt><dd>'+esc(v)+'</dd></div>').join('')+'</dl>';}
+// v74 第三輪：產品頁、比較表、分享文字都用同一份規格和同一句補助摘要
+// v74 第三輪：「樂齡生活代理品牌」這類是整理用的群組名，不是品牌；畫面改顯示產品名稱開頭的品牌
+const GROUPB=/代理品牌$|入口網品牌$|其他品牌$|^入口網未標示廠商$/;
+function brandOf(p){if(p&&/^Merry Sticks$/i.test(p.brand||''))return 'Merry Sticks 悅杖';if(p&&p.brand==='樂齡')return /Merry Sticks/i.test(p.name||'')?'Merry Sticks 悅杖':'廠商未標示';if(p&&/器材行$/.test(p.brand||''))return '廠商未標示';return GROUPB.test(p.brand||'')?(p.brand==='入口網未標示廠商'?'廠商未標示':String(p.name||'').split(/\s+/)[0]||p.brand):p.brand;}
+// v74 第五輪：清單卡片沒有可顯示的規格時，改用產品頁同一套資料挑一項；真的沒有才寫還沒查到
+function cardFact(k,p){let r=[];try{r=pageFacts(k,p)||[];}catch(e){r=[];}
+ const ok=r.filter(([a,v])=>v&&!/補助|長照|身障|還沒查到|規格出處|型式|用途|還要確認|選購|提醒|注意/.test(a)&&!/^尚未|還沒查到|還要確認$/.test(String(v))&&!/^(尚未|還沒查到|未列|未核到|未寫)/.test((GAP.words||String)(String(v))));
+ const best=ok.find(([a])=>/載重|承重|荷重/.test(a))||ok.find(([a])=>/座寬|尺寸|寬/.test(a))||ok[0];
+ if(best){const v=(GAP.words||String)(String(best[1]));const lab=String(best[0]).split(/[／、]/)[0];return (v.startsWith(lab)?'':best[0]+'：')+(v.length>40?((c=>c.length<15?v.slice(0,38):c)(v.slice(0,40).replace(/[；，、]?[^；，、]*$/,'')))+'…':v);}
+ return '還沒查到規格，請向廠商確認';}
+function pageFacts(k,p){const mob=k==='walker'&&DM.walkReview(p),cane=k==='walker'&&DM.caneReview(p);return GAP.facts(mob?DM.walkFields(p):cane?DM.comparisonFacts(k,p):DM.facts(k,p),p,k);}
+const SUBROW=/^補助項目$/;
+function specFacts(k,p){return pageFacts(k,p).filter(([key,v])=>!SUBROW.test(key)&&String((GAP.words||String)(String(v??''))).replace(/[\s。；，、]/g,''));}
+function subSummary(k,p){const v=VDn(p);return GAP.summary(k,p,v);}
+function VDn(p){return window.AT_VERIFY_DEC18?.note?.(p)||'請帶型號問輔具中心';}
+function subRows(k,p,rows){const r=GAP.sub(p,rows,k);return GAP.bucket?.(k,p)?[['補助項目',subSummary(k,p)]].concat(r):r;}
 function compareButton(id){
  return '<button type="button" data-dm-lookup aria-pressed="false" data-dm-add="'+esc(id)+'">加入比較</button>';
 }
@@ -317,49 +355,61 @@ function brandSort(group){
  return out;
 }
 // v59：還不能確定補助項目（逐款核對不是「確認」）的款式排在同一段的後面。
-const pending=(k,p)=>{const r=window.AT_VERIFY_DEC18?.get(p);return r&&r.s!=='確認'?1:0;};
-// v69：有選上方補助按鈕時才依補助項目分段；沒選時所有品牌從第一款就輪流排（每輪依筆畫），還不能確定補助項目的款式排在後面。
+// v74：依產品頁補助摘要的分類，沒有已確認補助項目的款式一律排後面（沒有逐款核對紀錄的款式也一樣）
+const pending=(k,p)=>{const b=GAP.bucket?.(k,p);if(b)return b==='confirmed'?0:b==='possible'?1:2;const r=window.AT_VERIFY_DEC18?.get(p);return r&&r.s!=='確認'?1:0;};
+// v69：有選上方補助按鈕時才依補助項目分段；沒選時所有品牌從第一款就輪流排（每輪依筆畫），補助項目還要確認的款式排在已確認的後面，查不到補助資料的排在最後。
 const subsidyPicked=!!(policy||powerType||powerPart||smartCode);
-function tiered(rows){return [0,1].flatMap(t=>brandSort(rows.filter(g=>pending(g.x.k,g.x.p)===t)));}
+function tiered(rows){return [0,1,2].flatMap(t=>brandSort(rows.filter(g=>pending(g.x.k,g.x.p)===t)));}
 function subsidySort(rows){
  const groups=new Map();
- rows.map((x,i)=>({x,i,r:subsidyRank(x.k,x.p)*2+pending(x.k,x.p)})).forEach(g=>{if(!groups.has(g.r))groups.set(g.r,[]);groups.get(g.r).push(g);});
+ rows.map((x,i)=>({x,i,r:subsidyRank(x.k,x.p)*3+pending(x.k,x.p)})).forEach(g=>{if(!groups.has(g.r))groups.set(g.r,[]);groups.get(g.r).push(g);});
  return [...groups.keys()].sort((a,b)=>a-b).flatMap(r=>brandSort(groups.get(r))).map(({x})=>x);
 }
-const sortNote=q?'搜尋結果依型號相符的程度排列，不是推薦順序。':!subsidyPicked&&(powerMode||smartMode||subsidyIds.length)?'排序不是推薦，也不代表補助一定通過。各品牌輪流排（每輪依品牌名稱筆畫），還不能確定補助項目的款式排在後面。選了上方的補助項目，會改成依項目分段。':(powerMode||smartMode||subsidyIds.length)?'列表依補助項目排列：'+(powerMode?'先身障基礎型（14），再進階型（15）':smartMode?'依長照輔具類別（EI）的順序':'先長照給付項目，再身障補助項目，順序和上方按鈕相同')+'；同一項目內各品牌輪流排（每輪依品牌名稱筆畫），還沒核到補助項目的款式排在最後。排序不是推薦，也不代表補助一定通過。':'排序不是推薦。各品牌輪流排（每輪依品牌名稱筆畫），還沒查到原廠資料的款式排在後面。';
+const sortNote=q?'搜尋結果依型號相符的程度排列，不是推薦順序。':!subsidyPicked&&(powerMode||smartMode||subsidyIds.length)?'排序不是推薦，也不代表補助一定通過。各品牌輪流排（每輪依品牌名稱筆畫；其他品牌排完後，款數較多的品牌會連續出現），補助項目還要確認的款式排在已確認的後面，查不到補助資料的排在最後。選了上方的補助項目，會改成依項目分段。':(powerMode||smartMode||subsidyIds.length)?'列表依補助項目排列：'+(powerMode?'先身障基礎型（14），再進階型（15）':smartMode?'依長照輔具類別（EI）的順序':'先長照給付項目，再身障補助項目，順序和上方按鈕相同')+'；同一項目內各品牌輪流排（每輪依品牌名稱筆畫；其他品牌排完後，款數較多的品牌會連續出現）。選了補助項目時，只列出原廠資料寫明或可能符合這一項的款式，還要確認的排在後面；其他款式請按「清除補助項目條件」查看。排序不是推薦，也不代表補助一定通過。':'排序不是推薦。各品牌輪流排（每輪依品牌名稱筆畫；其他品牌排完後，款數較多的品牌會連續出現），補助項目還要確認的款式排在已確認的後面，查不到補助資料的排在最後。';
 function list(){
  const found=candidates().filter(({k,p})=>!feat||DM.features(k,p).includes(feat));
  const results=q?found:subsidyPicked?subsidySort(found):tiered(found.map((x,i)=>({x,i}))).map(({x})=>x);
  const limit=Math.max(16,Math.min(1000,Number(get('limit'))||16));
  let body='<p role="status" id="dm-count" tabindex="-1">'+(q?'「'+esc(q)+'」找到 ':'共 ')+results.length+' 款'+(results.length>limit?'（顯示前 '+limit+' 款）':'')+'</p>';
  if(results.length>1)body+='<p class="muted">'+esc(sortNote)+'</p>';
- if(!results.length)return body+'<p>目前沒有符合這些條件的已整理款式。'+((cat==='wheelchair'||caneMode||mobilityMode)?'請清除條件，或試別的功能。':feat?'可按「不限」看同類全部款式。':'試試少打幾個字，或換一個種類。')+'</p>';
+ if(!results.length)return body+'<p>目前沒有符合這些條件的款式。'+(powerMode&&(powerType||powerPart)?'這個補助項目目前沒有原廠資料已確認的款式，可以看「還不能確定」的款式，或撥 089-232263 問臺東輔具中心。':(cat==='wheelchair'||caneMode||mobilityMode)?'請清除條件，或試別的功能。':feat?'可按「不限」看同類全部款式。':'試試少打幾個字，或換一個種類。')+'</p>';
  body+='<ul class="product-list">'+results.slice(0,limit).map(({k,p})=>{
   const c=k==='walker'&&DM.caneReview(p), m=k==='walker'&&DM.walkReview(p);
   const d=DM.facts(k,p).filter(x=>!/^尚未核對/.test(x[1]));
-  const model=p.model&&p.name.indexOf(p.model)<0?' · '+p.model:'';
-  const t=DM.listFact(k,p,feat)||d.find(x=>/載重/.test(x[0]))||d[0];
-  const note=p.portal8?(window.AT_VERIFY_DEC18?.note(p)||'只查到入口網登錄；型式依品名暫分，規格與補助項目待核對'):k==='scooter'?(SC.get(p).regOnly?'僅入口網登錄，尺寸與載重尚未核對':scooterH==='fold'||scooterH==='separate'||scooterH==='battery'?SC.facts(p)[2][1]:scooterH==='turn'?SC.get(p).turn:SC.get(p).dim+'｜載重 '+SC.get(p).load+' 公斤'):k==='cushion'?U.facts(p)[1][1]:k==='mattress'?A.facts(p).slice(1,3).map(([key,v],i)=>i===0&&!v.startsWith('尚未')?'床墊（公分） '+v:v).join('｜'):k==='bed'?CBed.facts(p).slice(0,3).map(([key,v])=>v).join('｜'):k==='smart'?p.publicDifference:k==='transfer'?[T.get(p).detail,T.get(p).size].filter(Boolean).join('；'):k==='hoist'?(H.get(p).flag==='pair'?'原廠明列配對｜':'')+H.get(p).detail:k==='bath'?B.useLabel(p)+'（'+B.useNote(p)+'）；'+(B.info(p).wheel==='none'?'無輪':'有輪')+'。'+(B.review(p)?.detail||''):k==='power'?(DM.hasSpecs(k,p)?(d[0]?.[1]||'看此款配置'):'只查到同型號登錄，未核對規格'):m?((feat&&t)?t[0]+'：'+t[1]:m.note):c&&!feat?c.note:t?t[0]+'：'+t[1]:k==='wheelchair'&&DM.wheelReview(p)?.k!=='unknown'&&DM.wheelReview(p)?.note||'規格請到產品頁查來源';
+  const model=mdl(p)&&p.name.indexOf(mdl(p))<0?' · '+mdl(p):'';
+  const t0=DM.listFact(k,p,feat)||d.find(x=>/載重/.test(x[0]))||d[0];
+  // v74 第七輪：卡片上不寫「座深還要確認」這類缺漏，缺的欄位統一在產品頁的「還沒查到」
+  const t=t0&&[t0[0],(v=>{const keep=String(v).split('；').filter(x=>!/^[^，、；：]{1,8}(?:待確認|還沒查到|還要確認|尚未核對|未列|未寫|未標示?)$/.test(x.trim()));return keep.length?keep.join('；'):v;})(t0[1])];
+  const note0=p.portal8?(GAP.bucket?.(k,p)?'':GAP.summary(k,p,GAP.note(p,window.AT_VERIFY_DEC18?.note(p)||'只查到入口網登錄；型式依品名暫分，規格與補助項目還要確認'))):k==='scooter'?(SC.get(p).regOnly?'':scooterH==='fold'||scooterH==='separate'||scooterH==='battery'?SC.facts(p)[2][1]:scooterH==='turn'?SC.get(p).turn:SC.get(p).dim+'｜載重 '+SC.get(p).load+' 公斤'):k==='cushion'?U.facts(p)[1][1]:k==='mattress'?A.facts(p).slice(1,3).map(([key,v],i)=>i===0&&!v.startsWith('尚未')?'床墊 '+v+(/公分/.test((GAP.words||String)(String(v)))?'':' 公分'):v).join('｜'):k==='bed'?CBed.facts(p).slice(0,3).map(([key,v],i)=>i?v:String(v).split('；').filter(z=>z!==CBed.label(CBed.get(p))).join('；')).filter(Boolean).join('｜'):k==='smart'?p.publicDifference:k==='transfer'?[T.get(p).detail,T.get(p).size].filter(Boolean).join('；'):k==='hoist'?(H.get(p).flag==='pair'?'原廠明列配對｜':'')+H.get(p).detail:k==='bath'?B.useLabel(p)+'（'+B.useNote(p)+'）；'+(B.info(p).wheel==='none'?'無輪':'有輪')+'。'+(B.review(p)?.detail||''):k==='power'?(DM.hasSpecs(k,p)?(d[0]?.[1]||'看此款配置'):GAP.filled?.(p)?'已補查原廠規格，請看產品頁':'只查到同型號登錄，還沒查到規格'):m?((feat&&t)?t[0]+'：'+t[1]:m.note):c&&!feat?c.note:t?t[0]+'：'+t[1]:k==='wheelchair'&&DM.wheelReview(p)?.k!=='unknown'&&DM.wheelReview(p)?.note||cardFact(k,p);
+  // v74 第六輪：清單卡片一律有一行規格；說明太長就截短，詳細內容看產品頁
+  const note=(()=>{let n=(GAP.words||String)(String(note0||''));
+   // v74 第八輪：卡片先換成民眾用語，再拿掉缺漏和重複的句子（缺的欄位統一列在產品頁「還沒查到」那一行）
+   n=n.replace(/[（(][^（）()0-9]{1,10}(?:還沒查到|未寫|未標示?|未列)[）)]/g,'');
+   {const MISSX=/^[^，、；：]{1,10}(?:待確認|還沒查到|還要確認|尚未核對|未列|未寫|未標示?|未核實|未核到)。?$|^(?:原表|原廠規格表|原廠頁|原廠|此頁)?(?:未列|未核到|未找到|未查到|還沒查到)[^，、；：]{1,14}。?$|^[^：]{1,14}：$/,seen=new Set();
+    n=n.replace(/[，,][^，,；｜。]{1,12}(?:還沒查到|未核實|未寫|未列|未標示?)(?=[。；｜]|$)/g,'');
+    n=n.split('｜').map(seg=>seg.split('；').map(x=>x.trim()).filter(x=>{if(!x||MISSX.test(x)||/^[^；｜]{1,16}：(?:還沒查到|待確認|尚未核對|還要確認)(?:[（(][^）)]*[）)])?。?$/.test(x)||/^床墊尺寸不等於床體外徑。?$/.test(x))return false;const key=x.replace(/^[^：]{1,14}：/,'').replace(/[。\s]/g,'');if(seen.has(key))return false;seen.add(key);return true;}).join('；')).filter(Boolean).join('｜')||n;}if(n.length>70){const cut=n.slice(0,70);let c2=cut.replace(/[；，、｜][^；，、｜]*$/,'');if(c2.replace(/^[^：]{0,12}：/,'').length<20)c2=cut.slice(0,66);n=c2+'…';}if(/還沒查到規格/.test(n))return n;if(k==='smart'||k==='power'||k==='scooter'||(k==='bed'&&n)||/\d\s*(?:公分|公斤|吋|cm|kg|段|分鐘|公釐|mm)/.test(n))return n;const f=cardFact(k,p);if(f&&n&&(n.includes(f)||f.includes(n)))return n.length>=f.length?n:f;if(f&&n){const fv=f.replace(/^[^：]{1,20}：/,'').replace(/…$/,'').replace(/\s*公分$/,'').replace(/[。\s]/g,'');if(fv&&n.replace(/\s/g,'').includes(fv))return n;}return [n,f].filter(Boolean).join('｜');})();
   const map=(!policy||!(k==='bath'||k==='hoist'||k==='transfer'||k==='bed'||k==='mattress'||k==='cushion'||MP.options[k]))?'':(policy.startsWith('E')?'長照 ':'身障 ')+policy.replace(/^0/,'')+' 項目對照';
-  const proof=k==='scooter'?(DM.hasSpecs(k,p)?' · 有原廠規格':' · 僅登錄'):k==='power'?(DM.hasSpecs(k,p)?' · 有原廠規格':' · 僅登錄'):m?(m.basis==='photo'?' · 依照片分型':m.basis==='family'?' · 原廠版本資料':m.url?' · 原廠資料':' · 原廠規格待核'):DM.exact[p.id]?' · 已核對同款規格':'';
-  return '<li class="catalog-row"><a class="product-link" href="'+esc(itemHref(k,p))+'"><span class="muted">'+esc(p.brand+model+proof)+'</span><strong>'+esc(dmName(p))+'</strong><span class="muted">'+esc((k==='wheelchair'?DM.wheelTypeLabel(p):k==='bath'?'浴廁輔具':k==='hoist'?H.label(H.get(p)):k==='transfer'?T.label(T.get(p)):k==='bed'?CBed.label(CBed.get(p)):k==='mattress'?A.label(A.get(p)):k==='cushion'?U.label(U.get(p)):k==='scooter'?SC.label(SC.get(p)):m?DM.mobilityLabel(p):type(p))+'｜'+note)+(p.govOnly?'｜舊資料':'')+'</span>'+(map?'<span class="muted">'+esc(map)+'</span>':'')+(k==='smart'?'<span class="muted">'+esc([S.classify(p),S.official(p)].filter(Boolean).join('｜'))+'</span>':'')+(k==='power'?'<span class="muted">'+esc(PP.label(p))+'</span>':'')+(k==='wheelchair'&&DM.wheelAddLabel(p)?'<span class="muted">附加功能：'+esc(DM.wheelAddLabel(p))+'</span>':'')+'</a>'+compareButton(p.id)+'</li>';
+  const proof=(k==='scooter'||k==='power')?(DM.hasSpecs(k,p)||GAP.filled?.(p)?' · 有原廠規格':' · 只查到政府登錄'):m?(m.url||m.basis==='family'?' · 有原廠資料':m.basis==='photo'?'':DM.hasSpecs(k,p)?' · 有原廠規格':' · 原廠規格還沒查到'):DM.hasSpecs(k,p)?' · 有原廠規格':'';
+  return '<li class="catalog-row"><a class="product-link" href="'+esc(itemHref(k,p))+'"><span class="muted">'+esc(brandOf(p)+model+proof)+'</span><strong>'+esc(dmName(p))+'</strong><span class="muted">'+esc([(k==='wheelchair'?DM.wheelTypeLabel(p):k==='bath'?'浴廁輔具':k==='hoist'?H.label(H.get(p)):k==='transfer'?T.label(T.get(p)):k==='bed'?CBed.label(CBed.get(p)):k==='mattress'?A.label(A.get(p)):k==='cushion'?U.label(U.get(p)):k==='scooter'?SC.label(SC.get(p)):m?DM.mobilityLabel(p):type(p)),note].map(x=>String(x||'')).filter((x,i,arr)=>x&&!/^型式(待核對|還要確認)$/.test(x)&&!(i===0&&arr[1]&&String(arr[1]).split(/[｜；]/).some(seg=>seg.trim().startsWith(x)))).join('｜'))+(p.govOnly?'｜舊資料':'')+'</span>'+(map?'<span class="muted">'+esc(map)+'</span>':'')+(GAP.bucket?.(k,p)?'<span class="muted">補助：'+esc((GAP.words||String)(subSummary(k,p)).replace(/^已確認：/,'已確認 '))+'</span>':'')+(k==='smart'?'<span class="muted">'+esc([S.classify(p),S.official(p)].filter(Boolean).join('｜'))+'</span>':'')+(k==='power'&&powerLabel(k,p)?'<span class="muted">'+esc(powerLabel(k,p))+'</span>':'')+(k==='wheelchair'&&DM.wheelAddLabel(p)?'<span class="muted">附加功能：'+esc(DM.wheelAddLabel(p))+'</span>':'')+'</a>'+compareButton(p.id)+'</li>';
  }).join('')+'</ul>';
  if(results.length>limit)body+='<p><a class="action" href="'+esc(link({cat,q,group:catGroup,body:bodyType,feat,evidence:verified,...powerParams(),limit:limit+16}))+'">再看 '+Math.min(results.length-limit,16)+' 款</a></p>';
  return body;
 }
 function dealers(k,p){
- const a=DM.dealer(p);
- let inside=a?'<p><strong>'+esc(a.kind)+'</strong>。請問型號與配置；不是現貨、身障合約或長照特約證明。</p>':'<p>尚未查到經銷這型號的臺東門市。不代表沒有供應。</p>';
- if(a?.shops?.length)inside+='<ul class="sellers">'+a.shops.map(s=>'<li><strong>'+esc(s.name)+'</strong><br><span class="muted">'+esc(s.place)+'</span><br><a href="tel:'+s.phone+'">'+s.phone.replace(/^(089)(\d{6})$/,'$1-$2').replace(/^(0958)(\d{6})$/,'$1-$2')+'</a></li>').join('')+'</ul>';
- if(a)inside+='<a class="line-link" href="'+esc(a.url)+'">'+(a.shops?.length?'核對原廠據點來源':'到原廠查臺東門市')+'</a>';
- else {
-  const contact=DM.exact[p.id]?.contact;
-  if(contact)inside+='<a class="line-link" href="'+esc(contact)+'">向原廠問臺東通路</a><br>';
-
- }
- return '<section class="callout" id="taitung-stock" aria-labelledby="stores-heading"><h2 id="stores-heading" tabindex="-1">在臺東可以問誰？</h2>'+SR.markup(k,'legacy',k==='walker'&&/購物車/.test(DM.mobilityLabel(p)||'')?'shopping':k==='hoist'&&H.get(p)?.kind==='sling'?'sling':k==='smart'?p.statusGroup:'')+'<h3>只想問產品或試看：品牌經銷通路</h3>'+inside+'</section>';
+ // v74 第三輪：不列任何店家名稱、地址、電話（避免像在推薦特定店家），只留輔具中心和原廠
+ const a=DM.dealer(p),contact=DM.exact[p.id]?.contact;
+ let inside='<p>想看實品或問哪裡買得到，可以撥 <a href="tel:089232263">089-232263</a> 問臺東輔具中心，或向原廠詢問臺東的經銷。</p>';
+ if(a?.url)inside+='<a class="line-link" href="'+esc(a.url)+'">看原廠公布的經銷據點</a>';
+ else if(contact)inside+='<a class="line-link" href="'+esc(contact)+'">向原廠詢問臺東經銷</a>';
+ return '<section class="callout" id="taitung-stock" aria-labelledby="stores-heading"><h2 id="stores-heading" tabindex="-1">在臺東可以問誰？</h2>'+SR.markup(k,'legacy',k==='walker'&&/購物車/.test(DM.mobilityLabel(p)||'')?'shopping':k==='hoist'&&H.get(p)?.kind==='sling'?'sling':k==='smart'?p.statusGroup:'')+'<h3>只想問產品或試看實品</h3>'+inside+'</section>';
 }
 function sourceLinks(k,p){
+ const {brand,gov,other}=sourceGroups(k,p);
+ return sourceMarkup(k,p,brand,gov,other);
+}
+// v74 第六輪：商店、經銷網、展商平台、檔案代管網站不放連結，只留原廠、代理商與政府資料
+const NOTMAKER=/(^|\.)(wheelchair\.com\.tw|gothe\.tw|ezcare2525\.com\.tw|shopify\.com|fliphtml5\.com|yaozh\.com|neww\.tw|amazonaws\.com|line\.me|medicalexpo\.com|webnode\.tw|webnode\.page|just4u\.tw|ez66\.com\.tw|ez66\.com|momoshop\.com\.tw|pchome\.com\.tw|shopee\.tw|rakuten\.com\.tw)$|^shop\.(?!mayo-care\.)/;
+function sourceGroups(k,p){
  const mobility=k==='walker'&&DM.walkReview(p),review=k==='wheelchair'&&DM.wheelReview(p),sourceType=k==='wheelchair'&&DM.typeSource(p);
  const raw=(mobility?[]:DM.sources(k,p)).filter(x=>x.url!==review?.replaceUrl);
  if(mobility?.url)raw.unshift({label:mobility.label,url:mobility.url});
@@ -371,7 +421,7 @@ function sourceLinks(k,p){
  raw.forEach(({label,url})=>{
   let u;
   try {u=new URL(url);} catch {return;}
-  if(u.protocol!=='https:'||known.has(u.href))return;
+  if(u.protocol!=='https:'||known.has(u.href)||NOTMAKER.test(u.hostname))return;
   known.add(u.href);
   const a={url,label};
   if(u.hostname==='newrepat.sfaa.gov.tw'){
@@ -379,7 +429,7 @@ function sourceLinks(k,p){
    a.label=k==='smart'&&!p.registry?'看衛福部入口網的產品／系列資料':/^\/home\/pavs\/product\/detail\//.test(u.pathname)?'看衛福部輔具資源入口網的同型號資料':'看衛福部輔具資源入口網';
    gov.push(a);
   } else if(u.hostname==='ltcat.mohw.gov.tw'){
-   a.label='看衛福部長照平台（LTCAT）同款登錄';gov.push(a);
+   a.label='看衛福部長照輔具平台的同款登錄';gov.push(a);
   } else if(/非同型號|品牌資料|品牌.*入口|型錄入口|獲獎作品/.test(label)){
    other.push(a);
   } else if(/原廠|代理|進口商/.test(label)){
@@ -389,14 +439,17 @@ function sourceLinks(k,p){
    other.push(a);
   }
  });
+ return {brand,gov,other};
+}
+function sourceMarkup(k,p,brand,gov,other){
  const aLink=a=>'<a class="line-link" href="'+esc(a.url)+'">'+esc(a.label)+'</a>';
- if(!brand.length&&!gov.length&&!other.length)return '<p class="muted">本站未收錄可核對的同型號來源。本型錄不列價格，價格請見原廠網站。</p>';
+ if(!brand.length&&!gov.length&&!other.length)return '<p class="muted">本站還沒有這個型號的原廠或政府登錄連結。本型錄不列價格，價格與規格請洽廠商。</p>';
  const primary=[brand.find(a=>a.label==='看原廠產品頁')||brand[0],gov[0]].filter(Boolean);
  const secondary=[...brand,...gov,...other].filter(a=>!primary.includes(a));
  return '<section class="product-source" aria-labelledby="dm-source-heading"><h2 id="dm-source-heading">產品資料來源</h2>'+
  (primary.length?'<div class="source-links">'+primary.map(aLink).join('')+'</div>':'')+
  (secondary.length?(primary.length?'<details><summary>看其他來源與型錄</summary><div class="source-links">'+secondary.map(aLink).join('')+'</div></details>':'<div class="source-links">'+secondary.map(aLink).join('')+'</div>'):'')+
- '<p class="muted price-note">本型錄不列價格，價格請見原廠網站。</p>'+(gov.length?'<p class="muted">政府登錄是查資料，不是個人補助核定。</p>':'<p class="muted">本站還沒連到這個型號在衛福部的產品登錄，不代表沒有登錄。可到<a href="https://newrepat.sfaa.gov.tw/">衛福部輔具資源入口網</a>用型號自己查。</p>')+'</section>';
+ '<p class="muted price-note">'+(brand.some(a=>/原廠/.test(a.label))?'本型錄不列價格，價格請見原廠網站或洽廠商。':'本型錄不列價格，價格請洽廠商。')+'</p>'+(gov.length?'<p class="muted">政府登錄是查資料，不是個人補助核定。</p>':'<p class="muted">本站還沒連到這個型號在衛福部的產品登錄，不代表沒有登錄。可到<a href="https://newrepat.sfaa.gov.tw/">衛福部輔具資源入口網</a>用型號自己查。</p>')+'</section>';
 }
 function product(k,p){
  document.title=dmName(p)+'｜'+title;
@@ -411,77 +464,101 @@ function product(k,p){
  const alerts=(reg?.notes||[]).filter(t=>/回收|禁止|停用|下架/.test(t));
  const safety=p.govOnly?'<p class="callout">這是既有舊型號紀錄，請勿視為現售資料。</p>':'';
  return '<a class="back" href="'+esc(returnTo(k))+'">返回'+(get('from')==='search'?'搜尋結果':caneMode?'拐杖列表':mobilityMode?'助行器與助步車列表':DM.names[k]+'列表')+'</a>'+
- '<p class="light-label">'+esc(mobility?DM.mobilityLabel(p):k==='mattress'?A.label(A.get(p)):k==='cushion'?U.label(U.get(p)):k==='scooter'?SC.label(SC.get(p)):type(p))+'</p><h1>'+esc(dmName(p))+'</h1><p class="muted">'+esc(p.brand)+(p.model?'　／　型號 '+esc(p.model):'')+'</p>'+
+ (lbl=>/待核對|還要確認|待確認/.test(lbl)?'':'<p class="light-label">'+esc(lbl)+'</p>')(mobility?DM.mobilityLabel(p):k==='mattress'?A.label(A.get(p)):k==='cushion'?U.label(U.get(p)):k==='scooter'?SC.label(SC.get(p)):type(p))+'<h1>'+esc(dmName(p))+'</h1><p class="muted">'+esc(brandOf(p))+(mdl(p)?'　／　型號 '+esc(mdl(p)):(p.model?'　／　型號 請向廠商確認':''))+'</p>'+
  '<div class="dm-product-actions"><button type="button" data-dm-share="product">分享這款</button>'+compareButton(p.id)+'</div>'+askCard+
  sourceLinks(k,p)+
  '<nav class="product-jump" aria-label="這款輔具的常用操作"><a class="line-link" href="#stores-heading">在臺東可以問誰？</a><a class="line-link" href="#'+({wheelchair:'dm-subsidy',power:'dm-power-subsidy',walker:'dm-cane-subsidy',bath:'dm-bath-subsidy',hoist:'dm-hoist-subsidy',transfer:'transfer-subsidy',smart:'smart-subsidy',bed:'bed-subsidy',mattress:'air-subsidy',cushion:'cushion-subsidy',scooter:'scooter-subsidy'}[k])+'">看兩套補助對照</a></nav>'+
  (k==='wheelchair'?infoList([['產品型式',DM.wheelTypeLabel(p)]]):cane?infoList([['產品型式',DM.caneKinds.find(([key])=>key===cane.type)[1]]]):mobility?infoList([['產品型式',DM.mobilityLabel(p)]]):'')+
- (cane?'<div class="callout"><p><strong>分型依據</strong>：'+esc(cane.note)+'</p><p class="muted">'+esc(cane.basis)+'</p><a class="line-link" href="'+esc(cane.source)+'">'+esc(cane.sourceLabel)+'</a></div>':'')+
- (review?'<div class="callout"><p><strong>分型依據</strong>：'+esc(review.note)+'</p><p class="muted">'+esc(review.photo)+'</p></div>':'')+
- (review?.notice?'<div class="callout"><p><strong>食藥署既有回收警訊：</strong>僅涉及公告批號 '+esc(review.notice.lot)+'，請核對實品批號。</p><a class="line-link" href="'+esc(review.notice.url)+'">看食藥署公告</a></div>':'')+
- (mobility?'<div class="callout"><p><strong>'+(mobility.basis==='photo'?'依照片分型':mobility.basis==='family'?'原廠型式與版本':'型式與原廠資料')+'</strong>：'+esc(mobility.note)+'</p>'+
+ (cane?'<div class="callout"><p><strong>型式怎麼判斷</strong>：'+esc(cane.note)+'</p><p class="muted">'+esc(cane.basis)+'</p><a class="line-link" href="'+esc(cane.source)+'">'+esc(cane.sourceLabel)+'</a></div>':'')+
+ (review?'<div class="callout"><p><strong>型式怎麼判斷</strong>：'+esc(review.note)+'</p></div>':'')+
+ (review?.notice?'<div class="callout"><p><strong>食藥署回收警訊：</strong>僅涉及公告批號 '+esc(review.notice.lot)+'，請核對實品批號。</p><a class="line-link" href="'+esc(review.notice.url)+'">看食藥署公告</a></div>':'')+
+ (mobility?'<div class="callout"><p><strong>'+(mobility.basis==='photo'?'型式怎麼判斷（依照片）':mobility.basis==='family'?'原廠型式與版本':'型式與原廠資料')+'</strong>：'+esc(mobility.note)+'</p>'+
  (mobility.url?'':'<p class="muted">尚未核對到原廠同型號頁；不以經銷商或相似款代替。</p>')+'</div>':'')+
- (k==='power'&&DM.powerAudit(p)?.comment?'<p class="muted">'+esc(DM.powerAudit(p).comment)+'</p>':'')+
+ (k==='power'&&DM.powerAudit(p)?.comment&&!(DM.powerAudit(p).kind==='registry'&&GAP.filled?.(p))?'<p class="muted">'+esc(DM.powerAudit(p).comment)+'</p>':'')+
  (bath?'<p class="muted">'+esc(B.useNote(p))+'</p>':'')+
  (bath&&B.info(p).wheel==='wheeled'?'<p class="callout">'+B.condition+'</p>':'')+
- safety+alerts.map(t=>'<p class="callout">'+esc(t)+'</p>').join('')+infoList(mobility?DM.walkFields(p):cane?DM.comparisonFacts(k,p):DM.facts(k,p))+
- (e&&!mobility?'<p class="muted">同型號規格已核對。'+esc(e.note||'')+'</p>':'')+
- (k==='scooter'?'<section aria-labelledby="scooter-subsidy"><h2 id="scooter-subsidy">補助項目對照：身障與長照分開看</h2>'+infoList(SC.subsidy(p).slice().reverse())+
+ safety+alerts.map(t=>'<p class="callout">'+esc(t)+'</p>').join('')+infoList(specFacts(k,p))+
+ (e&&!mobility?'<p class="muted">以上規格取自同型號的原廠資料。'+esc(e.note||'')+'</p>':'')+
+ (k==='scooter'?'<section aria-labelledby="scooter-subsidy"><h2 id="scooter-subsidy">補助項目對照：身障與長照分開看</h2>'+infoList(subRows(k,p,SC.subsidy(p).slice().reverse()))+
  '<p class="muted">'+esc(SC.condition)+'</p><a class="line-link" href="'+esc(SC.ltc)+'">長照給付項目（衛福部長照管專員區）</a>　<a class="line-link" href="'+esc(SC.dis)+'">身障補助基準表（全國法規資料庫）</a></section>':'')+
- (k==='cushion'?'<section aria-labelledby="cushion-subsidy"><h2 id="cushion-subsidy">補助項目對照：長照與身障分開看</h2>'+infoList(U.subsidy(p))+
+ (k==='cushion'?'<section aria-labelledby="cushion-subsidy"><h2 id="cushion-subsidy">補助項目對照：長照與身障分開看</h2>'+infoList(subRows(k,p,U.subsidy(p)))+
  '<p class="muted">這是產品規格對照，不是補助核定；請核對同款、尺寸與保固。</p><a class="line-link" href="'+esc(U.ltc)+'">長照給付項目（衛福部長照管專員區）</a>　<a class="line-link" href="'+esc(U.dis)+'">身障補助基準表（全國法規資料庫）</a></section>':'')+
- (k==='mattress'?'<section aria-labelledby="air-subsidy"><h2 id="air-subsidy">補助項目對照：長照與身障分開看</h2>'+infoList(A.subsidy(p))+
+ (k==='mattress'?'<section aria-labelledby="air-subsidy"><h2 id="air-subsidy">補助項目對照：長照與身障分開看</h2>'+infoList(subRows(k,p,A.subsidy(p)))+
  '<p class="muted">'+esc(A.baseText)+'</p><a class="line-link" href="'+esc(A.ltc)+'">長照給付項目（衛福部長照管專員區）</a>　<a class="line-link" href="'+esc(A.dis)+'">身障補助基準表（全國法規資料庫）</a></section>':'')+
- (k==='bed'?'<section aria-labelledby="bed-subsidy"><h2 id="bed-subsidy">補助對照：床架和附加功能</h2>'+infoList(CBed.subsidy(p))+
+ (k==='bed'?'<section aria-labelledby="bed-subsidy"><h2 id="bed-subsidy">補助對照：床架和附加功能</h2>'+infoList(subRows(k,p,CBed.subsidy(p)))+
  '<p class="muted">附加功能要搭配本體、並由評估及核定確認。身障 125–127 是高度調整的不同款別，最低使用年限內擇一，不是加總。氣墊床另列。</p>'+
  '<a class="line-link" href="'+esc(CBed.ltc)+'">長照給付基準</a>　<a class="line-link" href="'+esc(CBed.dis)+'">身障補助基準</a></section>':'')+
- (k==='smart'?'<section aria-labelledby="smart-subsidy"><h2 id="smart-subsidy">補助項目與資料來源</h2>'+infoList(S.subsidy(p).concat([['資料列出的廠商',S.maker(p)]]))+
+ (k==='smart'?'<section aria-labelledby="smart-subsidy"><h2 id="smart-subsidy">補助項目與資料來源</h2>'+infoList(subRows(k,p,S.subsidy(p)).concat([['資料列出的廠商',S.maker(p)]]))+
  (p.registry?'<p class="muted">登錄核對：'+esc(S.snapshot)+'；官方明細最後更新：'+esc(p.updated)+'。</p>':'<p class="muted">一般輔具資料可能未列精確型號；不套用其他版本。</p>')+
  '<a class="line-link" href="'+esc(S.rules)+'">看長照智慧科技輔具給付基準</a>　<a class="line-link" href="'+esc(SR.urls.disRule)+'">看身障輔具補助基準</a></section>':'')+
- (k==='transfer'?'<section aria-labelledby="transfer-subsidy"><h2 id="transfer-subsidy">補助項目對照</h2>'+infoList(T.subsidy(p))+
- (T.requirements(p)?'<p class="muted">基準要核對：'+esc(T.requirements(p))+'</p>':'')+
+ (k==='transfer'?'<section aria-labelledby="transfer-subsidy"><h2 id="transfer-subsidy">補助項目對照</h2>'+infoList(subRows(k,p,T.subsidy(p)))+
+ (T.requirements(p)?'<p class="muted">補助基準：'+esc(GAP.no(p)&&/^已依/.test(T.requirements(p))?'原廠資料還沒對到補助基準的全部條件，請問輔具中心。':T.requirements(p))+'</p>':'')+
  '<a class="line-link" href="'+esc(T.ltc)+'">長照給付項目（衛福部長照管專員區）</a>　<a class="line-link" href="'+esc(T.dis)+'">身障補助基準表（全國法規資料庫）</a></section>':'')+
  (hoist?'<section aria-labelledby="hoist-pair"><h2 id="hoist-pair">'+(hoist.kind==='sling'?'可以配哪台？':'找這台的替換吊帶')+'</h2>'+
  (hoist&&window.AT_HOIST_REVIEW.oldLicense(p)?'<p class="callout">'+esc(window.AT_HOIST_REVIEW.oldNote(p))+'</p>':'')+
  (matched?'<p><a class="line-link" href="'+esc(link({cat:k,path:'sling',kind:'',policy:'',item:matched.id}))+'">'+(hoist.flag==='pair'?'看配對型號 ':'看相關型號（核對版本） ')+esc(matched.model)+'</a></p>':'')+
  '<p>下單或使用前，請確認實際機型、吊架／接頭、吊帶料號、尺寸及整組承重。</p><a class="line-link" href="'+esc(H.safety)+'">食藥署移位機與吊帶安全提醒</a></section>'+
  '':'')+
- (k==='hoist'?'<section aria-labelledby="dm-hoist-subsidy"><h2 id="dm-hoist-subsidy">補助項目對照</h2>'+infoList(H.subsidy(p))+
+ (k==='hoist'?'<section aria-labelledby="dm-hoist-subsidy"><h2 id="dm-hoist-subsidy">補助項目對照</h2>'+infoList(subRows(k,p,H.subsidy(p)))+
  '<p class="muted">型式對照不是個人補助核定。</p><a class="line-link" href="'+esc(H.ltc)+'">長照給付項目（衛福部長照管專員區）</a>　<a class="line-link" href="'+esc(H.dis)+'">身障補助基準表（全國法規資料庫）</a></section>':'')+
- (k==='bath'?'<section aria-labelledby="dm-bath-subsidy"><h2 id="dm-bath-subsidy">補助項目對照</h2>'+infoList(B.details(p))+
- '<p class="muted">用途和配備對照不等於個人核定；有需要請先問承辦。</p><a class="line-link" href="'+esc(MP.sources.cross)+'">查看兩套官方基準</a></section>':'')+
- (k==='power'?'<section aria-labelledby="dm-power-subsidy"><h2 id="dm-power-subsidy">補助項目參考</h2>'+infoList(DM.powerSubsidy(p))+
+ (k==='bath'?'<section aria-labelledby="dm-bath-subsidy"><h2 id="dm-bath-subsidy">補助項目對照</h2>'+infoList(subRows(k,p,B.details(p)))+
+ '<p class="muted">用途和配備對照不等於個人核定；有需要請先問輔具中心。</p><a class="line-link" href="'+esc(MP.sources.cross)+'">查看兩套官方基準</a></section>':'')+
+ (k==='power'?'<section aria-labelledby="dm-power-subsidy"><h2 id="dm-power-subsidy">補助項目參考</h2>'+infoList(subRows(k,p,DM.powerSubsidy(p)))+
  (PP.parts(p).length?'<h3>原廠列出的身障配件對照</h3>'+infoList(PP.parts(p)):'')+
  (PP.get(p)?'<p><a class="line-link" href="'+esc(PP.get(p).url)+'">核對原廠補助標示與配置</a></p>':'')+
  '<p class="muted">不是個人核定，也不代表臺東有供應。</p><a class="line-link" href="'+esc(SR.urls.dis)+'">查臺東身障補助申請</a>　<a class="line-link" href="'+esc(PP.rule.ltc)+'">查長照 EC11 給付</a></section>':'')+
- (k==='wheelchair'?'<section aria-labelledby="dm-subsidy"><h2 id="dm-subsidy">補助項目對照</h2>'+infoList(DM.wheelSubsidy(p))+
+ (k==='wheelchair'?'<section aria-labelledby="dm-subsidy"><h2 id="dm-subsidy">補助項目對照</h2>'+infoList(subRows(k,p,DM.wheelSubsidy(p)))+
  (DM.wheelAddLabel(p)?'<p>附加功能：'+esc(DM.wheelAddLabel(p))+'</p>':'')+
  '<p class="muted">產品型式是拿來找輪椅的，不等於補助款別。表列為資料對照，不是個人補助核定。</p></section>':'')+
- (k==='walker'?'<section aria-labelledby="dm-cane-subsidy"><h2 id="dm-cane-subsidy">補助項目對照</h2>'+infoList(MP.details(k,p))+
+ (k==='walker'?'<section aria-labelledby="dm-cane-subsidy"><h2 id="dm-cane-subsidy">補助項目對照</h2>'+infoList(subRows(k,p,MP.details(k,p)))+
  (mapping?.url?'<p>'+esc(mapping.note)+'</p><a class="line-link" href="'+esc(mapping.url)+'">核對此款原廠配備</a>':'')+
  '<p class="muted">型式供查找，不等於個人補助核定。</p></section>':'')+
  calcLink+
  dealers(k,p)+
  '<p class="muted">型號與規格供查詢，不代替個別評估。缺欄不表示產品沒有這項功能。</p>';
 }
+// v74：原廠標示的電動輪椅款別，核對後還沒確認的，清單和分享都寫「還要確認」，和產品頁一致。
+function powerLabel(k,p){if(!PP.get(p))return '';return GAP.bucket?.(k,p)==='confirmed'?PP.label(p):'原廠標示 '+PP.label(p)+'，還要確認';}
 function comparison(){
  const [a,b]=pair;
  const anyMobility=pair.some(({k,p})=>k==='walker'&&DM.walkReview(p));
- const keys=(anyMobility?DM.walkFields(pair.find(({p})=>DM.walkReview(p)).p):DM.comparisonFacts(a.k,a.p)).map(([key])=>key);
- const map=pair.map(({k,p})=>new Map(anyMobility?DM.walkFields(p):DM.comparisonFacts(k,p)));
+ const SUBKEY=/長照|身障|補助|兩用款|原廠自己的標示/;
+ const ALIAS={'配備與調整':'配置與調整','椅背／座姿調整':'配置與調整','椅背':'配置與調整','產品型式':'型式','車身／收合寬度':'整車寬／收折','車寬／收合寬':'整車寬／收折','承重':'最大載重','使用者承重':'最大載重'};
+ const rowsOf=({k,p})=>{const r=specFacts(k,p).filter(([key])=>!SUBKEY.test(key));const has=new Set(r.map(([key])=>key));return r.map(([key,v])=>[ALIAS[key]&&!has.has(ALIAS[key])?ALIAS[key]:key,v]);};
+ const map=pair.map(x=>new Map(rowsOf(x)));
  const titles=pair.map(({p})=>esc(dmName(p)));
+ const keys=[...new Set(pair.flatMap(x=>rowsOf(x).map(([key])=>key)))].filter(key=>key!=='還沒查到'&&key!=='規格出處').concat(['還沒查到','規格出處']);
  const missing=v=>!v||/^尚未核對/.test(v);
- const emptyKeys=keys.filter(key=>map.every(m=>missing(m.get(key))));
- const shownKeys=keys.filter(key=>!emptyKeys.includes(key));
+ const emptyKeys=keys.filter(key=>key!=='還沒查到'&&key!=='規格出處'&&map.every(m=>missing(m.get(key))));
+ const shownKeys0=keys.filter(key=>!((key==='還沒查到'||key==='規格出處')&&map.every(m=>!m.get(key))));
+ const shownKeys=shownKeys0.filter(key=>!emptyKeys.includes(key));
  const VD=window.AT_VERIFY_DEC18;
- const hasSubsidyRow=keys.some(key=>/長照|身障|補助/.test(key))||!pair.some(({p})=>VD?.get(p));
+ // v74 第四輪：兩款資料放在不同欄名時（例如一款的承重寫在「原廠資料摘要」），從同一款的其他欄把數字帶過來，並註明寫在哪一欄
+ const cmpCell=(m,key)=>{const v=m.get(key);if(v)return v;if(key==='還沒查到')return '沒有缺的欄位';if(key==='規格出處')return '—';
+  const others=[...m.entries()].filter(([k2,v2])=>k2!==key&&k2!=='還沒查到'&&k2!=='規格出處'&&v2);
+  const pick=re=>{for(const [k2,v2] of others){const x=String(v2).match(re);if(x)return (GAP.words?GAP.words(String((x[1]||x[0]).trim())):(x[1]||x[0]).trim())+'（寫在「'+k2+'」）';}return '';};
+  {const miss=String(m.get('還沒查到')||'');if(miss&&key.split(/[／、]/).some(t=>t&&miss.includes(t)))return '還沒查到';}
+  const tries=[];
+  if(/承重|荷重|載重|耐重/.test(key))tries.push(/(?:承重|荷重|載重|耐重|體重)[^；。，]{0,10}?(\d+(?:\.\d+)?\s*(?:公斤|kg|KG|Kg))/);
+  if(/座高/.test(key))tries.push(/座(?:面)?高[^；。]{0,24}?(?:公分|cm)/);
+  if(/外徑|床體|長寬/.test(key))tries.push(/床身\s*L\s*\d+(?:\.\d+)?\s*[×xX]\s*W\s*\d+(?:\.\d+)?\s*(?:公分|cm)/);if(/外徑|床體|長寬/.test(key))tries.push(/長\s*\d+(?:\.\d+)?\s*[×xX]\s*寬\s*\d+(?:\.\d+)?(?:\s*[×xX]\s*高\s*\d+(?:\.\d+)?(?:\s*[～~–\-]\s*\d+(?:\.\d+)?)?)?\s*(?:公分|cm)/);
+  if(/床面高|高度/.test(key))tries.push(/高\s*(\d+(?:\.\d+)?\s*[～~–\-]\s*\d+(?:\.\d+)?\s*(?:公分|cm))/);
+  if(/座寬/.test(key))tries.push(/座(?:面)?寬[^；。]{0,24}?(?:公分|cm|吋)/);
+  if(/整車寬|車身|車寬/.test(key))tries.push(/(?:整車|車身|車)寬[^；。]{0,20}?(?:公分|cm)/);
+  if(/調整|功能/.test(key))tries.push(/(?:床面升降|(?:背部|腳部|腿部)(?:上[昇升])?\s*[（(]?\d+(?:–\d+)?°[）)]?)(?:[、，；]\s*(?:床面升降|(?:背部|腳部|腿部)(?:上[昇升])?\s*[（(]?\d+(?:–\d+)?°[）)]?|床身高低|升降行程\s*\d+\s*(?:cm|公分)))*/);
+  if(/尺寸/.test(key))tries.push(/\d+(?:\.\d+)?\s*[×xX]\s*\d+(?:\.\d+)?(?:\s*[×xX]\s*\d+(?:\.\d+)?)?(?:／\d+(?:\.\d+)?\s*[×xX]\s*\d+(?:\.\d+)?(?:\s*[×xX]\s*\d+(?:\.\d+)?)?)*\s*(?:公分|cm)/);
+  if(/吊帶/.test(key))tries.push(/[^；。，]{0,12}吊帶[^；。，]{0,16}/);
+  for(const re of tries){const r=pick(re);if(r)return r;}
+  {const miss=String(m.get('還沒查到')||'');if(miss&&key.split(/[／、]/).some(t=>t&&miss.includes(t)))return '還沒查到';}
+  return '—';};
+ const dash=shownKeys.some(key=>key!=='還沒查到'&&key!=='規格出處'&&map.some(m=>cmpCell(m,key)==='—'));
  return '<a class="back" href="'+esc(link({cat:a.k,q,group:catGroup,body:bodyType,feat,evidence:verified,...powerParams(),limit:get('limit')}))+'">返回產品列表</a><h1>比較 '+esc(DM.names[a.k])+'</h1>'+
  (pickCount>2?'<p class="callout">一次只能比兩款。網址裡選了 '+pickCount+' 款，這裡只比前兩款；其他款請回列表另外比較。</p>':'')+
  '<table class="compare"><caption>'+(a.k==='power'?'同項規格並排看。迴轉半徑、原地迴轉寬度與轉彎直徑是不同量法，不直接判定誰更好轉。':a.k==='scooter'?SC.noteBase:a.k==='cushion'?U.noteBase:a.k==='mattress'?'分開比床墊外徑、氣囊、承重、幫浦和停電支撐。尺寸、保固與功能只適用於來源所列的配置。':a.k==='bed'?'比床體外徑、床面高度和床底淨空。請分清輪組、床墊、護欄及選配；沒寫淨空不代表可以放進移位機。':a.k==='smart'?'比較功能、通知對象及限制；國家平台有登錄，不代表臺東可租。':a.k==='transfer'?'分開比較原廠用途、尺寸及配備。坐式旋轉墊不可當站式轉盤；套組部件不合計規格。':a.k==='hoist'?'承重分開看，不可拿單一零件的標示當整組承重。比較不是吊帶相容證明。':a.k==='bath'?'分開比用途、輪鎖和骨盆帶。不能只看有輪就認定符合身障 169。':'同項規格並排看；版本與量法不同時，請看來源。')+'</caption><thead><tr><th scope="col">規格</th><th scope="col">'+titles[0]+'</th><th scope="col">'+titles[1]+'</th></tr></thead><tbody>'+
- (hasSubsidyRow?'':'<tr><th scope="row">補助項目</th>'+pair.map(({p})=>'<td>'+esc(VD?.note(p)||'請帶型號問輔具中心')+'</td>').join('')+'</tr>')+
- shownKeys.map(key=>'<tr><th scope="row">'+esc(key)+'</th>'+map.map(m=>'<td>'+esc(m.get(key)||'尚未核對')+'</td>').join('')+'</tr>').join('')+
- '</tbody></table>'+(emptyKeys.length?'<p class="muted">這兩款都還沒核對：'+esc(emptyKeys.join('、'))+'。可帶型號問店家或輔具中心。</p>':'')+'<div class="actions"><button type="button" class="primary" data-dm-share="comparison">分享這兩款</button></div>'+
- pair.map(({k,p})=>'<div><a class="line-link" href="'+esc(itemHref(k,p))+'">看 '+esc(dmName(p))+' 的產品與通路</a>'+((DM.exact[p.id]?.note||(k==='power'&&DM.powerAudit(p)?.comment))?'<p class="muted">'+esc(DM.exact[p.id]?.note||DM.powerAudit(p)?.comment)+'</p>':'')+'</div>').join('');
+ '<tr><th scope="row">補助項目</th>'+pair.map(({k,p})=>'<td>'+esc(subSummary(k,p))+'</td>').join('')+'</tr>'+
+ shownKeys.map(key=>'<tr><th scope="row">'+esc(key)+'</th>'+map.map(m=>'<td>'+esc(cmpCell(m,key))+'</td>').join('')+'</tr>').join('')+
+ '</tbody></table>'+(dash?'<p class="muted">「—」表示這款的資料沒有分出這一欄'+(map.some(m=>[...m.keys()].some(k2=>/摘要/.test(k2)))?'，請看同一欄的「原廠資料摘要」或各自的產品頁。':'，完整規格請看各自的產品頁。')+'</p>':'')+(emptyKeys.length?'<p class="muted">這兩款都還沒查到：'+esc(emptyKeys.join('、'))+'，請向廠商確認。</p>':'')+'<div class="actions"><button type="button" class="primary" data-dm-share="comparison">分享這兩款</button></div>'+
+ pair.map(({k,p})=>'<div><a class="line-link" href="'+esc(itemHref(k,p))+'">看 '+esc(dmName(p))+' 的產品頁</a>'+((DM.exact[p.id]?.note||(k==='power'&&DM.powerAudit(p)?.comment&&!(DM.powerAudit(p).kind==='registry'&&GAP.filled?.(p))))?'<p class="muted">'+esc(DM.exact[p.id]?.note||DM.powerAudit(p)?.comment)+'</p>':'')+'</div>').join('');
 }
 const validPair=pair.length===2&&pair[0].k===pair[1].k&&pair[0].p.id!==pair[1].p.id;
 function centerContext(){
@@ -496,7 +573,7 @@ function filterPanel(){
  return '<details class="dm-filter"><summary>篩選'+(n?'（已選 '+n+' 項）':'')+'</summary><div class="dm-filter-body">'+filter()+'<button type="button" class="dm-filter-done" data-dm-filter-done="1">收起篩選，看款式</button></div></details>'+(n?'<p class="dm-filter-row"><a class="line-link" href="'+esc(link({cat,group:keepGroup?catGroup:''}))+'">清除全部條件</a></p>':'');
 }
 const content=validPair?comparison():chosen?product(chosen.k,chosen.p):cat?'<a class="back" href="dm.html">返回種類</a><div class="dm-cat-top"><h1>'+(caneMode?'拐杖':mobilityMode?DM.mobilityGroup:DM.names[cat])+'</h1><p><a class="line-link" href="#category-next">'+(powerMode||scooterMode?'查身障補助和長照給付':smartMode?'想找臺東可用的智慧輔具？先問服務範圍':'看臺東補助與詢問方式')+'</a></p></div>'+searchForm()+filterPanel()+list()+SR.markup(cat,'category',centerContext()):'<h1>查輔具產品</h1>'+(q?searchForm()+list()+'<p><a class="line-link" href="index.html#legacy-categories">查舊版型錄與較早收錄的型號</a></p>'+directory():directory()+'<h2>我知道品牌或型號</h2>'+searchForm());
-root.innerHTML=content+'<div id="dm-status" role="status"></div>'+(validPair?SR.markup(pair[0].k,'compare'):'')+(validPair?'':'<div class="tray" id="dm-tray" hidden><span id="dm-selected"></span><div class="actions"><a class="action primary" id="dm-compare" hidden>查看比較</a><button id="dm-clear" type="button">清除選取</button></div></div>');
+root.innerHTML=(GAP.clean||String)(content)+'<div id="dm-status" role="status"></div>'+(validPair?(GAP.clean||String)(SR.markup(pair[0].k,'compare')):'')+(validPair?'':'<div class="tray" id="dm-tray" hidden><span id="dm-selected"></span><div class="actions"><a class="action primary" id="dm-compare" hidden>查看比較</a><button id="dm-clear" type="button">清除選取</button></div></div>');
 const state=document.getElementById('dm-status');
 function repaint(){
  const tray=document.getElementById('dm-tray');
@@ -514,28 +591,20 @@ function repaint(){
  compare.hidden=!match||selected.length!==2;compare.href=comparisonHref();
 }
 function buildCopy(rows){
+ // v74 第三輪：分享文字和產品頁用同一份規格、同一句補助摘要
+ const many=rows.length>1;
  return rows.map(({k,p})=>{
-  const parts=[p.brand+' '+dmName(p)+(p.model&&p.model!==p.name?'（'+p.model+'）':''),new URL(link({cat:k,item:p.id}),location.href).href];
-  if(k==='hoist')parts.push(...H.copy(p));
-  if(k==='smart')parts.push(...S.copy(p));
-  if(k==='bed')parts.push(...CBed.copy(p));
-  if(k==='mattress')parts.push(...A.copy(p));
-  if(k==='scooter')parts.push(...SC.copy(p));
-  if(k==='cushion')parts.push(...U.copy(p,cushionWidth));
-  if(k==='transfer'&&!p.portal8)parts.push(...T.facts(p).slice(1).map(([k,v])=>k+'：'+v),'原廠／代理資料：'+T.get(p).url);
-  if(k==='transfer'&&p.portal8)parts.push(...(window.AT_PORTAL8_COPY?window.AT_PORTAL8_COPY(p):['輔具資源入口網登錄：'+p.gov]));
-  if(p.portal8&&(k==='walker'||k==='bath'))parts.push(...(window.AT_VERIFY_DEC18?.get(p)?window.AT_PORTAL8_COPY(p):['種類依產品名稱判斷，可能不準；規格和補助項目還沒確認，請先問輔具中心','輔具資源入口網登錄：'+p.gov]));
-  if(window.AT_VERIFY_DEC18?.get(p)&&!(p.portal8&&(k==='walker'||k==='bath'||k==='transfer')))parts.push('補助項目：'+window.AT_VERIFY_DEC18.note(p));
-  if(k==='wheelchair')parts.push(...DM.comparisonFacts(k,p).filter(([,v])=>!v.startsWith('尚未核對')).map(([label,value])=>label+'：'+value));
-  if(k==='power'){
-   const specs=DM.comparisonFacts(k,p).filter(([,value])=>!value.startsWith('尚未核對'));
-   parts.push(PP.label(p));
-   if(PP.parts(p).length)parts.push(...PP.parts(p).map(([label,value])=>label+'：'+value));
-   parts.push(...(specs.length?specs.map(([label,value])=>label+'：'+value):['僅有同型號登錄，請問該配置的車寬、迴轉、座椅尺寸與承重。']));
-  }
-  return parts.join('\n');
+  const name=dmName(p),head=(GROUPB.test(p.brand||'')&&p.brand!=='入口網未標示廠商'?'':brandOf(p)+' ')+name+(mdl(p)&&!name.includes(mdl(p))?'（'+mdl(p)+'）':'');
+  const parts=[head,new URL(link({cat:k,item:p.id}),location.href).href,'補助項目：'+subSummary(k,p)];
+  if(k==='cushion'&&cushionWidth){const w=U.widths.find(([id])=>id===cushionWidth);if(w)parts.push('查詢尺寸：'+w[1]);}
+  if(k==='power'){if(powerLabel(k,p))parts.push(powerLabel(k,p));if(PP.parts(p).length)parts.push(...PP.parts(p).map(([label,value])=>label+'：'+value));}
+  const W=GAP.words||String; // v74 第九輪：規格逐欄整理（和產品頁一樣），不讓欄名後的版本名稱被換算
+  parts.push(...specFacts(k,p).filter(([key])=>key!=='規格出處').map(([label,value])=>({t:W(label)+'：'+W(String(value))})));
+  const g=sourceGroups(k,p),ok=a=>(GAP.isBrand?GAP.isBrand(a.url):!/medicalexpo/.test(a.url)),src=g.brand.find(a=>a.label==='看原廠產品頁'&&ok(a))||g.brand.find(a=>/原廠/.test(a.label)&&ok(a));
+  if(src)parts.push('原廠資料：'+src.url);
+  return parts.map(x=>typeof x==='object'?x.t:W(x)).join('\n');
  }).join('\n\n')+
- '\n\n想詢問這個型號與配置，是否能看實品或確認供應？';
+ '\n\n'+(many?'想詢問這兩個型號與配置，是否能看實品或確認供應？':'想詢問這個型號與配置，是否能看實品或確認供應？');
 }
 async function copy(text){
  try{await navigator.clipboard.writeText(text);state.textContent='這台裝置不能直接分享，已幫你複製，可以貼到 LINE 或簡訊。';}
@@ -545,6 +614,7 @@ async function copy(text){
  }
 }
 async function share(text,title){
+ title=GAP.words?GAP.words(String(title||'')):title;
  if(navigator.share){
   try{await navigator.share({title,text});return;}
   catch(err){if(err&&err.name==='AbortError')return;}
@@ -570,7 +640,7 @@ root.addEventListener('click',e=>{
  }else if(btn.dataset.dmCopy){
   copy(btn.dataset.dmCopy==='comparison'?buildCopy(pair):btn.dataset.dmCopy==='link'?new URL(link({cat:chosen.k,item:chosen.p.id}),location.href).href:buildCopy([chosen]));
  }else if(btn.dataset.dmShare){
-  share(btn.dataset.dmShare==='comparison'?buildCopy(pair):buildCopy([chosen]),btn.dataset.dmShare==='comparison'?'比較：'+pair.map(({p})=>dmName(p)).join('、'):chosen.p.brand+' '+dmName(chosen.p));
+  share(btn.dataset.dmShare==='comparison'?buildCopy(pair):buildCopy([chosen]),btn.dataset.dmShare==='comparison'?'比較：'+pair.map(({p})=>dmName(p)).join('、'):(GROUPB.test(chosen.p.brand||'')&&chosen.p.brand!=='入口網未標示廠商'?'':brandOf(chosen.p)+' ')+dmName(chosen.p));
  }
 });
 window.addEventListener('pageshow',()=>{selected=readSelection();repaint();});

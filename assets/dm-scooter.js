@@ -53,23 +53,24 @@ b('TE-888iX',663,'125 × 60 × 120 公分',136,'12 V／36 Ah ×2 或 12 V／50 A
 b('TE-9AS',221,'140 × 60 × 136 公分',136,'12 V／50 Ah ×2','35–38 公里','105 公斤（原廠總重）',{className:'大型（原廠分類）',detail:'可旋轉座椅，無段式調整把手。'});
 // 2026-12-18：輔具資源入口網補收、只有登錄沒有原廠規格的代步車。不給輪數與收納資料，所以輪數、收納篩選不會選到。
 const portal=root.AT_PORTAL_COVERAGE?.scooter||{};
-for(const id of Object.keys(portal)){if(!records.has(id))records.set(id,{...portal[id],regOnly:true,load:'',dim:'',turn:'',flags:[]});}
+for(const id of Object.keys(portal)){if(!records.has(id))records.set(id,{...portal[id],id,regOnly:true,load:'',dim:'',turn:'',flags:[]});}
 const pending='尚未核對';
 function get(p){return records.get(p.id);}
 function matches(p,w,how){const x=get(p);return !!x&&(!w||String(x.wheel)===w)&&(!how||(how==='turn'?!!x.turn:x.flags?.includes(how)));}
-function label(x){return x.regOnly?'僅入口網登錄｜規格尚未核對':x.wheel+' 輪'+(x.className?'｜'+x.className:'');}
+const filled=x=>!!(x&&x.id&&window.AT_GAP_V74?.filled?.({id:x.id}));
+function label(x){return x.regOnly?(filled(x)?'入口網登錄｜規格已補查原廠資料':'僅入口網登錄｜還沒查到原廠規格'):x.wheel+' 輪'+(x.className?'｜'+x.className:'');}
 function facts(p){const x=get(p);
- if(x.regOnly)return keys.map((k,i)=>[k,i===keys.length-1?'輔具資源入口網有登錄這款，本站還沒核對原廠規格；請用精確型號向廠商或輔具中心確認尺寸、迴轉與電池。':pending]);
+ if(x.regOnly)return keys.map((k,i)=>[k,i===keys.length-1?(filled(x)?'輔具資源入口網有登錄這款；上方規格是補查的原廠資料（見規格出處）。選購前請用精確型號向廠商確認電池版本與實際配置。':'輔具資源入口網有登錄這款，本站還沒查到原廠規格；請用精確型號向廠商或輔具中心確認尺寸、迴轉與電池。'):pending]);
  return [label(x),x.dim,x.stow||'未核到整車可折或可拆搬運資料',x.turn||'未核到原廠此版本的迴轉數值',
  (x.mass?x.mass+'；':'車重未列；')+'最大載重 '+x.load+' 公斤',x.battery+'；'+x.range+priceLabel,
  x.detail||'請核對實際車身與電池版本。'].map((v,i)=>[keys[i],v]);
 }
 function subsidy(p){const x=get(p);
  if(x.regOnly)return [['長照 EC12｜電動代步車','限租賃；本站尚未核對此款規格與臺東特約供應，補助項目待核對。'],['身障項次 30｜電動代步車','補助項目待核對；入口網有登錄不等於符合補助，須先評估及核定。']];
- return [['長照 EC12｜電動代步車',x.wheel===3?'限租賃；本款三輪，不列為已核對四輪規格。':x.dual?'限租賃；本款為雙人座，是否可依個別情況提供請問承辦。':'限租賃；未核到此款兩前輪內側距及臺東特約供應，不以四輪或整車寬判定。'],
- ['身障項次 30｜電動代步車',x.dual?'本款為雙人座，不符本項單人使用規定。':x.wheel===3?'本款三輪，不列為已核對四輪規格。':x.disClaim?'原廠列為身障補助品項；前輪內側距與個人核定仍須確認。':'未核到此版本完整規格證據；先評估及核定，不以車寬或相似款推定。']];
+ return (x.wheel===3?[['還要確認','三輪款能不能申請補助，請帶型號先問臺東縣輔具資源中心或承辦。']]:[]).concat([['長照 EC12｜電動代步車',x.wheel===3?'限租賃；可能不適用：本款是三輪，長照 EC12 能不能租這款請問個管員或承辦；本站未確認本型號在臺東可租。':x.dual?'限租賃；本款為雙人座，是否可依個別情況提供請問承辦。':'限租賃；還沒查到此款兩前輪內側距，也還沒確認臺東有沒有特約廠商，請先問輔具中心。'],
+ ['身障項次 30｜電動代步車',x.dual?'本款為雙人座，不符本項單人使用規定。':x.wheel===3?'可能不適用：身障項次 30 以四輪為原則，本款是三輪。':x.disClaim?'原廠列為身障補助品項；前輪內側距與個人核定仍須確認。':'未核到此版本完整規格證據；先評估及核定，不以車寬或相似款推定。']]);
 }
 function sources(p){const x=get(p);if(x.regOnly)return [x.url,...(x.links||[])].map((url,i)=>({url,label:'看輔具資源入口網的同型號登錄'+(i?'（第 '+(i+1)+' 筆）':'')}));return [{url:x.url,label:'看原廠同型號規格與照片'},...(x.links||[])];}
-function copy(p){return facts(p).map(([k,v])=>k+'：'+v).concat([(get(p).regOnly?'入口網登錄：':'原廠資料：')+get(p).url,'詢問時請確認前輪胎內側距、所選電池版本與使用空間。']);}
+function copy(p){return (window.AT_GAP_V74?window.AT_GAP_V74.facts(facts(p),p,'scooter'):facts(p)).map(([k,v])=>k+'：'+v).concat([(get(p).regOnly?'入口網登錄：':'原廠資料：')+get(p).url,'詢問時請確認前輪胎內側距、所選電池版本與使用空間。']);}
 root.AT_DM_SCOOTER={extra,get,facts,sources,copy,subsidy,label,matches,handling,wheels,noteBase,condition,ltc,dis};
 })(window);

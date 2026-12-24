@@ -12,7 +12,7 @@
   scooter.guideHtml+='<p>一般電動代步車的長照給付（EC12）限租賃，與身障購置、智慧輔具的個別登錄是不同資料。<a href="'+official+'">看衛福部的給付方式</a>。</p>';
 
   var fit={
-    '康揚::旅弧':{model:'KM-2501',url:'https://www.karma.com.tw/featured_item/km-2501/',size:'座寬 40／45 公分；車寬隨座寬為 56／61 公分。',f:[['座寬','40／45 公分'],['車身／收合寬度','40 公分座寬：56／27.5 公分；45 公分座寬：61／28 公分'],['後輪','14 吋']]},
+    '康揚::旅弧':{model:'KM-2501',url:'https://www.karma.com.tw/featured_item/km-2501/',size:'座寬 40／45 公分；車寬隨座寬為 56／61 公分。',f:[['座寬','40／45 公分'],['車身／收合寬度','座寬 40 公分款車寬 56、收合 27.5 公分；座寬 45 公分款車寬 61、收合 28 公分'],['後輪','14 吋']]},
     '康揚::旅弧2':{model:'KM-2512',url:'https://www.karma.com.tw/featured_item/km-2512/',size:'座寬 45 公分、車寬 64.5 公分；腳靠可拆。',f:[['座寬','45 公分'],['車身／收合寬度','64.5／29.5 公分'],['後輪','20 吋'],['移位時的腳靠','可拆卸']]},
     '耀宏 YAHO::YH118-2':{url:'https://www.yao-hong.com.tw/product/773',f:[['座寬／座深','45／42 公分'],['車身／收合寬度','62／32 公分'],['椅背','椅背無段式往後仰躺'],['承重','90 公斤']]},
     '耀宏 YAHO::YH118-5':{url:'https://www.yao-hong.com.tw/product/767',f:[['座寬／座深','48／42 公分'],['車身／收合寬度','70／38 公分'],['座姿','整張座椅無段式後傾'],['承重','90 公斤']]}
@@ -21,7 +21,7 @@
     var p=AT_CATEGORIES[cat].items.find(function(x){return re.test(x.name);});
     if(p)fit[p.id]=m;
   }
-  byName('cushion',/Vicair Adjuster O2/i,{url:'https://www.karma.com.tw/featured_item/vicair-adjuster-o2/',size:'五區填充式氣囊；原廠列 16×16、18×16 吋座面，各有 6 或 10 公分厚度。',f:[['氣囊分區','五區'],['寬×深','16×16 或 18×16 吋'],['厚度','6 或 10 公分']]});
+  byName('cushion',/Vicair Adjuster O2/i,{url:'https://www.karma.com.tw/featured_item/vicair-adjuster-o2/',size:'五區填充式氣囊；原廠列 16×16 吋（約 41×41 公分）、18×16 吋（約 46×41 公分）座面，各有 6 或 10 公分厚度。',f:[['氣囊分區','五區'],['寬×深','16×16 或 18×16 吋'],['厚度','6 或 10 公分']]});
   byName('cushion',/Vicair VECTOR O2/i,{url:'https://www.karma.com.tw/featured_item/vicair-vector-o2/',size:'九區填充式氣囊；選尺寸時先核對現有輪椅座面和坐姿。',f:[['氣囊分區','九區'],['厚度','6 或 10 公分']]});
   byName('mattress',/^TS-10V /,{url:'https://www.medical-truesource.com/zh-hant/product/ts-10v-2/',size:'四吋三管、旋鈕調整，原廠列交替充氣。供應組合和床架適配請另確認。',f:[['運作方式','交替充氣'],['原廠款式','四吋三管、旋鈕型']]});
   byName('walker',/^YH127(?: |$)/,{url:'https://www.yao-hong.com.tw/product/269',size:'四腳不鏽鋼款，可調 71–87 公分；原廠列小 K 型底座。',f:[['可調高度','71–87 公分'],['底座','四腳、小 K 型'],['主體','不鏽鋼']]});

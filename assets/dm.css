@@ -51,7 +51,7 @@ label{display:block;font-weight:700;margin-bottom:.32em}
 .spec{margin:.8em 0 1.2em;font-variant-numeric:tabular-nums}
 .spec>div{display:grid;grid-template-columns:minmax(5.5em,.7fr) minmax(0,1.5fr);gap:.6em;border-top:1px solid var(--rule);padding:.5em 0}
 .spec>div:last-child{border-bottom:1px solid var(--rule)}
-.spec dd{margin:0;text-align:right;font-weight:700}
+.spec dd{margin:0;text-align:left;font-weight:700}
 .product-source{display:block;margin:.9em 0}
 .callout{margin:1em 0;background:var(--mist);padding:.85em 1em;border-left:3px solid var(--pine)}
 .callout h2{margin:0 0 .45em}
@@ -114,7 +114,7 @@ button,select,input,.action{border:2px solid var(--rule);border-radius:12px;min-
 button,.action{font-weight:700;color:var(--text-orange);border-color:var(--pine);background:#fff;padding:.45em 1em}
 button[aria-pressed="true"],.primary,.action.primary,[data-dm-share]{background:var(--pine);border-color:var(--pine);color:#fff}
 input{background:#fffaf1;border-color:#ebd8bb}
-.head{border:0;padding:12px 12px 0;position:sticky;top:0;z-index:5}
+.head{border:0;padding:12px 12px 8px;position:sticky;top:0;z-index:5;background:var(--paper)}
 .head-inner{background:#fffffff2;border-radius:18px;box-shadow:0 10px 32px #5f3d1e1a;padding:8px 14px;max-width:1000px}
 .head a{color:var(--ink)}
 .head a:first-child{font-size:1.15rem;gap:.5em}
@@ -163,7 +163,7 @@ main{max-width:1000px}
 .dm-product-actions>button{flex:1 1 9em}
 .dm-ask{margin:1em 0;padding:16px;background:var(--card);border-radius:21px;border-top:5px solid var(--orange);box-shadow:var(--shadow)}
 .dm-ask h2{margin:0 0 .3em;font-size:1.3rem}
-.dm-ask .action{width:100%;margin:.3em 0}
+.dm-ask .action{width:100%;margin:.3em 0;text-wrap:balance}
 .dm-ask .line-link{margin-right:1em}
 .spec>div{border-top:1px dashed var(--rule)}
 .spec>div:last-child{border-bottom:1px dashed var(--rule)}
@@ -215,3 +215,7 @@ html{scroll-padding-top:110px;scroll-padding-bottom:calc(var(--nav-h) + 20px)}
 .category-link .muted,.catalog-row .product-link .muted{font-size:1rem}
 /* 放大 200%：底部導覽改成兩排，每格夠寬 */
 @media(max-width:300px){.dm-bottom-nav{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* v74 第三輪：頁尾淺色說明字在深底上要看得清楚；電腦版浮動底部選單不要蓋住最後一段 */
+footer .muted,footer small,footer [class*="note"]{color:#f3dccb}
+@media(min-width:900px) and (min-height:521px){body{padding-bottom:calc(var(--nav-h) + 40px)}}
+.action,.btn{text-wrap:balance}

@@ -77,7 +77,7 @@ row('TS-SC08','TS-SC08','TS-SC08 固態凝膠輪椅坐墊','solid',baseSize+'（
 row('TS-LC07','TS-LC07','TS-LC07 液態凝膠輪椅坐墊','liquid',baseSize+'（原廠型錄及同型號入口網）',['40','45','16in'],'總高 7 公分',null,clean,'有臀型泡棉底座；不能拿 7 公分總高當凝膠厚度，身障項次另核。','EG05','',[third(tsLC)]);
 row('HS-005','HS-005','HS-005 晶體固態凝膠坐墊','solid','16 吋 40 × 40；18 吋 45 × 40 公分（同型號入口網）',['40','45','16in'],'16 吋 7 公分；18 吋 8 公分',null,clean,'原廠列晶體顆粒設計，未核實連續覆蓋與凝膠厚度。不用通路的 D 款文字當作核定。');
 row('HS-018-3','HS-018-3','HS-018-3 液態凝膠坐墊','liquid',baseSize+'（同型號入口網）',['40','45','16in'],'總高 7 公分',null,'不用打氣；原廠說僅清洗外套，勿洗內部凝膠。','有八袋相疊的可分離液態凝膠及臀型泡棉；身障凝膠規格另核。','EG05','');
-row('L2AS4005DBU0000','HS-011','HS-011 浮動氣囊坐墊','air','40 × 40 公分（同型號入口網）',['40'],'入口網列 6 公分；原廠簡介寫 2 吋',null,hand,'原廠標示長照 B 款，但標示高度與入口網不同，訂購前核對實品。這筆不推定身障基礎或分區。','EG04','');
+row('L2AS4005DBU0000','HS-011','HS-011 浮動氣囊坐墊','air','40 × 40 公分（同型號入口網）',['40'],'入口網列 6 公分；原廠簡介寫 2 吋（約 5 公分）',null,hand,'原廠標示長照 B 款，但標示高度與入口網不同，訂購前核對實品。身障項次還要確認。','EG04','');
 row('智慧提醒氣囊減壓','Fuddo','Fuddo 智慧提醒氣囊坐墊','air',baseSize+'（同型號入口網）',['40','45'],'5.5 公分',null,hand+' 原廠另有提醒標籤操作資料。','40 公分版 64 顆、45 公分版 72 顆。提醒功能不是電動交替打氣。','EG04','');
 function get(p){return records.get(p.id);}
 function matches(p,kind,width){
@@ -94,8 +94,8 @@ function facts(p){
 function lookup(p){const x=get(p);return {l:x.l?[x.l]:[],d:x.d?[x.d]:[]};}
 function subsidy(p){
  const x=get(p), lookup=(rows,id)=>id+' '+rows.find(([n])=>n===id)[1];
- return [['長照',x.l?lookup(opts.ltc,x.l)+'（依原廠與同款公開規格對照）':'目前未確認此版本可列的長照款別。'],
- ['身障',x.d?lookup(opts.dis,x.d)+'（依原廠與同款公開規格對照）':'目前未確認此版本可列的身障項次；不直接用長照款別換算。']];
+ return [['長照',x.l?lookup(opts.ltc,x.l)+'（依原廠公開規格）':'目前未確認此版本可列的長照款別。'],
+ ['身障',x.d?lookup(opts.dis,x.d)+'（依原廠公開規格）':'身障項次還沒查到，請先問輔具中心。']];
 }
 function sources(p){
  const x=get(p),a=[{url:x.url,label:p.brand==='光星 NOVA'&&x.model.startsWith('Spex')?'看臺灣代理同款尺寸與規格':'看原廠同款規格與照片'},...(x.links||[])];

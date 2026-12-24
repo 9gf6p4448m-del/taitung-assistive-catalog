@@ -53,11 +53,11 @@ const get=p=>records.get(p.id), fields=[['型式',x=>label(x)],['原廠標示承
 function label(x){return x.kind==='sling'?'替換吊帶':types.find(([k])=>k===x.kind)[1];}
 function status(x){
  if(x.flag==='molift')return '原廠手冊列 Smart 150 可搭配 MediumBack Padded（XS 至 XXL）及 MediumBack Net（XXS 至 XXL）。臺灣代理頁未分材質與料號，請核對實際版本及吊架。原廠料號可按版本與尺寸查表。';
- if(x.flag==='training')return '不同於全身懸吊移位吊帶；未查到此處可確認的實機配對。';
+ if(x.flag==='training')return '不同於全身懸吊移位吊帶；可以搭配哪幾台移位機，請向廠商確認。';
  if(x.flag==='pair')return '原廠明列配對：PL150NPY × SL-YPH400。請再核對實機吊架／接頭、適用尺寸與整組承重。';
  if(x.flag==='included')return '原廠列隨附：'+x.included+'；未查到替換料號。';
  if(x.flag==='overseas')return '海外原廠列標準六點吊架及網布吊帶 S／M／L（SL-UMH831／832／833）；臺灣實機配置未核實，不列為已確認配對。';
- if(x.kind==='stand'&&['TL-400SA','ReTurn7500i','Raiser Pro'].includes(x.model))return '此處不是懸吊吊帶配對資料。';
+ if(x.kind==='stand'&&['TL-400SA','ReTurn7500i','Raiser Pro'].includes(x.model))return '這台是站立型移位機，用的是助起帶，不是懸吊吊帶。';
  return '未查到原廠明列的相容配對；不能靠掛點數或同品牌判定。';
 }
 function pairing(p){

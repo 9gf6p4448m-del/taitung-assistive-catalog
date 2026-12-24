@@ -89,7 +89,7 @@
     if(cat.key==='mattress')return '既有資料是依來源A／B款標示整理，不是效果或安全等級；未改推定成每款都具有相同的氣管構造。';
     if(cat.key==='cushion')return '材質與既有款別只供認識，不代表個人減壓效果、適用性或補助核定。';
     if(cat.key==='walker')return '目前收錄帶輪助步車與訓練器，尚未收錄一般無輪助行器或拐杖，不代表市面上沒有。';
-    return '按既有資料分類，只供認識產品，不代表個人適用性、補助核定或臺東現貨。';
+    return '依產品類型分類，只供認識產品，不代表個人適用性、補助核定或臺東現貨。';
   }
   window.AT_QUICK_PICK={options:options,matches:matches,note:note,labels:labels};
 })();

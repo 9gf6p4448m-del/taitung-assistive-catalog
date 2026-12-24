@@ -26,7 +26,7 @@ window.AT_DM_WHEEL_REVIEW={
     "f": [
       "recline"
     ],
-    "note": "入口網同型號資料描述可向後躺；未見整椅傾倒的同款說明。",
+    "note": "入口網同型號資料描述可向後躺；沒有看到整張椅子可傾倒的說明。",
     "url": "https://newrepat.sfaa.gov.tw/home/pavs/product/detail/2c90e4c76e7cc273016e7cc3b7fd0d26",
     "source": "輔具資源入口網同型號資料",
     "photo": "以功能文字分型，照片未核對"
@@ -81,7 +81,7 @@ window.AT_DM_WHEEL_REVIEW={
   "祥巽::SC-2324A-AB-6": {
     "k": "basic",
     "f": [],
-    "note": "照片與入口網說明為固定扶手、固定靠腳的基本型；資料列椅背可折。",
+    "note": "入口網列為固定扶手、固定靠腳的基本型；資料列椅背可折。",
     "url": "https://newrepat.sfaa.gov.tw/home/pavs/product/detail/2c90e4c76e7cc273016e7cc3b7f90d19",
     "source": "輔具資源入口網同型號資料",
     "photo": "已核對來源照片"
@@ -89,7 +89,7 @@ window.AT_DM_WHEEL_REVIEW={
   "祥巽::SC-AE1B-1-AB": {
     "k": "basic",
     "f": [],
-    "note": "照片與入口網說明為固定扶手、固定靠腳的基本型；資料列椅背可折。",
+    "note": "入口網列為固定扶手、固定靠腳的基本型；資料列椅背可折。",
     "url": "https://newrepat.sfaa.gov.tw/home/pavs/product/detail/2c90e4c76e7cc273016e7cc3b7f90d18",
     "source": "輔具資源入口網同型號資料",
     "photo": "已核對來源照片"
@@ -97,7 +97,7 @@ window.AT_DM_WHEEL_REVIEW={
   "祥巽::SC-9516B-AB": {
     "k": "b",
     "f": [],
-    "note": "入口網列輕量鋁合金；照片與資料未支持把固定扶手標成可掀移位款。",
+    "note": "入口網列輕量鋁合金；資料都是固定扶手，不是可掀扶手的移位款。",
     "url": "https://newrepat.sfaa.gov.tw/home/pavs/product/detail/2c90e4c76e7cc273016e7cc3b7f80d16",
     "source": "輔具資源入口網同型號資料",
     "photo": "已核對來源照片"
@@ -105,7 +105,7 @@ window.AT_DM_WHEEL_REVIEW={
   "祥巽::SC-BB1-1-AB": {
     "k": "basic",
     "f": [],
-    "note": "照片與入口網資料顯示固定扶手和靠腳，按基本型收錄。",
+    "note": "入口網資料列固定扶手和靠腳，按基本型收錄。",
     "url": "https://newrepat.sfaa.gov.tw/home/pavs/product/detail/2c90e4c76e7cc273016e7cc3b7f60d10",
     "source": "輔具資源入口網同型號資料",
     "photo": "已核對來源照片"
@@ -113,7 +113,7 @@ window.AT_DM_WHEEL_REVIEW={
   "祥巽::SC-BB3-AB": {
     "k": "basic",
     "f": [],
-    "note": "照片與入口網資料顯示固定扶手、可拆式升降腳架；能拆腳架不等於側邊可移位。",
+    "note": "入口網資料列固定扶手、可拆式升降腳架；能拆腳架不等於側邊可移位。",
     "url": "https://newrepat.sfaa.gov.tw/home/pavs/product/detail/2c90e4c76e7cc273016e7cc385b20b06",
     "source": "輔具資源入口網同型號資料",
     "photo": "已核對來源照片"
@@ -121,7 +121,7 @@ window.AT_DM_WHEEL_REVIEW={
   "祥巽::SC-9520B-AB": {
     "k": "b",
     "f": [],
-    "note": "入口網列輕量鋁合金與可折椅背，照片亦顯示固定扶手。",
+    "note": "入口網列輕量鋁合金與可折椅背，固定扶手。",
     "url": "https://newrepat.sfaa.gov.tw/home/pavs/product/detail/2c90e4c76e7cc273016e7cc3b7e90ce2",
     "source": "輔具資源入口網同型號資料",
     "photo": "已核對來源照片"
@@ -129,7 +129,7 @@ window.AT_DM_WHEEL_REVIEW={
   "頤辰::YC-972C(骨科腳)鐵製輪椅": {
     "k": "a",
     "f": [],
-    "note": "入口網列鐵製車架；照片顯示固定扶手與可拆式升降腿靠。未用此處的型式去判補助款別。",
+    "note": "入口網列鐵製車架；固定扶手與可拆式升降腿靠。這裡的型式不等於補助款別。",
     "url": "https://yichen-tw.com/dm.php?c=2&i=2&f=972.jpg#main",
     "source": "原廠產品頁",
     "photo": "已核對來源照片"
@@ -139,7 +139,7 @@ window.AT_DM_WHEEL_REVIEW={
     "f": [
       "recline"
     ],
-    "note": "同款小輪照片可見高背及升降腿靠，入口網另明列椅背可後躺；沒有推定空中傾倒。",
+    "note": "同款小輪照片可見高背及升降腿靠，入口網另明列椅背可後躺；沒有寫到整張椅子可傾倒。",
     "url": "https://newrepat.sfaa.gov.tw/home/pavs/product/detail/4bc1e2b48804471e01892931ee7368c5",
     "source": "輔具資源入口網同型號資料",
     "photo": "已核對來源照片"
@@ -149,7 +149,7 @@ window.AT_DM_WHEEL_REVIEW={
     "f": [
       "transfer"
     ],
-    "note": "20 吋後輪版：頤辰列為移位款，入口網記載扶手可後掀、靠腳可拆。",
+    "note": "20 吋後輪版：原廠列為移位款，入口網寫扶手可後掀、腳靠可拆。",
     "url": "https://yichen-tw.com/dm.php?c=2&i=4&f=YC-925220.jpg#main",
     "source": "原廠中輪產品頁",
     "photo": "已核對來源照片"
@@ -167,7 +167,7 @@ window.AT_DM_WHEEL_REVIEW={
   "頤辰::YC-1000 手動輪椅": {
     "k": "basic",
     "f": [],
-    "note": "照片顯示大後輪和基本椅背；入口網列鋁合金、雙煞車與中置踏板。",
+    "note": "大後輪、基本椅背；入口網列鋁合金、雙煞車與中置踏板。",
     "url": "https://newrepat.sfaa.gov.tw/home/pavs/product/detail/4bc1e2b48804471e018919c78b335f3a",
     "source": "輔具資源入口網同型號資料",
     "photo": "已核對來源照片",
@@ -179,7 +179,7 @@ window.AT_DM_WHEEL_REVIEW={
   "頤辰::YC-868LAJ 手動輪椅": {
     "k": "basic",
     "f": [],
-    "note": "入口網同型號資料列 24 吋後輪、鋁合金與椅背可折。沒有從名稱相近的型號套規格。",
+    "note": "入口網資料：24 吋後輪、鋁合金、椅背可折。",
     "url": "https://newrepat.sfaa.gov.tw/home/pavs/product/detail/4bc1e2b48804471e018919b8c6c75d03",
     "source": "輔具資源入口網同型號資料",
     "photo": "已核對來源照片",
@@ -191,7 +191,7 @@ window.AT_DM_WHEEL_REVIEW={
   "頤辰::YC-868／20\" 手動輪椅": {
     "k": "basic",
     "f": [],
-    "note": "照片與入口網資料對應 20 吋中輪版本，列鋁合金與椅背可折；不是 YC-868LAJ 24 吋版。",
+    "note": "20 吋中輪版本：鋁合金、椅背可折（24 吋後輪的是 YC-868LAJ）。",
     "url": "https://newrepat.sfaa.gov.tw/home/pavs/product/detail/4bc1e2b48804471e0189199affe7555a",
     "source": "輔具資源入口網同型號資料",
     "photo": "已核對來源照片"
@@ -223,7 +223,7 @@ window.AT_DM_WHEEL_REVIEW={
     "f": [
       "recline"
     ],
-    "note": "同款照片及入口網登錄為高背躺式，列雙氣壓桿與椅背可後折；未標整椅傾倒。",
+    "note": "入口網登錄為高背躺式，列雙氣壓桿與椅背可後折；未標整椅傾倒。",
     "url": "https://newrepat.sfaa.gov.tw/home/pavs/product/detail/2c90e4c76e7cc273016e7cc40b0e181d",
     "source": "輔具資源入口網同型號資料",
     "photo": "已核對來源照片"
@@ -233,7 +233,7 @@ window.AT_DM_WHEEL_REVIEW={
     "f": [
       "transfer"
     ],
-    "note": "入口網列自推與照護兩種後輪使用方式、扶手可掀拆；共用照片不能分辨 168 與 188 的細部差異。",
+    "note": "入口網列自推與照護兩種後輪使用方式、扶手可掀拆；168 和 188 用同一張照片，細部差異要問廠商。",
     "url": "https://newrepat.sfaa.gov.tw/home/pavs/product/detail/2c90e4c76e7cc273016e7cc3bb9f16c2",
     "source": "輔具資源入口網同型號資料",
     "photo": "共用照片，只比對外觀"
@@ -241,7 +241,7 @@ window.AT_DM_WHEEL_REVIEW={
   "必翔::PH-184F 輕便手動輪椅": {
     "k": "b",
     "f": [],
-    "note": "入口網名稱明列輕便手動型及椅背可折；共用照片不代表和 PH-164F 全部零件相同。",
+    "note": "入口網名稱明列輕便手動型及椅背可折；和 PH-164F 用同一張照片，零件不一定完全相同。",
     "url": "https://newrepat.sfaa.gov.tw/home/pavs/product/detail/2c90e4c76e7cc273016e7cc3bb9e16bc",
     "source": "輔具資源入口網同型號資料",
     "photo": "共用照片，只比對外觀"
@@ -251,7 +251,7 @@ window.AT_DM_WHEEL_REVIEW={
     "f": [
       "transfer"
     ],
-    "note": "必翔列快拆移位款，入口網列扶手可掀拆及照護輪；與 188 分開看來源。",
+    "note": "必翔列快拆移位款，入口網列扶手可掀拆及照護輪；和 188 是不同款。",
     "url": "https://www.pshc.com.tw/mobile/goods.php?id=338",
     "source": "必翔同型號產品頁",
     "photo": "共用照片，只比對外觀"
@@ -259,7 +259,7 @@ window.AT_DM_WHEEL_REVIEW={
   "必翔::PH-164 輕便手動輪椅": {
     "k": "b",
     "f": [],
-    "note": "必翔原產品名稱列輕便型；同款照片與資料可辨固定扶手及一般手動車架。",
+    "note": "必翔原產品名稱列輕便型；資料列固定扶手及一般手動車架。",
     "url": "https://www.pshc.com.tw/goods.php?id=322",
     "source": "必翔同型號產品頁",
     "photo": "已核對來源照片"
@@ -267,7 +267,7 @@ window.AT_DM_WHEEL_REVIEW={
   "必翔::PH-164F 輕便手動輪椅": {
     "k": "b",
     "f": [],
-    "note": "必翔原產品名稱列 PH-164F 輕便型；入口網列椅背可折，照片與 184F 共用，不套用其他規格。",
+    "note": "必翔原產品名稱列 PH-164F 輕便型；入口網列椅背可折，和 184F 用同一張照片，規格不一定相同。",
     "url": "https://www.pshc.com.tw/goods.php?id=327",
     "source": "必翔同型號產品頁",
     "photo": "共用照片，只比對外觀"
@@ -304,7 +304,7 @@ window.AT_DM_WHEEL_REVIEW={
     "f": [
       "fold"
     ],
-    "note": "臺灣代理列高活動型與鈦合金車架；Q-Lock 可收折，不能因照片像剛性車就判定不能折。",
+    "note": "臺灣代理列高活動型與鈦合金車架；Q-Lock 可收折，其實可以收折。",
     "url": "https://www.ande.com.tw/p-detail.php?p=136",
     "source": "臺灣代理同型號資料",
     "photo": "已核對來源照片"
@@ -332,7 +332,7 @@ window.AT_DM_WHEEL_REVIEW={
     "f": [
       "fold"
     ],
-    "note": "臺灣代理列 QXi／QX 為摺疊型，三臂交叉支撐，可調座高與重心；未把系列選配當成各款標準配備。",
+    "note": "臺灣代理列 QXi／QX 為摺疊型，三臂交叉支撐，可調座高與重心；系列選配不一定是標準配備。",
     "url": "https://www.ande.com.tw/p-detail.php?p=133",
     "source": "臺灣代理同型號資料",
     "photo": "已核對來源照片"
@@ -342,7 +342,7 @@ window.AT_DM_WHEEL_REVIEW={
     "f": [
       "fold"
     ],
-    "note": "臺灣代理明列輕量鋁合金、折疊式交叉支架與模組選件；未將可選配直接歸為量身訂製。",
+    "note": "臺灣代理明列輕量鋁合金、折疊式交叉支架與模組選件；可以選配不等於量身訂製。",
     "url": "https://www.ande.com.tw/p-detail.php?p=132",
     "source": "臺灣代理同型號資料",
     "photo": "已核對來源照片"
@@ -352,7 +352,7 @@ window.AT_DM_WHEEL_REVIEW={
     "f": [
       "fold"
     ],
-    "note": "光星列「調整活動型」；照片和產品說明有可調後輪位置及可折車架。",
+    "note": "光星列「調整活動型」；產品說明列可調後輪位置及可折車架。",
     "url": "https://www.novaortho.com.tw/product/106",
     "source": "原廠同型號資料",
     "photo": "已核對來源照片"
@@ -362,7 +362,7 @@ window.AT_DM_WHEEL_REVIEW={
     "f": [
       "fold"
     ],
-    "note": "光星列「調整活動型」；可看同款照片、後輪位置調整及折合方式。",
+    "note": "光星列「調整活動型」；後輪位置調整及折合方式。",
     "url": "https://www.novaortho.com.tw/product/4",
     "source": "原廠同型號資料",
     "photo": "已核對來源照片"
@@ -370,7 +370,7 @@ window.AT_DM_WHEEL_REVIEW={
   "維順 Heartway::HW5 主動式高活動手動輪椅": {
     "k": "active",
     "f": [],
-    "note": "維順展商的 HW5 同型號頁列主動自推設計，座高、座角和重心可調；不沿用碳纖版本的細部規格。",
+    "note": "維順展商的 HW5 同型號頁列主動自推設計，座高、座角和重心可調；碳纖版本的細部規格不一定相同。",
     "url": "https://www.medicalexpo.com/prod/heartway-medical-products/product-88967-1110920.html",
     "source": "維順展商資料（HW5）",
     "photo": "以功能文字分型，照片未核對"
@@ -378,7 +378,7 @@ window.AT_DM_WHEEL_REVIEW={
   "維順 Heartway::HW5J 兒童剛性高活動輪椅": {
     "k": "active",
     "f": [],
-    "note": "維順展商的 HW5J 同型號頁列兒童用剛性自推型；不推定臺灣配置或補助。",
+    "note": "維順展商的 HW5J 同型號頁列兒童用剛性自推型；臺灣的配置和補助要另外確認。",
     "url": "https://www.medicalexpo.com/prod/heartway-medical-products/product-88967-1110927.html",
     "source": "維順展商資料（HW5J）",
     "photo": "以功能文字分型，照片未核對"
@@ -386,7 +386,7 @@ window.AT_DM_WHEEL_REVIEW={
   "維順 Heartway::HW6R 剛性輕量高活動輪椅": {
     "k": "active",
     "f": [],
-    "note": "維順展商的 HW6R 同型號頁列剛性輕量自推型；不與折疊版混用。",
+    "note": "維順展商的 HW6R 同型號頁列剛性輕量自推型；和折疊版是不同款。",
     "url": "https://www.medicalexpo.com/prod/heartway-medical-products/product-88967-867077.html",
     "source": "維順展商資料（HW6R）",
     "photo": "以功能文字分型，照片未核對"
@@ -396,7 +396,7 @@ window.AT_DM_WHEEL_REVIEW={
     "f": [
       "fold"
     ],
-    "note": "兩份政府資料對應同一個第23屆創新研究獎：型號紀錄寫 HW6F，作品專頁寫可收折的高活動型 HW6。按此分型，不沿用照片判定現售配置。",
+    "note": "兩份政府資料對應同一個第23屆創新研究獎：型號紀錄寫 HW6F，作品專頁寫可收折的高活動型 HW6。依這份資料分型；現在賣的配置請問廠商。",
     "url": "https://www.sme.gov.tw/award/files/20461/78AA3CB5-19FF-4A73-807C-7AF83EF18032#page=1",
     "source": "政府獲獎紀錄（HW6F 型號）",
     "photo": "獲獎專頁照片標為 HW6，未當成現售配置照片",

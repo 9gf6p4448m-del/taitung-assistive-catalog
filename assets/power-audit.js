@@ -165,7 +165,7 @@
     var id=p.id,r=Object.prototype.hasOwnProperty.call(registry,id)&&registry[id];
     var s=window.AT_POWER_COMPARE.get(p);
     if(s&&s.gaps)return {model:s.model,url:s.url,kind:'spec',gaps:s.gaps,comment:s.note};
-    if(r)return {model:r[0],url:r[1],kind:'registry',comment:'已查到此型號的官方登錄，但該頁未列比較規格。請用精確型號向原廠或輔具中心核對，不用其他版本代填。'};
+    if(r)return {model:r[0],url:r[1],kind:'registry',comment:'已查到此型號的官方登錄，但那一頁沒有列出可以比較的規格。請用精確型號向原廠或輔具中心確認；其他版本的規格不一定相同。'};
     if(!s)return null;
     return {model:s.model,url:s.url,kind:'spec',gaps:gaps[id]||[]};
   }
