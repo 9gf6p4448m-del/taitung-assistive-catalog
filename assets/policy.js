@@ -1,6 +1,4 @@
-/* Shared policy and family-facing safety copy. Verified 2026-12-09.
-   No automatic eligibility, reimbursement or clinical suitability calculation. */
-(function(){
+(function(){var brandShow={"耀宏儀器 YAHO": "耀宏 YAHO", "耀宏醫療 YAHO": "耀宏 YAHO", "必翔銀髮事業": "必翔", "台灣安愛工業": "安愛", "艾品國際": "艾品", "來而康生技": "來而康", "國睦工業": "國睦", "強生醫療": "強生", "強生醫療儀器": "強生", "強生醫療 Molift": "強生", "淳碩": "淳碩 True Source", "淳碩 TrueSource": "淳碩 True Source", "祥巽企業": "祥巽", "富士康": "富致康", "富致康醫療器材": "富致康", "日華國際 感恩使者": "日華 感恩使者", "感恩使者": "日華 感恩使者", "日華": "日華 感恩使者", "勝邦福": "勝邦福樂智 PLATZ", "PLATZ 勝邦福樂智": "勝邦福樂智 PLATZ", "廣翰實業": "廣翰", "豐康國際企業": "豐康", "FAMICA": "Famica", "北匠醫療輔具": "北匠", "天群 EZ-GO": "天群", "天群 Guldmann": "天群", "安德 RGK／QUICKIE": "安德", "安德貿易（Gemino／Trust Care）": "安德", "雃博／ROHO": "ROHO（雃博代理）", "雃博": "雃博 Wellell", "樂匠Z": "Paramount Bed（八樂夢）"};window.AT_BRAND_SHOW=function(b){b=String(b||'');return brandShow[b]||b;};
   var sources={
     ltc:'https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0070059',
     groups:'https://law.moj.gov.tw/LawClass/LawGetFile.ashx?FileId=0000398330&lan=C',

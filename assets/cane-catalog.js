@@ -1,4 +1,3 @@
-/* Five neutral cane entries, checked2026-12-09. No original record replaced. */
 (function(){'use strict';var entries=[
   {
     "cat": "walker",
@@ -916,12 +915,11 @@ var c=AT_CATEGORIES.walker;
 entries.forEach(function(x){var p=x.product;if(c.items.some(function(v){return v.id===p.id;}))throw new Error('Duplicate cane ID '+p.id);c.items.push(p);AT_CATALOG_EVIDENCE.records[p.id]=x.evidence;if(c.brandOrder.indexOf(p.brand)<0)c.brandOrder.push(p.brand);});
 c.footerNote='本站收錄68筆拐杖、助行器與訓練器，其中拐杖14筆；不是完整市場目錄，不是品牌推薦或臺東庫存清單。原廠規格、臺灣詢問頁及政府登錄是不同來源；未核實補助不加給付標籤。';
 var caneRule=AT_FAMILY.rules.find(function(r){return r.id==='gap-cane';});['手杖','醫療拐杖'].forEach(function(x){if(caneRule.aliases.indexOf(x)<0)caneRule.aliases.push(x);});
-// Exact cane identifiers must not match a neighbouring suffix or explanatory note.
+
 function caneKey(q){return String(q||'').normalize('NFKC').toLowerCase().replace(/[\s\-－–—]+/g,'');}
 var exactCane={};c.items.filter(function(p){return ['單點拐杖','四腳拐杖','腋下拐杖','前臂拐杖'].indexOf(p.type)>=0;}).forEach(function(p){String(p.model||'').split(/[/／]/).concat(p.searchAliases||[]).forEach(function(x){var k=caneKey(x);if(k){if(!exactCane[k])exactCane[k]=[];if(exactCane[k].indexOf(p.id)<0)exactCane[k].push(p.id);}});});
 var previousMatches=AT_FAMILY.matches;AT_FAMILY.matches=function(p,cat,q,local){var exact=exactCane[caneKey(q)];return (!exact||exact.indexOf(p.id)>=0)&&previousMatches(p,cat,q,local);};
 
-// Model-level spec crosswalk, not model approval; keep original catalogue flags untouched.
 var ltcBasis='https://gazette.nat.gov.tw/EG_FileManager/eguploadpub/eg031113/ch08/type1/gov70/num29/Eg.pdf';
 var disBasis='https://gazette.nat.gov.tw/EG_FileManager/eguploadpub/eg028199/ch08/type1/gov70/num27/images/Eg01.pdf#page=22';
 var reviewByModel={

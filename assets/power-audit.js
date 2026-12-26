@@ -1,5 +1,5 @@
 (function(){
-  // Individually opened the exact SFAA product entries. These are registrations, not specifications.
+
   var registry={
   "維順 Heartway::P23C 電動輪椅": [
     "P23C",
@@ -146,7 +146,7 @@
     "https://newrepat.sfaa.gov.tw/home/pavs/product/detail/2c90e4c76e7cc273016e7cc3b7af0c12"
   ]
 };
-  // List missing subfields even when the other half of a combined comparison column is present.
+
   var gaps={
     '康揚::炫風馬M 標準椅':['跨選配的一致車寬','各座椅版本座深對照'],
     '康揚::炫風馬M 擺位椅':['車寬','各配置的電動調整對照'],
@@ -158,7 +158,7 @@
     '必翔::888WNLL 電動輪椅':['迴轉數值','座寬與座深','可調功能'],
     '康揚::EVO Lectus':['各配置座椅尺寸與迴轉數值']
   };
-  // 2026-12-18：輔具資源入口網補收的電動輪椅，只有登錄、沒有比較規格。
+
   if(window.AT_PORTAL_COVERAGE)Object.keys(window.AT_PORTAL_COVERAGE.power).forEach(function(id){if(!Object.prototype.hasOwnProperty.call(registry,id))registry[id]=window.AT_PORTAL_COVERAGE.power[id];});
   function get(p){
     if(!p||p.type!=='電動輪椅')return null;

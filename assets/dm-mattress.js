@@ -15,8 +15,7 @@ const videos={'Domus-uye':'4nRMNTrUky4','Domus-uye Plus':'AKSN0BKOXdg','Domus 3D
 const turnManual='https://tw.wellell.com/storage/media/tw/products/User%20Manual/%E6%B8%9B%E5%A3%93%E6%B0%A3%E5%A2%8A%E5%BA%8A%E8%AA%AA%E6%98%8E%E6%9B%B8/856002-5000_V1.0_Optima%20Turn_%E7%BF%BB%E8%BA%AB%E6%B0%A3%E5%A2%8A%E5%BA%8A%E8%AA%AA%E6%98%8E%E6%9B%B8_%20TW_220210.pdf';
 const baseText='這是規格對照或原廠標示，不是機關認定。以實際床墊、主機、保固及評估核定為準。';
 const abNote='長照 EG01（A 款）與 EG02（B 款）是兩個不同的給付項目。有些原廠標示同一張床墊兩款規格都符合；這不代表可以同時申請兩項，也不是自己挑一項，要申請哪一項依照管專員評估與核定。';
-// type flags: a=alternating; t=assisted turning; r=manufacturer states retention time (not powered runtime).
-// l/d are separate schemes. The first two numbers are not inferred from the legacy tags.
+
 const rows=[
  ['TS-10V','a','190 × 85 × 10','4 吋／18 管，尼龍＋PVC','30–120','原廠配套旋鈕主機；三管交替',null,'PVC 管不套用 PU 管的長照 B 或身障基礎型規格。','1',''],
  ['TS-10A','a','190 × 85 × 10','4 吋／20 管，尼龍＋TPU','30–120',knob,null,'原廠列主機總出氣約 8 L/min，並非單管流量。','12',''],

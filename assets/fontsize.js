@@ -1,4 +1,3 @@
-/* v63：電子型錄各頁共用首頁的「字體大小」設定（同一個 wheelchair_font_v1）。 */
 (function(){
   if(typeof document==='undefined'||!document.documentElement)return;
   var KEY='wheelchair_font_v1',OK=['100%','118%','135%'];

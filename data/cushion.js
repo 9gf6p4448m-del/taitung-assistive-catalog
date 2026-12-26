@@ -1,4 +1,3 @@
-// 輪椅座墊設定與實查資料檔（資料來源：各品牌／販售商官網、康揚官網與衛福部社家署「輔具資源入口網」，查證日 2026-12-07）
 (function () {
   var GOV_BASE = 'https://newrepat.sfaa.gov.tw/home/pavs/product/detail/';
   var BRANDS = {
@@ -21,7 +20,6 @@
     '弘采／Comfort', '喬福醫療'
   ];
 
-  // 2 款康揚官網查證資料（官網明確標示為長照 E 款 / 身障項次 119）
   var KARMA_CUSHIONS = [
     {
       id: '康揚::Vicair 專家五 O2 氣墊座（Vicair Adjuster O2）',
@@ -85,8 +83,6 @@
     }
   ];
 
-  // 35 款衛福部「輔具資源入口網」查證產品（搭配各品牌／販售商官網實查單品連結與補助標示）
-  // 欄位：[brand, type, name, feats, govId, license, warranty, notes, siteUrl, grade, gradeDetail]
   var GOV_CUSHIONS = [
     ['光星 NOVA', '凝膠座墊（C／D款）', 'GeLive 凝膠適型座墊 底座子系統-座墊', ['高減壓防壓瘡', '免頻繁打氣'], '4bc1e2b4932907af01934e3db9e411e8', '衛部醫器製壹字第 009856 號', '主體保固兩年', '光星官網列有 16吋/18吋，未標示 A–G 款別', 'https://www.novaortho.com.tw/product/162', '', ''],
     ['光星 NOVA', '其他／未標示款別', 'Spex Standard 標準廓形 底座子系統-座墊', ['擺位／適形支撐'], '4bc1e2b4932907af01934e257c460ed6', '衛部醫器輸壹字第023228號', '主體保固兩年', '官網僅標行動等級，未標 A–G 款別', 'https://www.novaortho.com.tw/product/48', '', ''],

@@ -1,9 +1,7 @@
 (function(){
   var evidence=window.AT_CATALOG_EVIDENCE, cats=window.AT_CATEGORIES;
   var dated='2026-12-11';
-  // This allowlist is for URLs with product-specific destinations proven to have
-  // been reused as a brand fallback. Do not infer incompatibility from a shared
-  // URL alone: product-series pages, multi-model manuals and registries can be valid.
+
   var specific={
     'https://tw.bestcare-md.com/?product/18.html':{keep:/::PL150NE /,overview:'https://tw.bestcare-md.com/'},
     'https://www.padstaiwan.com/h/ProductDetail?key=779882251622&productId=1046':{keep:/::Liko Viking M /,overview:'https://www.padstaiwan.com/'},
@@ -65,7 +63,7 @@
         return v;
       }).filter(Boolean);
       var seen={};
-      // Keep the exact-model link if a directory replacement already exists.
+
       next.sort(function(a,b){return Number(b.main)-Number(a.main);});
       e.links=next.filter(function(l){var key=l.url;if(seen[key])return false;seen[key]=true;return true;});
       if(crossed)addStat(k,'crossCards');

@@ -1,4 +1,3 @@
-/* Walking-aid evidence, 2026-12-16. Product codes are crosswalks, not individual approval. */
 (function(){
   'use strict';
   var c=AT_CATEGORIES.walker, checked='2026-12-16';

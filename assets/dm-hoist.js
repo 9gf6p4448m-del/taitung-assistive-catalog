@@ -10,7 +10,7 @@ const safety='https://www.fda.gov.tw/tc/csmnewsContent.aspx?id=8058&mid=270';
 const types=[['electric','電動懸吊式'],['hydraulic','手動油壓式'],['stand','站立輔助式'],['track','軌道式']];
 const opts={ltc:[['ED07','移位機']],ltcAdd:[['ED08','移位機吊帶']],dis:[['55','人力型移位機'],['56','電動型移位機']],disAdd:[['57','移位機吊帶']]};
 const rows=[
- // Same-model sources. Loads are as stated on the identified component, not combined limits.
+
  ['PL150NE','electric',best+'18.html','150 公斤','電動升降；腳座可開合'],
  ['PL150NP','electric',best+'19.html','150 公斤','可折疊收納；120 × 54 × 28 公分'],
  ['PL150NPY','electric',best+'20.html','150 公斤','可折疊；原廠另列乘車用途','pair'],

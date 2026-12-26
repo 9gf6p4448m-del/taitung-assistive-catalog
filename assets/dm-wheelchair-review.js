@@ -1,4 +1,3 @@
-/* Product-design audit, not a subsidy crosswalk. 2026-12-17. */
 window.AT_DM_WHEEL_REVIEW={
   "祥巽::58C1": {
     "k": "recline",

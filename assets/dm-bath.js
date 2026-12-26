@@ -27,11 +27,11 @@ function lookup(p){
  if(!review(p)||p.govOnly)return {l:[],d:[]};
  const u=use(p),r=review(p),wash=u==='shower'||u==='dual', toilet=u==='toilet'||u==='dual';
  const l=[...(wash?['EA01-3']:[]),...(toilet?['EA01-2']:[])];
- // Official base items are indexed by the documented use, not by eligibility.
+
  const d=[...(wash?['167']:[]),...(toilet?['168']:[])];
  if(r.arms&&/原廠列項次 170/.test(r.arms))d.push('170');
  if(r.tilt&&/^原廠列 172/.test(r.tilt))d.push('172');
- // No source here has verified both the exact locking configuration and pelvic belt.
+
  return {l,d};
 }
 function details(p){
@@ -53,6 +53,7 @@ function sources(p){
  const first={url:p.site||p.url,label:/\.jpg(?:$|[?#])/i.test(p.url)?'看原廠同型號型錄圖':'看品牌原廠產品頁／照片'};
  const out=first.url?[first]:[];
  if(e.source&&e.source!==first.url)out.push({url:e.source,label:'看原廠同型號手冊或配備文件'});
+ if(p.gov)out.push({url:p.gov,label:'看衛福部輔具資源入口網的同型號資料'});
  return out.filter(s=>/^https:\/\//.test(s.url));
 }
 const models={'好方便 201':'CC5050','保時潔':'CC-5051','AQUA 介護':'AQUA','AMiGO':'AMiGO','Baja':'Baja','KING plus':'KING plus'};

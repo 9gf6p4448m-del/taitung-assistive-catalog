@@ -1,4 +1,3 @@
-/* Independently checked, additive coverage entries. No inherited eligibility or inventory. */
 (function(){'use strict';var entries=[
   {
     "cat": "bath",

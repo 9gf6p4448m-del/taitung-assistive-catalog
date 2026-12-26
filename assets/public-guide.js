@@ -1,5 +1,5 @@
 (function(){
-  // Presentation and public source supplements only; the 496 catalog records and IDs stay intact.
+
   var qp=AT_QUICK_PICK,prevOptions=qp.options,prevMatch=qp.matches,prevNote=qp.note;
   var byId={};Object.keys(AT_CATEGORIES).forEach(function(k){AT_CATEGORIES[k].items.forEach(function(p){byId[p.id]=k;});});
   var foldId='建迪::HS-268 電動摺疊式4輪代步車';

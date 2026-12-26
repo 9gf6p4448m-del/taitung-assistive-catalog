@@ -1,4 +1,3 @@
-// Official-source, partial catalog. Checked 2026-12-09.
 (function(){
 window.AT_CATEGORIES=window.AT_CATEGORIES||{};
 window.AT_CATEGORIES.smart={

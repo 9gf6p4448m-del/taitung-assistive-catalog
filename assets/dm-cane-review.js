@@ -1,4 +1,3 @@
-/* Same-model product-design evidence; no subsidy eligibility inference. */
 window.AT_DM_CANE_REVIEW={
   "康揚::輕便拐（KARMA Cane 03）": {
     "type": "single",

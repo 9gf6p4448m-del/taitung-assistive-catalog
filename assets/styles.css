@@ -129,8 +129,6 @@ footer{max-width:980px;margin:0 auto;padding:8px 16px 48px;color:var(--mute);fon
   .saved-sec{border:none;padding:0;margin:0}
 }
 
-
-/* Family-first flow and responsive reflow, 2026-12-09 */
 :root{--nav-height:72px}
 main [id],main,.card{scroll-margin-top:calc(var(--nav-height) + 14px)}
 button,a,input,summary{touch-action:manipulation}
@@ -221,8 +219,6 @@ details.code summary{min-height:44px}
  .saved-item a::after{content:" (" attr(href) ")";font-size:9pt;overflow-wrap:anywhere}
 }
 
-
-/* Comparison and preserved-navigation affordances */
 #compare-tray{background:#edf4f1;border:1px solid var(--main);border-radius:12px;padding:10px 12px;margin:10px 0;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 #compare-tray p{margin:0;flex:1 1 220px;font-size:.98rem}
 #compare-status{font-size:.95rem;min-height:1.4em;color:var(--main)}
@@ -248,7 +244,6 @@ details.code summary{min-height:44px}
 .nav-hint{display:none}
 @media(max-width:640px){.nav-hint{display:block;text-align:right;font-size:.78rem;color:var(--mute);padding:0 12px 3px;line-height:1.3}}
 
-/* Category-first homepage: direct choices, not a questionnaire or global search form. */
 #category-picker{padding:0;border:0;background:transparent;margin:0 0 20px}
 #category-picker>h2{margin:0;font-size:1.45rem}
 .category-intro{margin:4px 0 16px;color:var(--mute)}
@@ -286,7 +281,6 @@ body[data-view="home"] .header-about{display:none}
 }
 @media print{#category-picker,#home-services,.category-toolbar{display:none!important}}
 
-/* Shared subtype entry: plain-language catalog labels, no photographic substitutes. */
 #step-type.quick-types{scroll-margin-top:calc(var(--nav-height) + 14px);border:2px solid var(--main);background:#fff;margin:0 0 18px}
 #step-type .big{grid-template-columns:repeat(3,minmax(0,1fr))}
 .quick-type{display:flex;flex-direction:column;gap:5px;min-width:0;min-height:146px;overflow-wrap:anywhere}
@@ -310,10 +304,8 @@ body[data-view="home"] .header-about{display:none}
 
 #count:focus,#step-type:focus{outline:4px solid #0b5cff;outline-offset:2px}
 
-/* Plain source identity; details on demand, no confidence badges. */
 .source-evidence{margin:.7rem 0;overflow-wrap:anywhere}.source-evidence summary{min-height:44px;padding:.6rem;cursor:pointer}.source-evidence dt{font-weight:700}.source-evidence dd{margin:0 0 .65rem}.source-attention{border-left:4px solid #94630b;padding:.6rem .8rem;background:#fff8e8;line-height:1.6}.source-evidence a,.source-link{overflow-wrap:anywhere}.source-evidence summary:focus-visible,.source-evidence a:focus-visible{outline:4px solid #17634f;outline-offset:3px}
 
-/* Official resource entry, distinct from product evidence and local service. */
 #official-resources{margin:0 0 16px;display:flex;align-items:flex-start;flex-wrap:wrap;gap:8px 16px}
 #official-resources>.btn-inline{display:inline-flex;align-items:center;min-height:48px;text-decoration:none;white-space:normal;max-width:100%;overflow-wrap:anywhere}
 #official-resources details{max-width:100%;flex:1 1 200px}
@@ -321,7 +313,6 @@ body[data-view="home"] .header-about{display:none}
 #official-resources p{margin:6px 0;color:var(--mute)}
 #official-resources p .btn-inline{display:inline-block;white-space:normal;max-width:100%}
 
-/* Public-first, text-first guidance. */
 #taitung-next,#category-related{border:1px solid var(--line);border-radius:12px;padding:1rem;margin:1rem 0;background:var(--main-soft)}
 #category-related .btn-inline{margin:.25rem .4rem .25rem 0}
 .product-brief{margin:.8rem 0;line-height:1.65}.product-brief dt{font-weight:700;margin-top:.55rem}.product-brief dd{margin:.12rem 0 .5rem;overflow-wrap:anywhere}.brief-safety{border-left:3px solid var(--main);padding-left:.6rem}
@@ -330,12 +321,10 @@ body[data-view="home"] .header-about{display:none}
 #taitung-next a,#category-related a,#category-related button{white-space:normal;overflow-wrap:anywhere;max-width:100%;min-height:48px}
 @media(max-width:480px){#category-related .btn-inline{display:flex;width:100%;margin:.4rem 0}.product-brief{margin:.5rem 0}.category-examples{line-height:1.6}}
 
-/* Public review: readable short comparisons and service routes on narrow screens. */
 .local-service-routes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}.local-service-routes section{border:1px solid var(--line);border-radius:12px;padding:12px;min-width:0}.local-service-routes h3{margin-top:0}.compare-facts{overflow-wrap:anywhere}.compare-facts dt{font-weight:700}.compare-facts dd{margin:0 0 .65em}.compare-card details{margin-bottom:.65em}footer p{margin:.5em 0}@media(max-width:680px){.local-service-routes{grid-template-columns:minmax(0,1fr)}}
 
 #smart-local-guide .smart-local-route{border:1px solid var(--line);border-radius:9px;margin:8px 0;overflow-wrap:anywhere;background:#fff}.smart-local-route summary{font-weight:700;min-height:44px;align-content:center;cursor:pointer;padding:8px 12px}.smart-route-content{padding:0 12px 12px}.smart-route-content p{margin:.65em 0}.smart-route-actions{display:flex;flex-wrap:wrap;gap:8px}.smart-local-model{padding:8px 10px;border-inline-start:3px solid var(--main)}
 
-/* Public browsing: links wrap instead of requiring a sideways swipe. */
 .quick-nav-inner{flex-wrap:wrap;overflow:visible}
 .quick-nav a{white-space:normal;overflow-wrap:anywhere;max-width:100%;min-height:44px}
 .quick-nav a:focus-visible{outline-offset:-3px}
@@ -347,7 +336,6 @@ body[data-view="home"] .header-about{display:none}
 #guide{margin-top:18px}
 @media print{#official-resources{display:none!important}}
 
-/* Visible category controls, without a pop-up or automatic selections. */
 .main-product-filters>section,.main-product-filters>#smart-mode-slot{background:var(--main-soft);border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0}
 .main-product-filters :is(h2,h3){margin:0 0 8px;font-size:1.12rem}
 .main-product-filters .sub{margin:6px 0 0}
@@ -370,7 +358,6 @@ body[data-view="home"] .header-about{display:none}
 .wheel-add-card dt{font-weight:700}
 .wheel-add-card dd{margin:0;overflow-wrap:anywhere}
 
-/* 臺東生活照顧手冊：只調整外觀，保留既有結構、操作與列印規則。 */
 @font-face {
   font-family: Handbook Sans; src: local("Noto Sans CJK TC"), url("fonts/handbook-sans-regular.woff") format("woff");
   font-weight: 400; font-style: normal; font-display: swap;
@@ -390,8 +377,8 @@ body[data-view="home"] .header-about{display:none}
     --card: #fffdf8;
     --ink: #23302d;
     --mute: #4d5955;
-    --line: #cdcfc1;              /* decorative dividers */
-    --control-line: #788780;      /* boundaries that identify controls */
+    --line: #cdcfc1;
+    --control-line: #788780;
     --main: #16504c;
     --main-soft: #e4ede6;
     --warn: #f7e9df;
@@ -443,7 +430,6 @@ body[data-view="home"] .header-about{display:none}
     font-family: var(--heading); color: var(--main); font-size: 1.625rem; line-height: 1.35; letter-spacing: .02em;
   }
 
-  /* The category picker reads as a contents page rather than a grid of cards. */
   #category-picker { box-shadow: none; margin: 0 0 var(--s5); }
   .category-intro { margin: var(--s1) 0 var(--s4); }
   #category-picker #cat-tabs { display: grid; gap: var(--s4) var(--s5); padding: 0; }
@@ -470,7 +456,6 @@ body[data-view="home"] .header-about{display:none}
     #category-picker #cat-tabs { grid-template-columns: repeat(2,minmax(0,1fr)); }
   }
 
-  /* Buttons, states, information levels. Retain all labels and click areas. */
   .btn-inline,.save-btn,.chip,.af-chip,.opt,input[type="search"],
   #contact a[href^="tel:"],.scard .tel a,.links a { border-radius: var(--r); }
   .btn-inline,.save-btn,.chip,.af-chip,.opt,.reset {
@@ -569,8 +554,6 @@ body[data-view="home"] .header-about{display:none}
   }
 }
 
-/* Equal-length comparison sets align each definition row on desktop.
-   Mixed verified/unverified or differently sized sets keep their own labels. */
 @media screen and (min-width: 760px) {
   #compare-body { column-gap: var(--s4); row-gap: 0; }
   .compare-card { border-inline-start: 1px solid var(--line); padding-inline-start: var(--s3); }
@@ -590,7 +573,6 @@ body[data-view="home"] .header-about{display:none}
   }
 }
 
-/* Visible on all ten catalog card types, independent of program eligibility. */
 .card-subsidy { margin: 8px 0; border-block: 1px solid var(--line); padding: 8px 0; min-width: 0; }
 .card-subsidy h4 { margin: 0 0 4px; font-size: 1rem; color: var(--main); }
 .card-subsidy dl,.card-subsidy dd { margin: 0; }
@@ -601,7 +583,6 @@ body[data-view="home"] .header-about{display:none}
 
 .hoist-pair{border:1px solid var(--line,#bbb);border-left:4px solid var(--main);padding:.75rem;margin:.75rem 0;overflow-wrap:anywhere}.hoist-pair h4,.hoist-pair p{margin:.2rem 0 .5rem}.hoist-pair-actions{display:flex;flex-wrap:wrap;gap:.5rem}.hoist-pair-actions .btn-inline{min-height:44px;max-width:100%}
 
-/* 型錄入口沿用手冊版式；不以品牌排名，也不加入情境搜尋。 */
 #catalog-lookup {border-block-end:1px solid var(--line);margin-block-end:var(--s4);padding:0 0 var(--s3)}
 #catalog-lookup h2 {color:var(--main);margin:0 0 var(--s1);font-size:1.5rem}
 #catalog-lookup p {margin:var(--s1) 0 var(--s2)}
@@ -618,7 +599,6 @@ body[data-view="home"] .header-about{display:none}
 #catalog-lookup-status:focus {outline:2px solid var(--main);outline-offset:3px}
 @media (max-width:360px){#catalog-keyword{flex-basis:100%}}
 
-/* v46: two ways to find a product; official destinations are secondary. */
 .catalog-official{border-bottom:1px solid var(--line);padding:0 0 12px;margin:0 0 24px}
 .catalog-official h2{font-size:1rem;margin:0 0 4px}
 .official-links{display:flex;flex-wrap:wrap;column-gap:24px}
@@ -645,7 +625,6 @@ body[data-view="home"] .header-about{display:none}
 .service-actions {display:flex;flex-wrap:wrap;gap:.5rem 1rem}
 .service-actions a {min-height:44px;display:inline-flex;align-items:center;overflow-wrap:anywhere}
 
-/* ===== v62：照臺東輔具資源中心官網風格（橘色重點、深咖啡字、米白底、圓角卡片） ===== */
 :root{--bg:#fff8e9;--card:#fff;--ink:#4b2b20;--mute:#74584c;--line:#eedfca;--main:#c2410c;--main-soft:#fff0e3;--blue:#17629b;--warn:#fff0d6;--warn-line:#efd1a4;--orange:#f26522;--text-orange:#b83d0c;--shadow:0 7px 20px #6341231a}
 body{background:radial-gradient(circle at 12% 0,#ffe3c3 0,transparent 260px),radial-gradient(circle at 100% 30%,#fff0cf 0,transparent 300px),var(--bg);font-size:1.1875rem}
 a{color:var(--text-orange)}
@@ -691,28 +670,26 @@ footer a{color:#ffe3c3}
 footer p{max-width:980px;margin:0 auto}
 @media(max-width:520px){header{margin:8px 8px 0}.catalog-home-types a{min-height:72px}}
 
-/* ===== v63：照版面檢查報告修正 ===== */
-/* 標題改回和官網、種類頁一樣的黑體 */
 :root{--heading:"Handbook Sans","Noto Sans TC","Noto Sans CJK TC","PingFang TC","Microsoft JhengHei",sans-serif}
 header h1{font-family:inherit;font-weight:700;letter-spacing:.02em}
-/* 頁首圖示和種類頁一致（輪椅） */
+
 header h1::before{background:var(--orange) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='10' cy='4' r='2'/%3E%3Cpath d='M10 7v6h5l3 5M7.5 10.5a6 6 0 1 0 7.5 7.5'/%3E%3C/svg%3E") center/22px no-repeat}
-/* 首頁種類卡片：名稱比說明大 */
+
 .catalog-home-types .home-type-text{font-size:1.1875rem;line-height:1.4}
 .catalog-home-types .home-type-text strong{font-size:1.25rem;line-height:1.35;color:var(--ink)}
 .catalog-home-types .home-type-text span{font-size:1rem;margin-top:2px}
-/* 首頁「官方服務與資料」做成卡片（蓋過舊的 #taitung-next 規則） */
+
 #taitung-next.catalog-official{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px 16px;margin:16px 0 24px;box-shadow:var(--shadow)}
 #taitung-next.catalog-official > h2{font-family:inherit;font-size:1.1rem;color:var(--mute);margin:0 0 4px;letter-spacing:0}
-/* 最下方聯絡區塊，和「不確定適不適合」卡片同樣式 */
+
 #contact.help{background:#fff;border:1px solid var(--line);border-top:5px solid var(--orange);border-radius:18px;padding:16px;box-shadow:var(--shadow)}
 #contact.help #contact-heading{font-family:inherit;color:var(--ink);font-size:1.25rem}
 #contact.help a[href^="tel:"]{font-weight:700}
-/* 字至少 16px */
+
 .official-links a span,.fbtn,.category-meta,.category-action,.font-ctl span,.quick-nav a,.btn-inline,#footer-note{font-size:1rem}
-/* 鍵盤或跳轉時，目前位置不被上方快速選單擋住 */
+
 html{scroll-padding-top:120px}
-/* 畫面很矮（手機橫放、放大 200%）：快速選單不固定 */
+
 @media(max-height:520px){.quick-nav{position:static}html{scroll-padding-top:16px}}
-/* v74 第三輪：頁尾淺色說明字對比 */
+
 footer .muted,footer small,footer [class*="note"]{color:#f3dccb}

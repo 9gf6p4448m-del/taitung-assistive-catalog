@@ -1,5 +1,3 @@
-/* Exact-model, link-only pilot. Public manufacturer pages verified 2026-12-09.
-   No downloaded/hotlinked image, iframe, autoplay or video-playback assertion. */
 window.AT_OFFICIAL_MEDIA={
   '康揚::好方便 201（CC5050）':{
     url:'https://www.karma.com.tw/featured_item/cc5050/',

@@ -1,4 +1,3 @@
-// Manufacturer-backed partial catalog; reviewed 2026-12-09.
 (function(){
 window.AT_CATEGORIES=window.AT_CATEGORIES||{};
 window.AT_CATEGORIES.bath={

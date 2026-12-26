@@ -1,5 +1,5 @@
 (function(){
-  // Source evidence overlay only. Original IDs, URLs and product records remain unchanged.
+
   var items={
     '康揚::好方便 201（CC5050）':{wheel:'none',wheels:'無輪；腳管配防滑腳墊',locks:'不適用（無輪）',pelvic:'原廠頁未明列，待確認',facts:['原廠頁列固定靠背、防滑腳墊及座高調整。'],source:'https://www.karma.com.tw/featured_item/cc5050/'},
     '康揚::保時潔（CC-5051／Ergo Aqua）':{wheel:'none',wheels:'無輪；手冊列四個椅腳及腳墊',locks:'不適用（無輪）',pelvic:'手冊未明列，待確認',facts:['手冊列腳墊防滑、座高調整及可掀扶手。','原廠提醒不可當作移位用凳子；可掀扶手不代表可載人搬運。'],features:['transfer_arm'],source:'https://www.karma.com.tw/download/cc5051/?ind=1726209976717&wpdmdl=46287'},

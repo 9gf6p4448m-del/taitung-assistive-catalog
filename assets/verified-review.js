@@ -47,7 +47,6 @@
     return ({'00014-000001':'登錄資料列為家人接收；請先安排誰處理。','00016-000001':'登錄資料列有監控中心接聽；到場服務與臺東供應仍須另問。'})[p.registry]||'誰接收尚未核實；請確認是家人、客服或其他人。收到通知不等於有人到場。';
   }
 
-  // Split the common browsing paths; keep the old combined category URL valid.
   var combined='移位轉盤（ED06／身障 50）', qp=AT_QUICK_PICK;
   var discLabels={
     'disc-standing':{k:'disc-standing',t:'站立時用的轉盤',d:'放在地面，站立時使用；先評估承重與站立能力。'},

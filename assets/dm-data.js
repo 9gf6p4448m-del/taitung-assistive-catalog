@@ -1,13 +1,8 @@
 (function(root){
 'use strict';
-const shop=(name,place,phone)=>({name,place,phone});
-const geng=shop('更生醫療儀器','臺東市長沙街 176 號','089341097');
-const dong=shop('東美醫療器材行','臺東市博物館路 3-2 號','0958597976');
-const an=shop('安康健康生活館','臺東市長沙街 186 號','089331067');
-const ke=shop('東科醫療儀器材料行','臺東市開封街 346 號','089322555');
-const karma={kind:'品牌經銷點',url:'https://www.karma.com.tw/store-6/',shops:[geng]};
+const karma={kind:'品牌經銷點',url:'https://www.karma.com.tw/store-6/'};
 const nova={kind:'品牌銷售據點',url:'https://www.novaortho.com.tw/store?county=19'};
-const heng={kind:'品牌經銷點',url:'https://www.hengshen-tw.com/custom_124618.html',shops:[geng,ke]};
+const heng={kind:'品牌經銷點',url:'https://www.hengshen-tw.com/custom_124618.html'};
 const oem='https://www.novaortho.com.tw';
 const novaForearm=(product)=>({kind:'原廠列出的同款銷售據點',url:oem+'/store?category=10&product='+product+'&subcategory=24'});
 const hengBook='https://drive.google.com/file/d/1gYyrBNJRyJNDPDBdGuvhRpve19yczOpM/view?usp=sharing';
@@ -73,20 +68,20 @@ const exact={
     config:'22 吋後輪、固定扶手、腳踏板可旋轉；淨重 11.8 公斤',
     facts:['座寬 16／18 吋；座深 38 公分','','椅背可折，原廠未列收折寬','80 公斤（包含加掛的物品）']},
 
-  '康揚::舒弧3':{model:'ERG 3',url:'https://www.karma.com.tw/featured_item/ergo3/',dealer:{kind:'原廠列出的同款體驗門市',shops:[an]},facts:[
+  '康揚::舒弧3':{model:'ERG 3',url:'https://www.karma.com.tw/featured_item/ergo3/',dealer:{kind:'原廠列出的同款體驗門市'},facts:[
     '標稱座寬 41／46 公分；座深 43.5 公分','14 吋後輪：57.5／62.5 公分；20 吋：59.5／64.5 公分，各依座寬','可收折；快拆與固定輪的收折尺寸不同','115 公斤'],note:'原廠列利於移位功能；後輪尺寸與快拆／固定版本請另核對。'},
   '康揚::KM-2500':{model:'KM-2500',url:'https://www.karma.com.tw/featured_item/km-2500/',facts:[
     '標稱座寬 42／47 公分；座深 40 公分','55／60 公分，依座寬','收折 74 × 25 × 68 公分','100 公斤'],note:'僅 KM-2500，與 KM-2500L 不同。'},
-  '光星 NOVA::Caneo S 調整移位型手動輪椅(鼓剎版)':{model:'Caneo S 鼓剎版',url:oem+'/product/5',dealer:{kind:'原廠列出的同款銷售據點',url:oem+'/store?category=2&product=5&subcategory=3',shops:[geng,dong]},facts:[
+  '光星 NOVA::Caneo S 調整移位型手動輪椅(鼓剎版)':{model:'Caneo S 鼓剎版',url:oem+'/product/5',dealer:{kind:'原廠列出的同款銷售據點',url:oem+'/store?category=2&product=5&subcategory=3'},facts:[
     '座寬 36／39／42／45／48／51 公分；座深 41／44 公分','座寬加 21 公分','折背並拆腳踏與後輪後，收折寬 36 公分','125 公斤；48／51 公分座寬為 150 公斤'],note:'尺寸和承重依原廠配置；確認同款與鼓剎版本。'},
-  '光星 NOVA::4081 標準型無輪助行器':{model:'4081',url:oem+'/product/28',manual:oem+'/uploads/fuFkKkEBCIUCpMOI.pdf',dealer:{kind:'原廠列出的同款銷售據點',url:oem+'/store?category=4&product=28&subcategory=10',shops:[geng,shop('杏一臺東東基門市','臺東市杭州街 263 號','089349969'),shop('杏一臺東東醫門市','臺東市五權街 1 號','089341137'),shop('杏一臺東馬偕門市','臺東市長沙街 190 號 1 樓','089348147'),shop('杏一臺東馬偕院內門市','臺東市長沙街 303 巷 1 號 1 樓','089345182')]},facts:['握把 76–86 公分','四腳無輪','可折疊，收合厚 10 公分','100 公斤']},
-  '光星 NOVA::2060 經典調整手杖':{model:'2060',url:oem+'/product/19',manual:oem+'/uploads/cQlRYemvlhUigyhM.pdf',dealer:{kind:'原廠列出的同款銷售據點',url:oem+'/store?category=3&subcategory=8&product=19',shops:[geng,dong]},facts:['原廠標示 74–103 公分','單點杖','10 段高度調整','120 公斤']},
+  '光星 NOVA::4081 標準型無輪助行器':{model:'4081',url:oem+'/product/28',manual:oem+'/uploads/fuFkKkEBCIUCpMOI.pdf',dealer:{kind:'原廠列出的同款銷售據點',url:oem+'/store?category=4&product=28&subcategory=10'},facts:['握把 76–86 公分','四腳無輪','可折疊，收合厚 10 公分','100 公斤']},
+  '光星 NOVA::2060 經典調整手杖':{model:'2060',url:oem+'/product/19',manual:oem+'/uploads/cQlRYemvlhUigyhM.pdf',dealer:{kind:'原廠列出的同款銷售據點',url:oem+'/store?category=3&subcategory=8&product=19'},facts:['原廠標示 74–103 公分','單點杖','10 段高度調整','120 公斤']},
   '恆伸::ER3428 ㄇ型無輪助行器':{model:'ER3428',url:'https://www.hengshen-tw.com/product_1406307.html',manual:hengBook+'#page=14',manualLabel:'看原廠型錄 PDF（印刷頁 12）',facts:['原廠列高度 73–85 公分','標準四腳無輪；總寬 58 公分，最小內寬 44 公分','淨重 2.2 公斤；加裝配件請核對版本',''],note:'型錄寫「高度」，未特別標成握把高度；原廠另列適用身高 150–170 公分。'},
   '恆伸::ER3133 R型無輪助行器':{model:'ER3133',url:'https://www.hengshen-tw.com/product_1406305.html',manual:hengBook+'#page=14',manualLabel:'看原廠型錄 PDF（印刷頁 12）',facts:['上握把 73–85 公分；下握把 47–59 公分','標準四腳無輪；總寬 58 公分，最小內寬 44 公分','R 型助起；淨重 2.5 公斤',''],note:'原廠另列適用身高 150–170 公分，不是握把高度。'},
   '恆伸::ER2041 摺疊手杖':{model:'ER2041',url:'https://www.hengshen-tw.com/product_1406298.html',facts:['','單支杖','鋁合金，可摺疊','']}
 };
 const names={wheelchair:'手動輪椅',power:'電動輪椅',walker:'拐杖／助行器',bath:'沐浴椅／便盆椅',hoist:'移位機／吊帶',transfer:'人力移位輔具',smart:'智慧科技輔具',bed:'居家照顧床',mattress:'氣墊床',cushion:'輪椅坐墊',scooter:'電動代步車'};
-// Confirmed against the government's product-page title, not the order of the product cards.
+
 const exactSFAA={
  '康揚::旅弧':'2c90e4c76e7cc273016e7cc3b9240f03',
  '康揚::旅弧2':'2c90e4c76e7cc273016e7cc3ba1d122c'
@@ -141,7 +136,7 @@ function facts(cat,p){
  if(e.restricted)return [['型號與配置','尚未核對，請以實品與原來源為準']];
  return root.AT_PUBLIC_REVIEW.compareFacts(p,root.AT_CATEGORIES[cat]).map(([k,v])=>[k,/^(?:資料待確認|未核實|本站未核對)/.test(v)&&v.length<17?'尚未核對':v]);
 }
-// Align shared columns without mistaking seat height for handle height, or standard options for confirmed equipment.
+
 function comparisonFacts(cat,p){
  if(cat==='scooter')return root.AT_DM_SCOOTER.facts(p);
  if(cat==='cushion')return root.AT_DM_CUSHION.facts(p);
@@ -277,6 +272,7 @@ function wheelSubsidy(p){
   if(wheelType(p)==='active'&&p.dis==='高活動型輪椅-基礎型')dis='項次 10（高活動型輪椅・基礎型）';
   if(wheelType(p)==='active'&&p.dis==='高活動型輪椅-進階型')dis='項次 11（高活動型輪椅・進階型）';
  }
+ if(p.id==='康揚::變形金剛 量身訂作款 (KM-8522)'&&dis.startsWith('本體'))dis+='；原廠另列項次 31（車用衝擊測試）';
  return [['長照',ltc],['身障',dis]];
 }
 

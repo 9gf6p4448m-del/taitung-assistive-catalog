@@ -36,7 +36,7 @@ const manualFold=ct+'HS-268%28%E9%9B%BB%29-HS-268%28%E9%9B%BB%29.html';
 c('HS-268',[953,512,953],1140,33.62,115,'鋰離子 25.2 V／11.6 Ah ×1；原廠另列可選鉛酸','表列鋰電版本 15 公里；不套用選配電池',{className:'電動摺疊',flags:['fold','battery'],stow:'電動摺疊 77.5 × 51.2 × 54 公分；有可拆式電池盒',detail:'原廠正文為電動摺疊，勿用網址括號判版本。'},electricFold);
 c('HS-268M',[953,512,953],1140,32.82,115,'鋰離子 25.2 V／11.6 Ah ×1','15 公里',{className:'手動摺疊',flags:['fold','battery'],stow:'手動摺疊 78 × 51.2 × 54 公分；有可拆式電池盒',detail:'原廠正文為手動摺疊；與 HS-268 電動折版分開。',custom:true},manualFold);
 c('HS-925',[1590,690,1275],1800,100,136,'12 V／50 Ah ×2','35 公里',{wheel:3,className:'機車造型',detail:'三輪是產品構造；不把它列入四輪補助對照。',custom:true});
-const karmaDealer={kind:'康揚列出的臺東電動指定經銷及維修點（品牌級）',url:kg.replace('featured_item/','store-6/'),shops:[{name:'安康健康生活館（更生醫療儀器）',place:'臺東市長沙街 176 號',phone:'089341097'}]};
+const karmaDealer={kind:'康揚列出的臺東電動指定經銷及維修點（品牌級）',url:kg.replace('featured_item/','store-6/')};
 add('康揚','KS-747.2',kg+'ks-747-2tw/',{wheel:4,className:'',dim:'133–180 × 67–69 × 110–134 公分',stow:'原廠表列收合 133 × 67 × 59.5 公分；不是便攜整車摺疊分類',turn:'最小迴轉半徑 157.5 公分；倒車迴轉寬度 183 公分',mass:'109.6 公斤（不含電池 79 公斤）',load:135,battery:'12 V／50 Ah ×2',range:'42 公里',detail:'可旋轉座椅。型號後綴與不同電池方案不能混用。',disClaim:true,dealer:karmaDealer});
 add('康揚','KS-646.2',kg+'ks-646-2tw/',{wheel:4,className:'',dim:'131.5–156.5 × 62.5–67.5 × 115–134 公分',stow:'原廠表列收合 120.5 × 62.5 × 88.5 公分；原廠另列可拆座椅，不等於便攜折疊車',turn:'最小迴轉半徑 139 公分；倒車迴轉寬度 172 公分',mass:'92.7 公斤（不含電池 71.3 公斤）',load:135,battery:'12 V／36 Ah ×2',range:'35 公里',detail:'可拆式旋轉座椅；不要與 KS-646TW 混用。',disClaim:true,dealer:karmaDealer});
 function b(m,id,d,load,b,r,mass,o={}){
@@ -51,7 +51,7 @@ b('TE-889N',50,'130 × 58 × 113 公分',136,'12 V／36 Ah ×2','40 公里','85 
 b('TE-J-9',53,'125 × 68 公分；高度未列',136,'12 V／50 Ah ×2','42 公里','',{className:'大型（原廠分類）',detail:'原廠列多向旋轉座椅；此頁未核到總高及車重。'});
 b('TE-888iX',663,'125 × 60 × 120 公分',136,'12 V／36 Ah ×2 或 12 V／50 Ah ×2','36 Ah：26–30 公里；50 Ah：26–32 公里','同頁總重有 87／93 公斤與 77 公斤不同標示，暫不採單一車重',{className:'中型（原廠分類）',detail:'兩種標示電池的里程分開，請問實品配置及含電池總重。'});
 b('TE-9AS',221,'140 × 60 × 136 公分',136,'12 V／50 Ah ×2','35–38 公里','105 公斤（原廠總重）',{className:'大型（原廠分類）',detail:'可旋轉座椅，無段式調整把手。'});
-// 2026-12-18：輔具資源入口網補收、只有登錄沒有原廠規格的代步車。不給輪數與收納資料，所以輪數、收納篩選不會選到。
+
 const portal=root.AT_PORTAL_COVERAGE?.scooter||{};
 for(const id of Object.keys(portal)){if(!records.has(id))records.set(id,{...portal[id],id,regOnly:true,load:'',dim:'',turn:'',flags:[]});}
 const pending='尚未核對';

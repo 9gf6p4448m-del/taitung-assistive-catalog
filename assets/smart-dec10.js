@@ -1,4 +1,3 @@
-/* Verified government listing snapshot, 2026-12-17; independent from availability. */
 (function(rows,general){
 'use strict';
 var c=AT_CATEGORIES.smart, old=new Map(c.items.map(function(p){return [p.id,p];})), today='2026-12-17';

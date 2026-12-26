@@ -33,12 +33,12 @@
     Object.keys(categories).forEach(function(k){
       var c=categories[k];
       c.items.forEach(function(p){
-        var brand=[p.brand,p.officialVendor].filter(Boolean).join(' ');
+        var shown=window.AT_BRAND_SHOW?window.AT_BRAND_SHOW(p.brand):p.brand;var brand=[p.brand,shown!==p.brand?shown:'',p.officialVendor].filter(Boolean).join(' ');
         var identity=brand+' '+p.name;
         var brandKeys=[brand].concat(aliases.filter(function(a){return a[0].test(identity);}).map(function(a){return a[1];}));
         var models=[p.model,p.registry].concat(p.searchAliases||[],modelCodes(p.name)).filter(Boolean);
         var fields=[p.name].concat(brandKeys,models,[p.type]).filter(Boolean);
-        items.push({id:p.id,catKey:k,category:names[k]||c.tabLabel||c.heading,brand:p.brand,name:p.name,model:p.model||'',old:!!p.govOnly,
+        items.push({id:p.id,catKey:k,category:names[k]||c.tabLabel||c.heading,brand:shown,name:p.name,model:p.model||'',old:!!p.govOnly,
           keys:fields.map(compact),brandKeys:brandKeys.map(compact),names:[p.name].map(compact),models:models.map(compact)});
       });
     });

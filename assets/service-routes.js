@@ -1,4 +1,3 @@
-/* Category-level next steps. A service category is not evidence for an individual model. */
 (function(root){
 'use strict';
 const urls={
@@ -47,9 +46,7 @@ function markup(k,scope='category',context=''){
   r.ltc='未核對這款有長照租賃或購置登錄；不要當成已列入智慧科技長照項目。';
  }
  const power=k==='power'||k==='scooter';
- // Only link a documented short-term service from an applicable category.
- // Product and compare views never imply that the center lends the displayed models.
- // A filtered list keeps the center route visible (families often filter first), with a note that the filtered models are not the center's items.
+
  const showCenter=!!r.short&&(scope==='category'||scope==='legacy-category')&&context!=='sling';
  const filteredNote=context==='filtered'?'上面篩選出的型號是產品型錄，不是中心的出租品項。':'';
 

@@ -28,7 +28,7 @@
     }
   }
   function copyText(txt,msgEl,count,label,returnEl){
-    // v74：分享／複製的文字和畫面一樣，先把內部核對用語換成民眾看得懂的說法
+
     var GW=typeof window!=="undefined"&&window.AT_GAP_V74;if(GW&&GW.words)txt=GW.words(txt);
     function ok(){msgEl.textContent=(label==='匿名詢問文字'?'已複製匿名詢問文字，尚未傳送給任何人。':'已複製 '+count+' '+label+'，可直接貼到 LINE 或記事本！');}
     function fail(){msgEl.textContent='瀏覽器不允許自動複製，請改用「列印清單」或手動選取文字複製。';}
@@ -49,7 +49,7 @@
         if(fallback())ok();else fail();
       }
     }
-    // 手機先叫出系統分享（LINE、訊息等）；按取消不顯示錯誤；不支援或失敗才改成複製。
+
     if(navigator.share){
       var data=/^https?:\/\/\S+$/.test(txt)?{url:txt}:{text:txt};
       msgEl.textContent='';
@@ -59,7 +59,6 @@
     copyNow();
   }
 
-  // ===== 字體大小 =====
   function applyFont(sz){
     document.documentElement.style.fontSize=sz;
     document.querySelectorAll('.fbtn').forEach(function(b){
@@ -73,7 +72,6 @@
     b.onclick=function(){applyFont(b.getAttribute('data-fsize'));};
   });
 
-  // ===== 跨頁備忘清單（與舊版 wheelchair_saved_v1 相容遷移）=====
   function loadSavedList(){
     var list=loadStore(SAVED_KEY,null);
     if(Array.isArray(list))return list.filter(function(x){return x&&typeof x==='object'&&x.id;});
@@ -103,8 +101,6 @@
     for(var i=0;i<savedList.length;i++){if(savedList[i].id===id)return i;}
     return -1;
   }
-
-
 
   function navSnapshot(){
     return {cat:curCatKey,limit:showLimit,scrollY:window.scrollY,
@@ -301,7 +297,7 @@
     st.type=route?route.type:'';st.old=familyIncludesOld(q,curCatKey);document.getElementById('old').checked=st.old;
     st.brand='';st.ltc='';st.dis='';st.feats={};st.q=q;st.scope='global';showLimit=PAGE_SIZE;
     document.getElementById('q').value=q;
-    
+
     render();
     requestAnimationFrame(function(){var help=document.getElementById('query-help');help.scrollIntoView({block:'start'});help.focus({preventScroll:true});});
   }
@@ -386,19 +382,21 @@
     });
   }
 
-  // v74 第四輪：舊版型錄也不放販售商名稱與販售商連結（和新版產品頁一樣只留原廠與官方資料）
   var SHOPURL=/findbiz|gcis\.nat|ez66\.com|shop\.|momoshop|pchome|shopee|page\.line\.me|cdn\.shopify|medicalexpo|yaozh|technuggets|gies\.hk|neww\.tw|sohappys|wheelchair\.com\.tw|rakuten|yahoo\.com\/(?:tw\/)?(?:auction|mall)|bestcarellc|noliftpolicy/i;
   function evBad(x){return /販售|零售|詢問供應|商城|樂齡網|經銷|統編|公司登記/.test(String((x&&x.label)||'')+String((x&&x.detail)||''))||SHOPURL.test(String((x&&x.url)||''));}
   function cleanEv(e){if(!e)return e;return Object.assign({},e,{links:(e.links||[]).filter(function(l){return !evBad(l);}),roles:[],notes:[]});}
-  // v74 第四輪：「樂齡生活代理品牌」這類整理用的群組名不當品牌顯示
+
   var GROUPB=/代理品牌$|入口網品牌$|其他品牌$|登錄品牌$|^入口網未標示廠商$/;
   function shopBrand(p){var b=String((p&&p.brand)||'');if(/^Merry Sticks$/i.test(b))return 'Merry Sticks 悅杖';if(b==='樂齡')return /Merry Sticks/i.test((p&&p.name)||'')?'Merry Sticks 悅杖':'廠商未標示';if(/器材行$/.test(b))return '廠商未標示';return '';}
-  function brandLab(b){b=String(b||'');if(/^Merry Sticks$/i.test(b))return 'Merry Sticks 悅杖';if(b==='樂齡'||/器材行$/.test(b))return '廠商未標示';if(/型號示例$/.test(b))return b.replace(/\s*[A-Za-z]*\s*型號示例$/,'').trim()||b;if(b==='入口網未標示廠商')return '廠商未標示';if(GROUPB.test(b))return '其他品牌';return b;}
+  var SHOWB=window.AT_BRAND_SHOW||function(b){return b;};
+  function brandLab(b){return SHOWB(brandLab0(b));}
+  function brandLab0(b){b=String(b||'');if(/^Merry Sticks$/i.test(b))return 'Merry Sticks 悅杖';if(b==='樂齡'||/器材行$/.test(b))return '廠商未標示';if(/型號示例$/.test(b))return b.replace(/\s*[A-Za-z]*\s*型號示例$/,'').trim()||b;if(b==='入口網未標示廠商')return '廠商未標示';if(GROUPB.test(b))return '其他品牌';return b;}
   function brandKeys(){var o=[];(CAT.brandOrder||[]).forEach(function(k){var l=brandLab(k);if(o.indexOf(l)<0)o.push(l);});var i=o.indexOf('其他品牌');if(i>=0){o.splice(i,1);o.push('其他品牌');}i=o.indexOf('廠商未標示');if(i>=0){o.splice(i,1);o.push('廠商未標示');}return o;}
-  function dispBrand(p){var b=(p&&p.brand)||'';if(shopBrand(p))return shopBrand(p);if(/型號示例$/.test(b))return b.replace(/\s*[A-Za-z]*\s*型號示例$/,'').trim()||b;if(!GROUPB.test(b))return b;if(b==='入口網未標示廠商')return '廠商未標示';return String((p&&p.name)||'').split(/\s+/)[0]||b;}
+  function dispBrand(p){return SHOWB(dispBrand0(p));}
+  function dispBrand0(p){var b=(p&&p.brand)||'';if(shopBrand(p))return shopBrand(p);if(/型號示例$/.test(b))return b.replace(/\s*[A-Za-z]*\s*型號示例$/,'').trim()||b;if(!GROUPB.test(b))return b;if(b==='入口網未標示廠商')return '廠商未標示';return String((p&&p.name)||'').split(/\s+/)[0]||b;}
   function catalogEvidence(p){return cleanEv(window.AT_CATALOG_EVIDENCE&&window.AT_CATALOG_EVIDENCE.get(p));}
   function displayType(p){if(window.AT_PUBLIC_GUIDE)return AT_PUBLIC_GUIDE.type(p);if(p.type==='純便盆椅')return '便盆椅（如廁用）';if(p.type==='便盆／沐浴兩用')return '洗澡、如廁兩用';return (catalogEvidence(p)||{}).restricted?p.type.replace(/[（(][^）)]*(?:E[A-Z]\d{2}|身障)[^）)]*[）)]/g,'').trim():p.type;}
-  // v63：清單與分享文字只留安全提醒，不顯示資料維護備註（和產品頁一致）。
+
   function catalogSourceNote(p){var e=catalogEvidence(p);return e?([e.attention].concat((e.notes||[]).filter(function(t){return /回收|禁止|停用|下架/.test(t);})).filter(Boolean).join(' ')):'';}
   function catalogDetails(p){
     var e=catalogEvidence(p);if(!e||CAT.key==='bath'||CAT.key==='smart')return '';
@@ -462,28 +460,26 @@
     if(review&&Object.prototype.hasOwnProperty.call(review,field))return review[field];
     return cat.key==='scooter'&&window.AT_SCOOTER_POLICY?AT_SCOOTER_POLICY.plain(p,field):p[field];
   }
-  // Public wording, not eligibility. Category standards are separate from model evidence.
-  // v74：舊版清單和新版產品頁用同一個補助結論（已確認／可能符合／查不到），不再各寫一套
+
   function gapKey(p,cat){return cat.key==='wheelchair'&&/電動/.test(p.type||'')?'power':cat.key;}
   function v74Summary(p,cat){
     var G=window.AT_GAP_V74,k=gapKey(p,cat);
     if(!G||!G.bucket||!G.bucket(k,p))return '';
     return G.words(G.summary(k,p,''));
   }
-  // v74 第四輪：入口網補收款的舊說明寫「尚未核對補助項目」；已補查到補助對照的，改成指向上方的補助項目，避免同一張卡片前後矛盾
+
   function legacyFix(t,p){t=String(t||'');if(!t||!v74Summary(p,CAT))return t;
     return t.replace(/本站尚未核對原廠規格與補助項目。?/g,'補助項目見上方；原廠規格請按下面的「看這款的新版產品頁」。').replace(/未核對原廠規格、現貨、臺東供應、補助項目或個人適用。?/g,'現貨、臺東供應和個人適用還沒確認；補助項目見上方。');}
   function entrySummary(e){
     if(!e||!e.id)return '';
     return v74Summary({id:e.id,type:e.type||''},{key:e.catKey||''});
   }
-  // v74：沒有輸入關鍵字時，舊版清單也和新版型錄一樣：補助已確認的在前、還要確認的其次、查不到的最後；
-  // 每一段內各品牌輪流排（品牌依筆畫），不讓單一品牌連續佔滿第一頁。
+
   function rotateBrands(list){
     var G=window.AT_GAP_V74,rank=function(p){var b=G&&G.bucket?G.bucket(gapKey(p,CAT),p):'';return b==='confirmed'?0:b==='possible'?1:2;};
     var col=(typeof Intl!=='undefined'&&Intl.Collator)?new Intl.Collator('zh-Hant-TW-u-co-stroke'):null;
     var out=[];[0,1,2].forEach(function(r){
-      var by={},names=[];list.forEach(function(p){if(rank(p)!==r)return;var b=p.brand||'';if(!by[b]){by[b]=[];names.push(b);}by[b].push(p);});
+      var by={},names=[];list.forEach(function(p){if(rank(p)!==r)return;var b=dispBrand(p);if(!by[b]){by[b]=[];names.push(b);}by[b].push(p);});
       names.sort(function(a,b){return col?col.compare(a,b):(a<b?-1:a>b?1:0);});
       for(var i=0,more=true;more;i++){more=false;names.forEach(function(b){if(by[b][i]){out.push(by[b][i]);more=true;}});}
     });
@@ -584,7 +580,7 @@
       +'<div><dt>身障</dt><dd>'+esc(rows.dis||'還要確認，請先問輔具中心')+'</dd></div>')+'</dl>'
       +'<p class="sub">不是個人補助核定，請先詢問再購置或租賃。</p></section>';
   }
-  // v74 第四輪：我的清單／分享文字的欄位也用同一套整理，沒查到的欄位合併成一行「還沒查到：…，請向廠商確認」
+
   function gapFacts(rows,p,k){var G=window.AT_GAP_V74,F=window.AT_DM_FACTS,pf=F&&p&&Object.prototype.hasOwnProperty.call(F,k+'|'+p.id)?F[k+'|'+p.id]:null;if(pf)rows=pf.map(function(r){return r.slice();});if(!G||!G.facts||!Array.isArray(rows))return rows||[];var r=G.facts(rows,p,k);return Array.isArray(r)?r.filter(function(f){return f[0]!=='補助項目'&&f[0]!=='規格出處';}):rows;}
   function entryFor(p,cat){
     var subsidy=productSubsidyRows(p,cat),motor=cat.key==='wheelchair'&&(window.AT_POWER_AUDIT.get(p)||window.AT_MANUAL_COMPARE.get(p)),addon=cat.key==='wheelchair'&&wheelAddInfo(p);
@@ -608,7 +604,7 @@
     else{lines.push('長照項目對照：'+it.ltcPlain);lines.push('身障項目對照：'+it.disPlain);
       if(it.codes&&it.codes.length)lines.push('補助碼別：'+it.codes.join('／'));}
     if(it.registry)lines.push('衛福部長照輔具平台編號：'+it.registry);
-    if(!(it.comparisonFacts&&it.comparisonFacts.length))(it.physical||[]).forEach(function(x){lines.push('原廠規格：'+x);}); // v74 第九輪：有新版規格時不再列舊的量測文字
+    if(!(it.comparisonFacts&&it.comparisonFacts.length))(it.physical||[]).forEach(function(x){lines.push('原廠規格：'+x);});
     (it.comparisonFacts||[]).forEach(function(f){lines.push(f[0]+'：'+f[1]);});
     if(it.auditNote)lines.push(it.auditNote);
     (it.hoistInquiry||[]).forEach(function(line){lines.push(line);});
@@ -617,11 +613,11 @@
     if(it.checkedAt)lines.push('資料查詢日：'+it.checkedAt);
     (it.checks||[]).forEach(function(x){lines.push('還要確認：'+x);});
     if(it.catKey==='smart')lines.push('臺東服務、供應及相關費用還沒逐款確認；以窗口及個人核定為準。');
-    // v74 第八輪：同一句不要出現兩次
+
     var seenL={};lines=lines.filter(function(l){if(/^https?:/.test(l))return true;var k=String(l).replace(/^[^：]{1,12}：/,'').replace(/[。\s]/g,'');if(k&&seenL[k])return false;seenL[k]=1;return true;});
     return lines;
   }
-  // Hand off general education and policy to the official owner; keep exact-model evidence here.
+
   var OFFICIAL_GUIDES={
     wheelchair:[['看官網手動輪椅圖文與操作影片','https://taitung-at.org/devices/device?group=manual-wheelchair'],
       ['其他輪椅與輔具類別','https://taitung-at.org/']],
@@ -639,7 +635,7 @@
     });
     var policy=document.getElementById('subsidy-official-link');
     var exact=cat.key==='bed';
-    // 輪椅同類頁含電動輪椅；不把整類補助導向只講手動輪椅的頁面。
+
     policy.href=exact?OFFICIAL_GUIDES.bed[0][1]:official;
     policy.textContent=exact?'看官網照顧床補助細項':'看臺東輔具官網的補助資訊';
     document.getElementById('category-background').hidden=cat.key!=='smart';
@@ -761,7 +757,6 @@
   window.addEventListener('beforeprint',function(){printDetails=Array.from(document.querySelectorAll('#saved-list details')).map(function(d){var x={el:d,open:d.open};d.open=true;return x;});});
   window.addEventListener('afterprint',function(){printDetails.forEach(function(x){if(x.el.isConnected)x.el.open=x.open;});printDetails=[];});
 
-  // ===== 輔具分類查詢模式（單頁多類整合）=====
   var CATS=window.AT_CATEGORIES||{};
   var CAT_KEYS=['wheelchair','scooter','cushion','mattress','bed','hoist','transfer','walker','bath','smart'].filter(function(k){return !!CATS[k];});
   Object.keys(CATS).forEach(function(k){if(CAT_KEYS.indexOf(k)<0)CAT_KEYS.push(k);});
@@ -798,7 +793,7 @@
       if(!p.ltcPlain)p.ltcPlain=p.ltc?'符合「'+p.ltc+'」':'廠商沒有寫明，請致電問輔具中心';
       if(!p.disPlain)p.disPlain=p.dis?'符合「'+p.dis+'」':'廠商沒有寫明，請致電問輔具中心';
       if(!p.codeText){var lk=String(p.ltc||''),lm=cat.key==='cushion'?{A:'EG03',B:'EG04',C:'EG05',D:'EG06',E:'EG07',F:'EG08',G:'EG09'}:cat.key==='mattress'?{A:'EG01',B:'EG02'}:null,lt=lm&&/^[A-G](?:／[A-G])?\s*款$/.test(lk)?lk.replace(/\s*款$/,'').split('／').map(function(x){return lm[x]+'（'+x+' 款）';}).join('、'):lk;p.codeText=(lt?'長照 '+lt:'長照未標示')+'／身障：'+(p.dis||'未標示');}
-      p.searchText=[p.name,(p.searchAliases||[]).join(' '),p.brand,p.type,p.feats.join(' '),p.dispFeats.join(' '),p.ltc,p.ltcBand,p.ltcAdd,p.ltcPos,p.dis,p.disAdd,p.vlabel,p.license,p.notes,p.summary,p.model,(p.codes||[]).join(' '),(p.verify||[]).join(' ')].join(' ').toLowerCase();
+      p.searchText=[p.name,(p.searchAliases||[]).join(' '),p.brand,dispBrand(p),p.type,p.feats.join(' '),p.dispFeats.join(' '),p.ltc,p.ltcBand,p.ltcAdd,p.ltcPos,p.dis,p.disAdd,p.vlabel,p.license,p.notes,p.summary,p.model,(p.codes||[]).join(' '),(p.verify||[]).join(' ')].join(' ').toLowerCase();
       return p;
     });
   }
@@ -996,7 +991,6 @@
     enrichSavedFromCategory(CAT);applyCategoryMeta(CAT);renderCatTabs();renderShops();render();renderSaved();
   }
 
-  // 從 URL 參數還原類別與篩選
   function readUrlParams(){
     try{
       var sp=new URLSearchParams(window.location.search);
@@ -1037,7 +1031,7 @@
       st.scope=sp.get('scope')==='local'?'local':'global';
       var q=sp.get('q')||'';
       if(q){st.q=q.trim();document.getElementById('q').value=st.q;}
-      
+
       if(bareFamilyQuery&&familyIncludesOld(st.q,curCatKey)){st.old=true;document.getElementById('old').checked=true;}
     }catch(e){
       CAT=CATS[curCatKey];
@@ -1070,8 +1064,6 @@
   CAT_KEYS.forEach(function(k){enrichSavedFromCategory(CATS[k]);});
   renderCatTabs();
 
-
-  // Smart devices separate national registration from local rental evidence.
   function smartCardDetails(p){
     var isRef=p.statusGroup==='reference', isRent=p.statusGroup==='rent';
     var h='<details class="complete-spec code"><summary>完整資訊與使用前要問的事</summary><ul class="feat">'+p.dispFeats.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul>';
@@ -1154,7 +1146,6 @@
       renderSaved();
     }
   }
-
 
   function bathInfo(p){return window.AT_BATH_INFO&&window.AT_BATH_INFO.items[p.id];}
   function itemFeatures(p){
@@ -1272,7 +1263,6 @@
     document.getElementById('quick-type-status').textContent='目前：'+(chosen?chosen.t:'全部')+' · 符合目前條件 '+data.filter(function(p){return match(p);}).length+' 筆。';
   }
 
-  // ===== 畫面渲染 =====
   function render(){
     var fkey=captureFocus(document.getElementById('main-content'));
     var hasLtcOpts=!!(CAT.ltcOrder&&CAT.ltcOrder.length);
@@ -1282,7 +1272,6 @@
 
     renderWheelAdd();renderQuickTypes();renderBathWheels();renderScooterFold();
 
-    // 廠商
     if(CAT.brandOrder&&CAT.brandOrder.length){
       var bbox=document.getElementById('g-brand');bbox.innerHTML='';
       [''].concat(brandKeys()).forEach(function(k){
@@ -1299,7 +1288,6 @@
       });
     }
 
-    // 2. 功能
     var rule=CAT.typeFeatRules&&st.type?CAT.typeFeatRules[st.type]:null;
     var fnote=document.getElementById('g-feat-note');
     if(rule&&rule.note){fnote.hidden=false;fnote.textContent=rule.note;}
@@ -1330,7 +1318,6 @@
     drawer.querySelector('summary').textContent='看其他功能（'+extraBox.children.length+'）';
     if(CAT.key!=='smart'&&!common.length&&extraBox.querySelector('button:not([disabled])'))drawer.open=true;
 
-    // 進階：長照／身障
     document.getElementById('wrap-ltc').style.display=ltcOn?'':'none';
     function chips(id,prefix,order,label,keyFn,cur,set){
       var box=document.getElementById(id);box.innerHTML='';
@@ -1338,7 +1325,7 @@
         var n=k===''?data.filter(function(p){return match(p,id==='g-ltc'?'ltc':'dis');}).length
           :data.filter(function(p){return keyFn(p,k)&&match(p,id==='g-ltc'?'ltc':'dis');}).length;
         var on=(cur===k);
-        // v74 第七輪：這一類完全沒有款式符合的項目不顯示（避免出現 0 款的按鈕）
+
         if(k!==''&&!on&&!data.some(function(p){return keyFn(p,k);}))return;
         var b=document.createElement('button');b.type='button';b.className='chip';
         b.setAttribute('data-fkey',prefix+':'+k);
@@ -1357,7 +1344,6 @@
 
     syncUrlParams();
 
-    // 已選條件列
     var af=document.getElementById('af-bar');af.innerHTML='';
     var afItems=[];
     if(st.type)afItems.push({l:'種類：'+((CAT.key==='bath'||CAT.humanFilterLabels)?(quickTypeOptions(true).filter(function(t){return t.k===st.type;})[0]||{t:st.type}).t:st.type),fn:function(){st.type='';}});
@@ -1386,7 +1372,6 @@
       });
     }
 
-    // 跨品牌功能資料落差提示
     var hasFeat=Object.keys(st.feats).some(function(k){return st.feats[k];});
     var gapEl=document.getElementById('gap-note');
     if(hasFeat&&data.length){
@@ -1401,7 +1386,6 @@
       }else{gapEl.hidden=true;gapEl.innerHTML='';}
     }else{gapEl.hidden=true;gapEl.innerHTML='';}
 
-    // 結果與分頁
     var res=data.filter(function(p){return match(p);}),matchingCount=res.length;
     if(st.q&&!window.AT_FAMILY.intent(st.q))res.sort(function(a,b){return window.AT_FAMILY.identityScore(b,st.q)-window.AT_FAMILY.identityScore(a,st.q)||a._idx-b._idx;});
     else res=rotateBrands(res);
@@ -1432,7 +1416,7 @@
           +'<button type="button" class="save-btn" data-save-id="'+esc(p.id)+'" aria-pressed="'+(isSaved?'true':'false')+'">'+(isSaved?'★ 已加入清單':'☆ 加入備忘清單')+'</button></div>'
           +'<div><span class="pill">'+esc(displayType(p))+'</span><span class="pill">'+esc(dispBrand(p))+'</span>';
         if(p.govOnly)h+='<span class="pill old">舊型號</span>';
-        if(CAT.key==='smart')h+='<span class="pill">'+esc(p.ltc==='一般參考'?'一般參考（非給付登錄）':p.ltc)+'</span>';else 
+        if(CAT.key==='smart')h+='<span class="pill">'+esc(p.ltc==='一般參考'?'一般參考（非給付登錄）':p.ltc)+'</span>';else
         h+='</div>'+(CAT.key==='wheelchair'?wheelAddCard(p):'')+publicBrief(p)+decisionNotes(p)+productSubsidyCard(p,CAT);
         if(CAT.key==='bath')h+=bathCardDetails(p);
         if(CAT.key==='hoist')h+=hoistCard(p);
@@ -1567,7 +1551,6 @@
     restoreFocus(document.getElementById('main-content'),fkey);
   }
 
-  // ===== 官方服務入口，不另維護店家名錄 =====
   function renderShops(){
     var shopsEl=document.getElementById('shops');
     var selected=CAT.items.find(function(p){return lastCardId?'card-'+p._idx===lastCardId:!!selectedItemId&&p.id===selectedItemId;});

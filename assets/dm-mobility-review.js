@@ -1,4 +1,3 @@
-/* Product type; displayed specifications require a matching manufacturer source. 2026-12-17. */
 window.AT_DM_MOBILITY_REVIEW={
   "康揚::輕鬆行 100（EZ Walker 100）": {
     "k": "four",

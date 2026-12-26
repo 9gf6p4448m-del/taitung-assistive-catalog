@@ -18,10 +18,10 @@ const criteria={
 };
 const opts={ltc:Object.values(criteria).map(([l,,n])=>[l,n]),ltcAdd:[],
  dis:Object.values(criteria).sort((a,b)=>+a[1]-+b[1]).map(([,d,n,,dn])=>[d,dn||n]),disAdd:[]};
-// Match exact variants only. The situation shortcuts use source-backed uses, not subsidy codes.
+
 const specs=[
  ['EZ-900／EZ-910','belt','seat stand',ez+'EZ900-EZ910','EZ-900：107 × 16；EZ-910：128 × 16 公分','協助者抓握；含胯下帶的 B 版是其他型號','b','提把數及接觸面仍需核對。'],
- ['EZ-510','board','seat','https://gumt.com.tw/products/display/EZ-510','76 × 25 × 1 公分（±3%）','弧形坐姿移位板','p','標稱厚度在 1 公分邊界，請核對實品厚度。'],
+ ['EZ-510','board','seat','https://gumt.com.tw/products/display/EZ-510','76 × 25 × 1 公分（±3%）；約 1.4 公斤','弧形坐姿移位板；背面有防滑墊；原廠最大承重 130 公斤（移位間距小於 30 公分），間距小於 20 公分時 150 公斤；台灣製','p','標稱厚度在 1 公分邊界，請核對實品厚度。'],
  ['豪紳 翻身移位輔助墊','turn','bed','https://asiatic.com.tw/product/positioning-bed-pad/','','原廠列 6 個拉環，作翻身及人力移位；原廠對照人力移位吊帶','h','原廠承載數值不是照顧者可抬重量；不可自行接到移位機。'],
  ['EZ-950','turn','bed',ez+'EZ-950','160 × 35 公分（±3%）','原廠列床上翻身用途','','不因可翻身就當成可搬運或可接移位機的吊帶。'],
  ['EZ-251','slide','seat',ez+'27','','天群列短版滑布（A 款）','a','仍須核對同型號尺寸與低摩擦結構。'],

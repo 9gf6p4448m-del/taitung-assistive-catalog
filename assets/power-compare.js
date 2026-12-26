@@ -1,6 +1,5 @@
 (function(){
-  // One record per catalog identity. Keep variants joined where measurements are paired.
-  // Values are Taiwan manufacturer published specifications, not measurements of individual units.
+
   var records=Object.create(null);
   function put(brand,name,model,url,vehicle,seat,load,adjust){
     records[brand+'::'+name]={model:model,url:url,rows:[vehicle,seat,load,adjust]};
@@ -42,7 +41,7 @@
   h('電控升降／平躺座椅後輪驅動輪椅','HS-7200B','原廠車寬 66 公分；迴轉半徑 105 公分（臺灣版）','座寬 45.72 公分；座深待確認','136 公斤','原廠列後傾 0–70°及座椅可上升 0–19 公分');
   put('必翔','888WA 電動輪椅','TE-888WA','https://www.pshc.com.tw/goods.php?id=47','車寬 57 公分；迴轉數值待確認','','115 公斤','');
   put('必翔','888WNLL 電動輪椅','888WNLL','https://www.pshc.com.tw/goods.php?id=66','車寬 64 公分；原廠未提供迴轉半徑數字','','136 公斤','');
-  // Exact matches only. Taiwan TFDA 001559 approved manufacturer tables dated 2023-07-04.
+
   function tw(name,model,page,vehicle,seat,load,adjust,gaps){
     var url='https://lmspiq.fda.gov.tw/api/public/storage/download/86942E66-863A-496B-941C-ACE17022C5C7#page='+page;
     put('維順 Heartway',name,model,url,vehicle,seat,load,adjust);

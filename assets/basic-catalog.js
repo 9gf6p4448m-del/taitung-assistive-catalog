@@ -1,5 +1,3 @@
-/* Additive, source-checked basic aids. No original record is replaced.
-   Public information and Taiwan inquiry links are not endorsements or inventory. */
 (function(){
   'use strict';
   var entries=[

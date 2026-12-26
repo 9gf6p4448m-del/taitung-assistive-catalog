@@ -1,4 +1,3 @@
-// 輪椅（手動／電動）資料檔（已拆出電動代步車至 data/scooter.js）
 window.AT_CATEGORIES = window.AT_CATEGORIES || {};
 window.AT_CATEGORIES.wheelchair = {
   "key": "wheelchair",
@@ -2344,6 +2343,8 @@ window.AT_CATEGORIES.wheelchair = {
       "brand": "康揚",
       "type": "手動輪椅",
       "name": "變形金剛 標準款 (KM-8522 STD)",
+      "model": "KM-8522 STD",
+      "govNote": "原廠官網產品頁只列量身訂作款；標準款寫在 2026 年 6 月版使用手冊（封面寫 KM-8522S），是否還在賣請向廠商確認。",
       "summary": "手動輪椅，由自己或家人推。",
       "feats": [],
       "dispFeats": [],

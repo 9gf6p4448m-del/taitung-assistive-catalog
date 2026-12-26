@@ -76,7 +76,6 @@ footer .actions{gap:.45em 1em}
 .dm-quick summary{min-height:44px;padding:.6em 0;cursor:pointer;font-weight:700}
 .dm-quick details .actions .muted{padding:.35em .45em}
 
-/* v46: consistent source placement and plain-language links. */
 .head a {display:inline-flex;align-items:center;min-height:44px}
 .head .head-official{text-decoration:underline}
 #dm-official h2{margin-top:0}
@@ -102,7 +101,6 @@ footer .actions{gap:.45em 1em}
 .service-actions {margin:.35rem 0 .7rem}
 .service-note {margin-top:1rem}
 
-/* v62：沿用臺東縣輔具資源中心官網（taitung-at.org）的配色、字級與卡片樣式。 */
 :root{--paper:#fff8e9;--ink:#4b2b20;--quiet:#74584c;--rule:#eedfca;--pine:#c2410c;--mist:#fff0e3;--warn:#9a3412;--orange:#f26522;--text-orange:#b83d0c;--blue:#17629b;--blue-soft:#e5f2fb;--cream:#fff0cf;--card:#fff;--shadow:0 7px 20px #6341231a;--nav-h:68px}
 body{background:radial-gradient(circle at 8% 2%,#ffbf572e,transparent 320px),radial-gradient(circle at 96% 28%,#2679b914,transparent 300px),var(--paper);font:1.1875rem/1.7 "DM Sans","Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;padding-bottom:calc(var(--nav-h) + 12px)}
 a{color:var(--text-orange)}
@@ -125,7 +123,7 @@ main{max-width:1000px}
 .light-label{color:var(--blue);font-size:.95rem;letter-spacing:.08em}
 .back{font-weight:700;font-size:1.05rem}
 .back::before{content:"‹";margin-right:.35em;font-size:1.3em;line-height:1}
-/* 種類清單：白底圓角卡片 */
+
 .categories{display:grid;gap:10px}
 .categories>li,.categories>li:last-child{border:0}
 .category-link{display:flex;align-items:center;gap:12px;min-height:76px;padding:12px 14px;background:var(--card);border:2px solid var(--rule);border-radius:18px;box-shadow:var(--shadow)}
@@ -134,11 +132,11 @@ main{max-width:1000px}
 .category-link .dm-cat-text{flex:1;min-width:0;line-height:1.45}
 .category-link .muted{display:block;font-size:.95rem}
 .category-link::after{content:"›";color:var(--text-orange);font-weight:700;font-size:1.5rem}
-/* 搜尋 */
+
 .search{margin:.6em 0 0;max-width:none}
 .search label{font-size:1rem}
 .fields input{height:52px}
-/* 類別頁：篩選收進一個按鈕 */
+
 .dm-cat-top .muted{margin:.1em 0 .4em}
 .dm-filter{margin:.8em 0 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:.6em 0}
 .dm-filter>summary{display:inline-flex;align-items:center;gap:.4em;min-height:48px;padding:0 1.1em;border-radius:24px;background:var(--pine);color:#fff;font-weight:700;cursor:pointer;list-style:none}
@@ -151,14 +149,14 @@ main{max-width:1000px}
 .dm-quick .actions a,.dm-quick .actions button{border-radius:22px}
 .dm-quick .actions a{display:inline-flex;align-items:center;min-height:44px;padding:0 .9em;border:2px solid var(--rule);border-radius:22px;background:#fff;color:var(--ink);text-decoration:none;font-size:1rem}
 .dm-quick .actions a[aria-current],.dm-quick .actions a[aria-pressed="true"]{background:var(--pine);border-color:var(--pine);color:#fff}
-/* 款式卡片 */
+
 .product-list{display:grid;gap:12px;margin-top:.4em}
 .product-list>li,.product-list>li:last-child{border:0}
 .catalog-row{background:var(--card);border:2px solid var(--rule);border-radius:18px;padding:14px 16px;box-shadow:var(--shadow);grid-template-columns:1fr}
 .catalog-row .product-link strong{font-size:1.2rem;line-height:1.45;margin:.1em 0 .25em}
 .catalog-row .product-link .muted{font-size:.98rem}
 .catalog-row button{justify-self:start}
-/* 產品頁 */
+
 .dm-product-actions{display:flex;gap:8px;flex-wrap:wrap;margin:.6em 0 .2em}
 .dm-product-actions>button{flex:1 1 9em}
 .dm-ask{margin:1em 0;padding:16px;background:var(--card);border-radius:21px;border-top:5px solid var(--orange);box-shadow:var(--shadow)}
@@ -176,46 +174,45 @@ section[aria-labelledby$="subsidy"]{background:var(--card);border:2px solid var(
 .calc-link .line-link{display:flex;justify-content:center;margin-top:.5em;min-height:52px;border-radius:12px;background:var(--pine);color:#fff;text-decoration:none}
 .tray{bottom:var(--nav-h);background:#fffdf9;border:2px solid var(--rule);border-radius:16px;box-shadow:var(--shadow)}
 .compare thead{background:var(--cream)}
-/* 頁尾：深咖啡底 */
+
 footer{max-width:none;margin-top:2em;background:var(--ink);color:#fff;border:0;border-radius:24px 24px 0 0;padding:1.4em 1.25em 1.6em}
 footer>*{max-width:1000px;margin-left:auto;margin-right:auto}
 footer a{color:#ffe3c3}
 footer h2{color:#fff}
-/* 手機底部選單 */
+
 .dm-bottom-nav{position:fixed;left:0;right:0;bottom:0;z-index:6;background:#fffdf9f7;border-top:1px solid var(--rule);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:4px 4px calc(6px + env(safe-area-inset-bottom))}
 .dm-bottom-nav a{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:56px;border-radius:12px;color:var(--ink);font-size:.875rem;font-weight:700;text-decoration:none;line-height:1.3;text-align:center}
 .dm-bottom-nav a[aria-current]{background:#fff0e3}
 .dm-bottom-nav svg{width:22px;height:22px;stroke:#c2410c}
 @media(min-width:900px){.dm-bottom-nav{left:50%;right:auto;transform:translateX(-50%);width:560px;bottom:12px;border:1px solid var(--rule);border-radius:18px;box-shadow:var(--shadow)}}
 @media(max-width:400px){.head .head-official{font-size:1rem}}
-/* v62：畫面很矮（例如手機橫放或放大 200%）時，底部導覽不固定，避免擋住內容。 */
+
 @media (max-height:520px){.dm-bottom-nav{position:static;border-radius:18px;margin:0 8px 8px}body{padding-bottom:0}.tray{bottom:0}}
-/* ===== v63：照版面檢查報告修正 ===== */
-/* 字體大小：和首頁共用同一個設定 */
+
 .head-inner{align-items:center}
 .head-short{display:none}
 .font-ctl{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-left:auto}
 .font-ctl span{color:var(--quiet);font-size:1rem}
 .fbtn{min-height:48px;min-width:48px;padding:.2em .7em;font-size:1rem;border-radius:12px}
 @media(max-width:899px){.font-ctl{margin-left:0;width:100%;padding:2px 0 4px}}
-/* 手機：頁首不固定，底部導覽已提供常用功能，內容不被上方擋住 */
+
 @media(max-width:599px){.head{position:static}}
 @media(max-width:400px){.head-long{display:none}.head-short{display:inline}}
-/* 鍵盤或跳轉時，目前位置不會被頁首或底部導覽擋住 */
+
 html{scroll-padding-top:110px;scroll-padding-bottom:calc(var(--nav-h) + 20px)}
 @media(max-width:599px){html{scroll-padding-top:16px}}
 @media(max-height:520px){.head{position:static}html{scroll-padding-top:16px;scroll-padding-bottom:16px}}
-/* 放大或很窄的畫面：搜尋框和按鈕上下排，提示字不被切 */
+
 @media(max-width:300px){.fields{grid-template-columns:minmax(0,1fr)}.fields button{width:100%}}
-/* 篩選面板最後的「看結果」 */
+
 .dm-filter-done{display:flex;width:100%;justify-content:center;margin:.8em 0 .2em;min-height:52px;background:var(--pine);border-color:var(--pine);color:#fff}
-/* 字至少 16px */
+
 .dm-bottom-nav a{font-size:1rem}
 .light-label{font-size:1rem}
 .category-link .muted,.catalog-row .product-link .muted{font-size:1rem}
-/* 放大 200%：底部導覽改成兩排，每格夠寬 */
+
 @media(max-width:300px){.dm-bottom-nav{grid-template-columns:repeat(2,minmax(0,1fr))}}
-/* v74 第三輪：頁尾淺色說明字在深底上要看得清楚；電腦版浮動底部選單不要蓋住最後一段 */
+
 footer .muted,footer small,footer [class*="note"]{color:#f3dccb}
 @media(min-width:900px) and (min-height:521px){body{padding-bottom:calc(var(--nav-h) + 40px)}}
 .action,.btn{text-wrap:balance}

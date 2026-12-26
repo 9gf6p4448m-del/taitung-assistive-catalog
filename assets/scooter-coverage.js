@@ -1,4 +1,3 @@
-/* Source-specific scooter coverage. Original records remain unchanged. */
 (function(){'use strict';var entries=[
   {
     "cat": "scooter",
@@ -223,7 +222,7 @@ c.groupBadge='個人行動輔具｜尺寸、操控與環境分開確認';c.subti
 c.guideSummary='中型、大型、摺疊怎麼分？租購與選用前提醒';
 c.guideHtml='<h3>先看實際尺寸，不只看中型或大型</h3><p>這是品牌或既有名稱的分類，不是統一法規等級。先量車身長寬、門口與停放空間，再核對轉彎空間、車重、電池版本及載重。車身長度不能直接當轉彎半徑；可摺疊也不代表能自行搬上車。</p><p>代步車與電動輪椅的操控、坐姿支撐及上下車方式不同，須由專業人員依個人能力與環境確認；不是走得動就一定適用，也不能只憑大型判斷更安全。</p><h3>長照租賃與身障購置分開確認</h3><p>長照一般電動代步車<b>EC12限租賃</b>，依資格、評估與核定辦理；不是購車折價，也不能把一般代步車自動當作官方智慧EI02登錄。身障電動代步車為<b>項次30</b>，須先評估及核定，再依規定購置。兩制度不可只憑型號或外形自行認定。</p><p>身障基準以四輪為原則，並要求<b>兩前輪的輪胎內側距離大於30公分</b>，這不是整台車的車寬，也不是唯一條件；不得用本頁車身寬度換算補助資格。</p><p>2026-12-09核對：<a href="https://1966.gov.tw/LTC/cp-6453-69940-207.html">衛福部租賃項目表 ↗</a>；<a href="https://wd.vghtpe.gov.tw/rc/files/身心障礙者輔具費用補助資源手冊_1150421版.pdf#page=86">政府醫院身障資源手冊（項次30） ↗</a>。金額及資格請由臺東窗口依當時規定與個案確認。</p>';
 measures['建迪::HS-745 大型4輪電動代步車']={size:'1420 × 640 mm（長×寬）',weight:'99.97 kg（含電池，原廠標示）',payload:'205 kg（原廠標示）',turn:'半徑1420 mm（原廠標示；不是所需空間的保證）',url:'https://www.chienti.com.tw/webls-zh-tw/product-HS-745-HS-745.html'};
-// Model-linked published dimensions, not a guarantee of space, eligibility or supply.
+
 function addSize(id,url,size,weight,payload,turn){
   if(c.items.some(function(p){return p.id===id;}))measures[id]={url:url,size:size,weight:weight,payload:payload,turn:turn};
 }

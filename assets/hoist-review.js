@@ -1,5 +1,5 @@
 (function(){
-  // Same brand or hook count is not evidence of compatibility.
+
   var main='樂輔 Bestcare::PL150NPY 輕型迷你乘車電動移位機';
   var sling='樂輔 Bestcare::SL-YPH400 高背全身乘車移位吊帶';
   var soft='樂輔 Bestcare::SL-GPH483 高背全身通用吊帶';

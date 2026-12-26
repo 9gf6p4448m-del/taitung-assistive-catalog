@@ -40,7 +40,7 @@ function lookup(cat,p){
  const blocked=s=>/待確認|待查|尚未|不直接|臺灣供應版本|須另查/.test(s);
  let l=blocked(ltc)?[]:byRegex(ltc,/EB0[1-4]/g);
  let d=blocked(dis)?[]:byRegex(dis,/(?<![0-9])4[2-8](?![0-9])/g);
- // Existing type labels alone do not verify hand braking, parking lock, and rest seat.
+
  l=l.filter(x=>x!=='EB04');
  d=d.filter(x=>x!=='46');
  if(frontIDs.has(p.id))return {l:['EB03'],d:['45']};

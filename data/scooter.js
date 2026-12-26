@@ -1,4 +1,3 @@
-// 電動代步車資料檔（由原輪椅總表拆出；本頁一般購置分類之身障補助）
 window.AT_CATEGORIES = window.AT_CATEGORIES || {};
 window.AT_CATEGORIES.scooter = {
   "key": "scooter",

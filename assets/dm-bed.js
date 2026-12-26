@@ -11,8 +11,7 @@ const opts={ltc:[['EH01','居家用照顧床本體']],ltcAdd:[['EH02','附加 A�
  dis:[['123','居家用照顧床本體']],disAdd:[['124','電動獨立抬背、抬腿'],['125','手動調整床面高度'],['126','電動調整床面高度'],['127','電動高升降行程']]};
 const features=[['back','可抬背'],['leg','可抬腿'],['electric','電動整床升降'],['manual','手搖整床升降'],['fixed','能調姿勢，不能整床升降'],['low','最低床面標稱 ≤ 30 公分']];
 const type={electric:'電動整床升降',manual:'手搖整床升降',fixed:'固定床高',insert:'床墊式調姿設備，非獨立照顧床本體'};
-// v flags: b = raises back, k = raises leg; s = separately controlled electrically; f = exact source cites base program or explicit four sections with side rails.
-// Height and frame dimensions are independent of mattress dimensions and under-bed clearance.
+
 const rows=[
  ['YH323',y(775),'electric','bk','212 × 103 公分（原廠註不含護欄；±5%）','27–61 公分（不含床墊；±5%）',27,34,'','先量加護欄後的最寬處。'],
  ['YH322',y(750),'electric','bk','210 × 95 公分','30–60 公分（不含床墊）',30,30,'','停電時供緊急操作的 9V 電池方式，請核對是否隨附。'],

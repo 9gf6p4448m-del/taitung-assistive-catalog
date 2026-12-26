@@ -1,5 +1,5 @@
 (function(){
-  // Presentation only: match stable catalog keys; never rewrite product records.
+
   var labels={
     wheelchair:{
       '手動輪椅':['手動輪椅','以手推圈或由照顧者推行的輪椅。'],

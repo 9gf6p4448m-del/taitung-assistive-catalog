@@ -1,5 +1,3 @@
-/* Shared, bounded catalog vocabulary. Routes explain topics, never personal suitability.
-   Product records stay unchanged; missing types are explicit, not invented matches. */
 (function(){
   var summaries={
     wheelchair:'手動與電動輪椅；先分清誰操控，再確認坐姿、尺寸、環境與移位。',

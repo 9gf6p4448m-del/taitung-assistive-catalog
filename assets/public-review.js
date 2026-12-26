@@ -1,4 +1,3 @@
-/* Exact source corrections and family-facing comparison; no personal subsidy determination. */
 (function(){
   'use strict';
   var cats=window.AT_CATEGORIES, evidence=window.AT_CATALOG_EVIDENCE, checked='2026-12-10';
@@ -47,7 +46,7 @@
   function mediaFor(cat,pattern,url,label,detail,note){
     var p=cats[cat].items.find(function(p){return pattern.test(p.name);});
     if(!p)return;
-    media[p.id]={url:url,kind:label.indexOf('影片')>=0?'demo':(label.indexOf('手冊')>=0?'manual':'photos'),label:label,detail:detail,note:note||'',checkedAt:checked}; 
+    media[p.id]={url:url,kind:label.indexOf('影片')>=0?'demo':(label.indexOf('手冊')>=0?'manual':'photos'),label:label,detail:detail,note:note||'',checkedAt:checked};
   }
   mediaFor('bath',/^8700EB/,'https://www.novaortho.com.tw/product/58','看原廠照片','8700EB 如廁椅');
   mediaFor('bath',/^YH121-4/,'https://www.yao-hong.com.tw/product/223','看原廠照片','YH121-4 如廁椅');

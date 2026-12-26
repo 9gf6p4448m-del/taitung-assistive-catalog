@@ -1,6 +1,6 @@
 (function(root){
 'use strict';
-  // Only exact, manufacturer-documented combinations. An absent feature tag is not evidence.
+
   root.AT_WHEEL_ADD_VERIFIED={
     '康揚::舒弧3':{key:'a',legacy:'BA',source:'https://www.karma.com.tw/featured_item/ergo3/'},
     '康揚::飛揚825 (AGL)':{key:'a',legacy:'BA',source:'https://www.karma.com.tw/featured_item/agl/'},
