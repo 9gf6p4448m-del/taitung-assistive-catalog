@@ -30,6 +30,7 @@ entry('炫風馬 標準椅',15,{18:posture});
 entry('炫風馬 沙發椅',15,{16:sofa});
 entry('KP-25.2',15);
 entry('Caneo Q 電動輪椅(收合型)',14,{20:battery},'光星 NOVA','https://www.novaortho.com.tw/uploads/IKNuyCRzGiDJBOhy.pdf#page=2');
+entry('AS Power 電動輪椅 收合型',14,{20:battery},'光星 NOVA','https://www.novaortho.com.tw/uploads/gXYZLjHaHOvuvBio.pdf');
 function get(p){
  if(p.govOnly||!Object.hasOwn(data,p.id))return null;
  const x=data[p.id],url=x.url||root.AT_POWER_COMPARE.get(p)?.url;
