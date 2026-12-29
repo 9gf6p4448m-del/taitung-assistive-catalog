@@ -37,7 +37,6 @@ const specs=[
  ['TV-126','kit','seat',just+'tv-126-2017','短板 60 × 22 公分；滑布 90 × 65 公分','板與布分開看的坐姿組合','pa','短板要核厚度，布要核結構與實際用途，不能依套組一次認定。'],
  ['TV-120-ST','long','lateral',just+'tv-120-2017','175 × 48.5 公分（±5%）','現行 TV-120-ST 長版躺式移位滑板','d','不合併舊 TV-120。標稱長度含公差，不保證實品達 170 公分。','TV-120 Flyer'],
  ['TV-123-ST','kit','lateral',just+'tv-123-set-2017','長墊 180 × 65 公分（±5%）；附板 TV-126-WB：60 × 22 公分','長墊與附板是不同部件','d','附板厚度未核對；不因附板就列入坐姿移位板補助。','TV-123 任我行'],
- ['R143（KAB21）','other','','products/r1bt4501org0000','','照顧者穿戴的入浴輔助帶','','不是讓被照顧者穿的移位腰帶；不與 KAB11 混用。'],
  ['R147（KAB11）','other','','products/r1bt4503lbl000m','腰圍約 80–100、大腿圍 50–65 公分','被照顧者穿的入浴輔助帶，含 X 形胯下帶','','不與照顧者穿的 KAB21 混用；不直接套補助。'],
  ['NS-MAT02','long','lateral','https://www.welllands.com/tw/product/427','品牌原頁 182 × 55 公分；另一份資料寫寬 58 公分','硬式搬運滑墊，供臥姿平移','d','不同來源寫的寬度不同（55 或 58 公分），購買前請確認實品。'],
  ['HA-4710','belt','stand','', '', '移位腰帶；把手數還沒查到，請向廠商確認','b','帶寬、腰圍、提把與接觸面還沒查到，請向廠商確認；不可吊起人體。'],
@@ -46,10 +45,8 @@ const specs=[
  ['5020','board','seat','https://www.directhealthcaregroup.com/products/easyglide/','60 × 33 公分；厚 5 毫米','Easy Glide 坐姿移位板','p','原廠列尺寸及厚度；實品配置與個人核定仍須確認。'],
  ['5050','board','seat','https://www.directhealthcaregroup.com/products/easyglide/','75 × 33 公分；厚 6 毫米','Easy Glide 坐姿移位板','p','原廠列尺寸及厚度；實品配置與個人核定仍須確認。'],
  ['5060','board','seat','https://www.directhealthcaregroup.com/products/easyglide/','60 × 25 公分；厚 5 毫米','Easy Glide 坐姿移位板','p','原廠列尺寸及厚度；實品配置與個人核定仍須確認。'],
- ['5070','board','seat','https://www.directhealthcaregroup.com/products/easyglide/','45 × 20 公分；厚 5 毫米','Easy Glide 短版坐姿移位板','','原廠長 45 公分，未達 ED02／身障 51 的 60 公分。'],
  ['5085','standturn','stand','https://www.directhealthcaregroup.com/int/products/turntable-38-cm/','直徑 38 公分','弘采站式移位轉盤','t','核對上下兩面防滑與厚度。'],
  ['5086','seatturn','','https://www.directhealthcaregroup.com/app/uploads/manual_turntablesoft_846_multilingual_ver11-3.pdf#page=14','直徑 45 公分','弘采座椅轉盤（坐著轉身用）','','這是坐著轉身用的轉盤，和站立轉位盤不同；能不能用長照 ED06 或身障項次 50，請先問輔具中心。'],
- ['6080','reposition','',sitwalk,'140 × 13 公分','弘采 SitWalk 坐姿往後復位帶（每側 4 個，共 8 個把手）','','用於協助已坐在椅上的人臀部向後復位；不可用於抬舉人體、跨平面搬移或接上移位機。']
 ];
 const extras=specs.filter(([m])=>/^50\d\d$|^6080$/.test(m)).map(([m,k,,,,detail])=>({
  id:'弘采介護 Theralife::'+m,brand:'弘采介護 Theralife',name:detail+' '+m,type:types.find(([key])=>key===k)[1]

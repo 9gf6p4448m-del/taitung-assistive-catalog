@@ -32,7 +32,6 @@ const rows=[
  ['Miolet III 妙樂3',pl(58),'electric','bksf','','原廠列可垂直升降；完整高度請按所選床長與配置核對',null,null,'','有三段床長配置。妙樂 3 與 Next 不混用。'],
  ['GM-10S1','','electric','bk','203 × 97 公分（外框）','30–65 公分（床板高度）',30,35,'','原廠列搭配床墊寬 90、長 195 公分，不是床架外寬。'],
  ['GM-01S2','','fixed','bk','203 × 100 公分（外框）','固定床高；原廠另列 15／20 公分床腳，不等於床面高或床底淨空',null,null,'','床架條件及護欄須另核；不列整床升降。'],
- ['GM-08S','','insert','bk','床面尺寸有不同版本，請向廠商確認（這款放在床架上，沒有自己的床架外徑）','無整床升降（品名標示）；床腳高度不可當床底淨空',null,null,'','這是放在床架上的床墊式電動床，不是獨立照顧床，所以不對應長照 EH01 或身障項次 123。']
 ];
 const records=new Map();
 for(const [model,url,kind,flags,outer,height,min,travel,clearance,detail] of rows){

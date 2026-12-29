@@ -7,7 +7,7 @@ const dis='https://law.moj.gov.tw/LawClass/LawGetFile.ashx?FileId=0000326887&lan
 const noteBase='量門淨寬、走道和轉角；整車寬、轉彎半徑、迴轉直徑與倒車迴轉寬度不是同一項。收合尺寸不代表能由一人抬上車。';
 const condition='兩套基準皆以四輪為原則，兩前輪輪胎內側距離須大於 30 公分；整車寬不是輪胎內側距。身障項次 30 限單人使用。';
 const handling=[['fold','整車可摺疊'],['separate','有免工具快拆'],['battery','有可拆電池盒'],['turn','有迴轉尺寸']];
-const wheels=[['4','四輪'],['3','三輪']];
+const wheels=[['4','四輪']];
 const keys=['輪數／型式','使用尺寸（長 × 寬 × 高）','收折或拆卸','迴轉空間','車重與最大載重','電池版本與原廠續航','配置提醒'];
 function add(brand,model,url,o){
  const item=!o.custom&&old.find(p=>p.brand===brand&&(p.name===model||p.name.startsWith(model+' ')));
@@ -35,7 +35,6 @@ const electricFold=ct+'HS-268%28%E6%89%8B%29-HS-268%28%E6%89%8B%29.html';
 const manualFold=ct+'HS-268%28%E9%9B%BB%29-HS-268%28%E9%9B%BB%29.html';
 c('HS-268',[953,512,953],1140,33.62,115,'鋰離子 25.2 V／11.6 Ah ×1；原廠另列可選鉛酸','表列鋰電版本 15 公里；不套用選配電池',{className:'電動摺疊',flags:['fold','battery'],stow:'電動摺疊 77.5 × 51.2 × 54 公分；有可拆式電池盒',detail:'原廠正文為電動摺疊，勿用網址括號判版本。'},electricFold);
 c('HS-268M',[953,512,953],1140,32.82,115,'鋰離子 25.2 V／11.6 Ah ×1','15 公里',{className:'手動摺疊',flags:['fold','battery'],stow:'手動摺疊 78 × 51.2 × 54 公分；有可拆式電池盒',detail:'原廠正文為手動摺疊；與 HS-268 電動折版分開。',custom:true},manualFold);
-c('HS-925',[1590,690,1275],1800,100,136,'12 V／50 Ah ×2','35 公里',{wheel:3,className:'機車造型',detail:'三輪是產品構造；不把它列入四輪補助對照。',custom:true});
 const karmaDealer={kind:'康揚列出的臺東電動指定經銷及維修點（品牌級）',url:kg.replace('featured_item/','store-6/')};
 add('康揚','KS-747.2',kg+'ks-747-2tw/',{wheel:4,className:'',dim:'133–180 × 67–69 × 110–134 公分',stow:'原廠表列收合 133 × 67 × 59.5 公分；不是便攜整車摺疊分類',turn:'最小迴轉半徑 157.5 公分；倒車迴轉寬度 183 公分',mass:'109.6 公斤（不含電池 79 公斤）',load:135,battery:'12 V／50 Ah ×2',range:'42 公里',detail:'可旋轉座椅。型號後綴與不同電池方案不能混用。',disClaim:true,dealer:karmaDealer});
 add('康揚','KS-646.2',kg+'ks-646-2tw/',{wheel:4,className:'',dim:'131.5–156.5 × 62.5–67.5 × 115–134 公分',stow:'原廠表列收合 120.5 × 62.5 × 88.5 公分；原廠另列可拆座椅，不等於便攜折疊車',turn:'最小迴轉半徑 139 公分；倒車迴轉寬度 172 公分',mass:'92.7 公斤（不含電池 71.3 公斤）',load:135,battery:'12 V／36 Ah ×2',range:'35 公里',detail:'可拆式旋轉座椅；不要與 KS-646TW 混用。',disClaim:true,dealer:karmaDealer});
@@ -44,7 +43,6 @@ function b(m,url,d,load,b,r,mass,o={}){
 }
 b('TE-SL7-4','https://www.pihsiang.com.tw/?p=2311','97 × 54.8 公分；高度還沒查到，請向廠商確認',113,'12 V／10 Ah ×2','8–10 公里','',{flags:['fold','battery'],className:'摺疊款',stow:'可摺疊、電池快拆；收合尺寸還沒查到，請向廠商確認',detail:'原廠列總長 970 mm；不同通路版本尺寸曾不同，實品高度、輪胎版本請向廠商確認。'});
 b('TE-FS4','','','', '', '', '',{className:'',wheel:undefined,detail:'本型號的尺寸、載重、輪數、收折、電池與續航還沒查到，請向廠商確認。'});
-b('TE-889DXD','https://www.pihsiang.com.tw/?p=2676','140 × 95 公分；高度還沒查到，請向廠商確認',159,'12 V／36 Ah ×4','45–48 公里','',{className:'雙人座',dual:true,detail:'原廠列為雙人座；非身障項次 30 的單人使用規格。'});
 b('TE-889XLSN','','','','','','',{suffix:'（原廠表列配置）',wheel:undefined,detail:'實際車罩、尺寸、輪數、載重與電池版本還沒查到，請向廠商確認。'});
 b('TE-888N','','','','','','',{suffix:'（T 型／P 型把手）',wheel:undefined,detail:'T 型與 P 型把手的實際配置與規格還沒查到，請向廠商確認。'});
 b('TE-889N','','','','','','',{suffix:'（P 型把手）',custom:true,wheel:undefined,detail:'P 型把手版本規格還沒查到，請向廠商確認；不可套到 T 型把手。'});

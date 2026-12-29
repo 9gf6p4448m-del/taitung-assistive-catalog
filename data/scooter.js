@@ -524,37 +524,6 @@ window.AT_CATEGORIES.scooter = {
       "warranty": ""
     },
     {
-      "id": "必翔::TE-889DXD 電動代步車",
-      "brand": "必翔",
-      "type": "其他／未標示車身尺寸",
-      "name": "TE-889DXD 電動代步車",
-      "summary": "電動代步車，像小車一樣騎乘。",
-      "feats": [],
-      "dispFeats": [],
-      "optFeats": [],
-      "ltc": "",
-      "ltcBand": "",
-      "ltcAdd": "",
-      "ltcPos": "",
-      "ltcPlain": "長照 2.0 無補助電動代步車（請改看下方「身障」補助說明）",
-      "dis": "",
-      "disAdd": "",
-      "disTags": [
-        "未標示"
-      ],
-      "disPlain": "廠商沒有寫明，請致電問輔具中心",
-      "codeText": "廠商標示：無",
-      "url": "",
-      "site": "",
-      "gov": "https://newrepat.sfaa.gov.tw/home/pavs/product/detail/2c90e4c76e7cc273016e7cc3b9550f8e",
-      "govOnly": false,
-      "vend": true,
-      "vlabel": "",
-      "unk": true,
-      "license": "",
-      "warranty": ""
-    },
-    {
       "id": "必翔::TE-889XLSN 電動代步車(有車罩/無車罩)",
       "brand": "必翔",
       "type": "其他／未標示車身尺寸",
