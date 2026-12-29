@@ -58,13 +58,6 @@
           "detail": "同號或明列尺寸家族；實際版本與配置請再確認",
           "main": true,
           "status": "readable"
-        },
-        {
-          "url": "https://www.kaineng.com.tw/products/00010",
-          "label": "販售商：詢問供應",
-          "detail": "僅供詢問；庫存、配送臺東與費用待確認",
-          "main": true,
-          "status": "readable"
         }
       ],
       "notes": [
@@ -240,9 +233,9 @@
           "status": "readable"
         },
         {
-          "url": "https://hymedical.com.tw/product/5610/",
-          "label": "販售商：詢問供應",
-          "detail": "僅供詢問；庫存、配送臺東與費用待確認",
+          "url": "https://www.novaortho.com.tw/uploads/jNyodoFwlxseHHDL.pdf",
+          "label": "原廠四點手杖說明書（含 5610）",
+          "detail": "第 1 頁確認最大荷重 100 公斤及十段調整；第 2 頁說明左右側調整方式。",
           "main": true,
           "status": "readable"
         }
@@ -333,13 +326,6 @@
           "url": "https://www.novaortho.com.tw/uploads/HxVMXOVueGogajuG.pdf#page=1",
           "label": "品牌原廠：S/M/L系列說明書",
           "detail": "同號或明列尺寸家族；實際版本與配置請再確認",
-          "main": true,
-          "status": "readable"
-        },
-        {
-          "url": "https://www.linecome.com.tw/products/gt1012y-t-gt1012a-t--gt1012t-t",
-          "label": "販售商：詢問供應",
-          "detail": "僅供詢問；庫存、配送臺東與費用待確認",
           "main": true,
           "status": "readable"
         },

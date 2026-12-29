@@ -57,13 +57,8 @@
   put('光星 NOVA::AS-RF 調整活動型手動輪椅','AS-RF',np+'106','座寬 28–52 公分（每 2 公分）；座深 34／39／45／51 公分，非任意組合','依配置核對原廠尺寸','後輪位置、背高與座深有配置選項','');
   put('光星 NOVA::AS(01) 調整活動型手動輪椅','AS(01)',np+'4','座寬 34–52 公分（每 2 公分）；座深 39／45／51 公分，非任意組合','依配置核對原廠尺寸','後輪快拆，可調車架與座椅','');
   put('光星 NOVA::NOVARC 擺位型輪椅','NOVARC','https://www.novaortho.com.tw/uploads/pMdbQLEnCmgjKNgO.pdf#page=16','座寬 30–42、座深 30–46 公分（每 2 公分一級）','車寬＝座寬＋20 公分；以已裝配的實車確認','空中傾倒 -4–49°、仰躺 0–30°（原廠表列；依配置）','100 公斤');
-  var ps='https://www.pshc.com.tw/goods.php?id=';
-  put('必翔::PH-164 輕便手動輪椅','PH-164',ps+'322','品牌該版表列座寬 39 公分；座深待確認','表列收折寬 28 公分；整車寬待確認','','');
-  put('必翔::PH-164F 輕便手動輪椅','PH-164F',ps+'327','品牌該版表列座寬 35.5 公分；座深待確認','表列收折寬 28 公分；整車寬待確認','','');
-  put('必翔::PH-188 快拆兩用型輪椅','PH-188',ps+'339','原廠官網寫座寬 46 公分；座深待確認','收折寬 38 公分；整車寬待確認','','');
-  put('必翔::PH-168 快拆兩用型輪椅','PH-168','https://www.pshc.com.tw/mobile/goods.php?id=338','品牌該版表列座寬 42 公分；座深待確認','','','');
-  var dp='https://dayoumobility.com/product/';
-  function dt(name,model,path,seat,width,feat,load){put('大友 TiLite／Küschall::'+name,model,dp+path+'/',seat,width,feat,load,'臺灣代理同型號規格');}
+  var dp='https://dayoumobility.com/contact-us/';
+  function dt(name,model,path,seat,width,feat,load){put('大友 TiLite／Küschall::'+name,model,dp,seat,width,feat,load,'臺灣代理聯絡資訊（舊同型號頁已失效；不作規格證明）');}
   dt('TiLite AERO Z（鋁合金單管固定式）','AERO Z','tilite-aero-z','座寬、座深各 10–20 吋','固定車架，整車寬依訂單','鋁合金單管','標準版 120 公斤');
   dt('TiLite ZRA（鈦合金單管固定式）','ZRA','tilite-zra','座寬、座深各 10–20 吋','固定車架，整車寬依訂單','鈦合金單管','標準版 120 公斤；重裝版 136 公斤');
   dt('TiLite ZR（鈦合金單管固定式）','ZR','tilite-zr','座寬、座深各 10–20 吋','固定車架，整車寬依訂單','鈦合金單管','');

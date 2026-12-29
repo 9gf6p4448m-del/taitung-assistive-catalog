@@ -36,8 +36,8 @@
     ['弘采 Turn Table',{use:'系列含站式與坐式；先核對是哪一款',features:'不混用兩種轉向用途或尺寸',limit:'需分款核對實品厚度、上下防滑與承重'}],
     ['ZHCN2425',{use:'坐姿雙人操作移位墊',spec:'既有同型號資料列 65 × 47 × 50 公分',features:'有安全扣；不能從「雙人握把」推定提把總數',limit:'未核實最大承重及提把數'}],
     ['ZHCN2010',{use:'坐式旋轉坐墊',spec:'既有同型號登錄：43 × 38.5 公分、厚 2 公分',limit:'上下防滑未核實；不可當站式盤'}],
-    ['HA-4710',{use:'由照顧者抓握的移位腰帶',spec:'同型號資料列帶寬 14 公分，腰圍 28–54 吋',features:'原廠列 4 提把',limit:'接觸面及實際尺寸仍須核對；不是抬起人體的吊具'}],
-    ['HA-4770',{use:'站立轉向用轉盤，不是旋轉坐墊',spec:'同型號資料列直徑 40.5、厚 1.7 公分',features:'同型號資料列底面止滑；兩面止滑仍需確認',limit:'不可只以厚度判定符合補助'}],
+    ['HA-4710',{use:'移位腰帶',spec:'帶寬、腰圍及承重還沒查到，請向廠商確認',features:'提把數還沒查到，請向廠商確認',limit:'接觸面及尺寸需再確認；不可用於吊起人體'}],
+    ['HA-4770',{use:'移位轉盤；使用姿勢需再確認',spec:'直徑、厚度、承重還沒查到，請向廠商確認',features:'上下接觸面防滑還沒查到，請向廠商確認',limit:'不可單靠名稱判定符合補助'}],
     ['豪紳 翻身移位輔助墊',{use:'人力翻身移位輔助墊',spec:'原廠列 6 拉環與產品承載 200 公斤',features:'數值不是照顧者可抬重量，也不表示可接移位機',limit:'原廠未列尺寸；操作人數和是否適用由專業人員評估'}],
     ['Handy Tube',{use:'管狀減阻滑布；不是移位機吊帶',features:'同系列有不同尺寸，既有政府登錄未辨識版本',limit:'沒有完整型號前，不套用其他尺寸或臥姿補助'}],
     ['TAITUNG 移位滑墊',{use:'A700701 長版躺式移位滑墊',spec:'政府登錄寫 180 × 50 公分；其他來源沒寫尺寸',features:'TAITUNG 是品名片段，不代表臺東現貨',limit:'需核實實物與供應'}]
@@ -87,10 +87,10 @@
       e.links.push({url:'https://www.gumt.com.tw/products/102',label:'原廠系列頁',main:false,status:'readable',detail:'同頁含多款；請核對型號，不是現貨證明'});
   });
   cat.brands['天群 EZ-GO'].url='https://www.gumt.com.tw/products/102';
-  cat.brands['強生醫療'].url='https://www.just4u.tw/';
-  cat.brands['樂齡生活代理品牌'].url='https://www.ez66.com.tw/';
-  cat.brands['日華國際 感恩使者'].url='https://www.zuhua.com.tw/';
-  cat.brands['長陽國際 OO生活輔具'].url='https://www.ourobligation.com.tw/';
+  cat.brands['強生醫療'].url='';
+  cat.brands['樂齡生活代理品牌'].url='';
+  cat.brands['日華國際 感恩使者'].url='';
+  cat.brands['長陽國際 OO生活輔具'].url='';
   cat.footerNote='分類、來源連結與比較欄更新：2026-12-11。保留同款已知資料；未核實的尺寸、實品配置及臺東供應請先詢問。';
   cat.subtitle='先分清是站著換方向、坐著換座位，還是躺著翻身／過床，再挑輔具。';
   var labels=AT_QUICK_PICK.labels.transfer;

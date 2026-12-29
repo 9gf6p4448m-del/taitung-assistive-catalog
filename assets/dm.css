@@ -216,3 +216,28 @@ html{scroll-padding-top:110px;scroll-padding-bottom:calc(var(--nav-h) + 20px)}
 footer .muted,footer small,footer [class*="note"]{color:#f3dccb}
 @media(min-width:900px) and (min-height:521px){body{padding-bottom:calc(var(--nav-h) + 40px)}}
 .action,.btn{text-wrap:balance}
+
+
+/* M02: comparison content is a semantic field-by-field list on compact screens.
+   The native table remains unchanged on desktop; exactly one view is exposed. */
+.compare-mobile{display:none}
+html.dm-compare-page{scroll-padding-top:16px;scroll-padding-bottom:16px}
+html.dm-compare-page body{padding-bottom:0}
+html.dm-compare-page .head{position:static}
+html.dm-compare-page .dm-bottom-nav{position:static;left:auto;right:auto;bottom:auto;transform:none;margin:0 auto;width:min(100%,560px);border-radius:18px}
+@media(max-width:599px){
+ html.dm-compare-page main{padding-inline:clamp(12px,3vw,20px)}
+ html.dm-compare-page .head-inner,html.dm-compare-page .head a{min-width:0;overflow-wrap:anywhere}
+ html.dm-compare-page .font-ctl button{max-width:100%}
+ html.dm-compare-page .line-link,html.dm-compare-page .action{max-width:100%;overflow-wrap:anywhere}
+ html.dm-compare-page .dm-bottom-nav a{min-width:0;overflow-wrap:anywhere}
+ .compare{display:none}
+ .compare-mobile{display:block;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+ .compare-mobile .compare-caption{color:var(--quiet);margin:.35em 0 .6em}
+ .compare-field{border:1px solid var(--rule);border-radius:12px;background:var(--card);padding:10px 12px;margin:0 0 12px;min-width:0}
+ .compare-field h2{margin:0;padding:.24em 0 .28em;font-size:1.2rem;line-height:1.35;color:var(--ink)}
+ .compare-field dl{margin:0}
+ .compare-field dl>div{padding:.36em 0;border-top:1px solid var(--rule)}
+ .compare-field dt{color:var(--quiet);font-weight:700;font-size:1rem;line-height:1.45;margin:0 0 .12em}
+ .compare-field dd{margin:0;line-height:1.55}
+}

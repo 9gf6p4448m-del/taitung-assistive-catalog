@@ -61,14 +61,7 @@
           "status": "readable"
         },
         {
-          "url": "https://www.teng-huis.com.tw/product-385.html",
-          "label": "販售商：詢問供應",
-          "detail": "不是現貨或臺東服務確認",
-          "main": true,
-          "status": "readable"
-        },
-        {
-          "url": "https://www.pshc.com.tw/mobile/goods.php?id=663-TE-888iX",
+          "url": "https://www.pihsiang.com.tw/?p=2549",
           "label": "品牌商城分類與規格",
           "detail": "中型分類；同頁重量標示不一致，未直接採用",
           "main": false,
@@ -122,9 +115,7 @@
       "summary": "原廠同號四輪電動代步車；尺寸分類不等於適用、摺疊或補助認定。",
       "feats": [],
       "dispFeats": [
-        "品牌資料：長1400 × 寬600 mm",
-        "品牌資料載重136 kg；旋轉座椅",
-        "品牌表列總重105 kg，實際版本須確認"
+        "尺寸、載重、配置與重量還沒查到，請向廠商確認"
       ],
       "optFeats": [],
       "ltc": "",
@@ -139,8 +130,8 @@
       "ltcPlain": "長照一般電動代步車EC12限租賃；本筆未核實為該給付型號，不因產品類型自動符合。",
       "disPlain": "身障電動代步車須先評估及核定，不能從中型、大型或車寬自行判定；本筆未逐款核實給付資格。",
       "codeText": "產品類型供查找；補助制度請另看說明並先詢問核定。",
-      "url": "https://www.pshc.com.tw/goods.php?id=221",
-      "site": "https://www.pshc.com.tw/goods.php?id=221",
+      "url": "",
+      "site": "",
       "gov": "",
       "govOnly": false,
       "vend": true,
@@ -165,16 +156,9 @@
       "checkedAt": "2026-12-09",
       "links": [
         {
-          "url": "https://www.pshc.com.tw/goods.php?id=221",
+          "url": "",
           "label": "品牌官方：規格／照片",
           "detail": "同號產品；版本與配置請確認",
-          "main": true,
-          "status": "readable"
-        },
-        {
-          "url": "https://www.teng-huis.com.tw/product-146.html",
-          "label": "販售商：詢問供應",
-          "detail": "不是現貨或臺東服務確認",
           "main": true,
           "status": "readable"
         }
@@ -211,7 +195,7 @@
       "weight": "105 kg（品牌表列總重；是否含電池及版本請確認）",
       "payload": "136 kg（品牌表列）",
       "turn": "待確認；不是用車長推算",
-      "url": "https://www.pshc.com.tw/goods.php?id=221"
+      "url": ""
     }
   }
 ];

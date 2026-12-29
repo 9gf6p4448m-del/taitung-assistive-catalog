@@ -2,7 +2,7 @@
 'use strict';
 const best='https://tw.bestcare-md.com/?product/', th='https://www.theralife.com.tw/', yao='https://www.yao-hong.com.tw/product/';
 const moliftManual='https://www.etac.com/globalassets/inriver-never-delete-this/resources/document/usermanual/bm09299.pdf#page=15';
-const strong='https://www.just4u.tw/products/';
+const strong='';
 const pads='https://www.padstaiwan.com/h/ProductDetail?key=779882251622&productId=';
 const ltc='https://1966.gov.tw/LTC/cp-6453-69940-207.html';
 const dis='https://law.moj.gov.tw/LawClass/LawGetFile.ashx?FileId=0000326887&lan=C';
@@ -34,7 +34,7 @@ const rows=[
  ['RgoSling Ambulating Vest','sling',strong+'molift-rgosling-ambulating-vest','','步行訓練用背心，非一般全身移位吊帶','training'],
  ['YH207-3','electric',yao+'162','150 公斤（原廠標示 ±10 公斤）','底座電動開合，寬 64–88 公分（±5%）','included','座式吊帶 1 組'],
  ['YH207-4','electric',yao+'746','','擔架式，含磅秤；磅秤量程不是移位機承重','included','擔架式吊帶，原廠標示 185 × 87 公分（±5%）'],
- ['Raiser Pro','stand','https://www.just4u.tw/products/molift-raiser-pro','','人力站立平台；助起帶不是懸吊移位機吊帶'],
+ ['Raiser Pro','stand','','','人力站立平台；助起帶不是懸吊移位機吊帶'],
  ['SL-GPH483','sling',best+'37.html','180 公斤','高背全身軟布；原廠列 4 個掛點'],
  ['SL-UMH833','sling',best+'36.html','180 公斤','高背全身透水網布；原廠列 8 個掛點'],
  ['SL-YPH400','sling',best+'38.html','220 公斤','高背乘車吊帶','pair']
@@ -85,17 +85,22 @@ function subsidy(p){
 function facts(p){const x=get(p);return fields.map(([k,f])=>[k,f(x)]);}
 function sources(p){
  const x=get(p);if(!x)return [];
- const a=[{url:x.url,label:x.flag==='overseas'?'看海外原廠同型號頁（臺灣配置另核）':/padstaiwan|noliftpolicy|just4u/.test(x.url)?'看臺灣品牌／代理同型號資料':'看原廠同型號規格與照片'}];
+ const a=[{url:x.url==='molift-rgosling-toilet'?'https://www.etac.com/products/patient-handling/slings/molift-rgosling-toilet-highback/':x.url==='molift-rgosling-ambulating-vest'?'https://www.etac.com/products/patient-handling/slings/molift-rgosling-ambulating-vest/':x.url,label:x.flag==='overseas'?'看海外原廠同型號頁（臺灣配置另核）':/padstaiwan|noliftpolicy|just4u/.test(x.url)?'看臺灣品牌／代理同型號資料':'看原廠同型號規格與照片'}];
  if(x.flag==='pair'&&x.kind!=='sling')a.push({url:best+'38.html',label:'核對原廠吊帶配對'});
  if(x.flag==='overseas')a.push({url:'https://www.bestcarellc.com/wp-content/uploads/2024/05/OM_PL400H_PL400HE-20211104.pdf',label:'看海外原廠 PL400H／PL400HE 手冊'});
  if(x.flag==='molift')a.push({url:moliftManual,label:'核對 Molift 原廠手冊的吊帶版本'});
+ if(x.model==='RgoSling Toilet')a.push({url:'https://www.etac.com/products/patient-handling/molift-rgosling-toilet-lowback/',label:'看原廠 LowBack 版（配置另核）'});
  if(x.model==='RgoSling MediumBack')a.push({url:'https://www.etac.com/products/patient-handling/slings/molift-rgosling-mediumback-padded/',label:'查原廠 Padded 版尺寸及料號'});
  if(p.gov&&!root.AT_HOIST_REVIEW.oldLicense(p))a.push({url:p.gov,label:'看輔具資源入口網同型號登錄'});
- return a;
+ const valid=a.filter(x=>/^https?:\/\//.test(x.url||''));
+ const ev=root.AT_CATALOG_EVIDENCE?.get?.(p)?.links||[];
+ const exact=ev.filter(x=>x.main&&/^https?:\/\//.test(x.url||'')).map(x=>({url:x.url,label:x.label}));
+ if(root.AT_GAP_V74?.withdrawn?.(p))return [...exact,...valid.filter(x=>/\.gov\.tw\//.test(x.url))].filter((x,i,a)=>a.findIndex(v=>v.url===x.url)===i);
+ return [...valid,...exact].filter((x,i,a)=>a.findIndex(v=>v.url===x.url)===i);
 }
 function copy(p){
  const x=get(p);
- return [status(x),'請核對：實機完整型號／版本、吊架或接頭、吊帶料號／尺寸，以及原廠確認的整組承重。','規格來源：'+x.url];
+ return [status(x),'請核對：實機完整型號／版本、吊架或接頭、吊帶料號／尺寸，以及原廠確認的整組承重。','規格來源：'+(sources(p)[0]?.url||'尚未查到同型號原廠資料')];
 }
 root.AT_DM_HOIST={get, extras, label, status, pairing, facts, lookup, subsidy, sources, copy, types, opts, ltc, dis, safety};
 })(window);

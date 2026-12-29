@@ -1,7 +1,7 @@
 (function(root){
 'use strict';
 const old=root.AT_CATEGORIES.scooter.items, records=new Map(), extra=[];
-const ct='https://www.chienti.com.tw/webls-zh-tw/product-', kg='https://www.karma.com.tw/featured_item/', ps='https://www.pshc.com.tw/';
+const ct='https://www.chienti.com.tw/webls-zh-tw/product-', kg='https://www.karma.com.tw/featured_item/';
 const ltc='https://1966.gov.tw/LTC/cp-6453-69940-207.html';
 const dis='https://law.moj.gov.tw/LawClass/LawGetFile.ashx?FileId=0000326887&lan=C';
 const noteBase='量門淨寬、走道和轉角；整車寬、轉彎半徑、迴轉直徑與倒車迴轉寬度不是同一項。收合尺寸不代表能由一人抬上車。';
@@ -39,18 +39,18 @@ c('HS-925',[1590,690,1275],1800,100,136,'12 V／50 Ah ×2','35 公里',{wheel:3,
 const karmaDealer={kind:'康揚列出的臺東電動指定經銷及維修點（品牌級）',url:kg.replace('featured_item/','store-6/')};
 add('康揚','KS-747.2',kg+'ks-747-2tw/',{wheel:4,className:'',dim:'133–180 × 67–69 × 110–134 公分',stow:'原廠表列收合 133 × 67 × 59.5 公分；不是便攜整車摺疊分類',turn:'最小迴轉半徑 157.5 公分；倒車迴轉寬度 183 公分',mass:'109.6 公斤（不含電池 79 公斤）',load:135,battery:'12 V／50 Ah ×2',range:'42 公里',detail:'可旋轉座椅。型號後綴與不同電池方案不能混用。',disClaim:true,dealer:karmaDealer});
 add('康揚','KS-646.2',kg+'ks-646-2tw/',{wheel:4,className:'',dim:'131.5–156.5 × 62.5–67.5 × 115–134 公分',stow:'原廠表列收合 120.5 × 62.5 × 88.5 公分；原廠另列可拆座椅，不等於便攜折疊車',turn:'最小迴轉半徑 139 公分；倒車迴轉寬度 172 公分',mass:'92.7 公斤（不含電池 71.3 公斤）',load:135,battery:'12 V／36 Ah ×2',range:'35 公里',detail:'可拆式旋轉座椅；不要與 KS-646TW 混用。',disClaim:true,dealer:karmaDealer});
-function b(m,id,d,load,b,r,mass,o={}){
- add('必翔',m,ps+(o.desktop?'':'mobile/')+'goods.php?id='+id,{wheel:4,dim:d,mass,load,battery:b,range:r,...o});
+function b(m,url,d,load,b,r,mass,o={}){
+ add('必翔',m,url,{wheel:4,dim:d,mass,load,battery:b,range:r,...o});
 }
-b('TE-SL7-4',58,'105 × 54.8 × 89 公分',113,'12 V／10 Ah ×2','8–10 公里','35 公斤（原廠總重）',{flags:['fold','battery'],className:'摺疊款',stow:'可摺疊、電池快拆；未核到收合三邊尺寸'});
-b('TE-FS4',59,'110 × 58 × 88 公分',91,'磷酸鐵鋰 24 V／10 Ah','15–18 公里','35 公斤（原廠總重）',{flags:['fold'],className:'摺疊款',stow:'可摺疊；未核到收合三邊尺寸',detail:'只採磷酸鐵鋰款；不套其他電池版本。'});
-b('TE-889DXD',65,'140 × 95 × 100 公分',159,'12 V／36 Ah ×4','45–48 公里','141 公斤（原廠總重）',{desktop:true,className:'雙人座',dual:true,detail:'原廠列為雙人座；非身障項次 30 的單人使用規格。'});
-b('TE-889XLSN',56,'143 × 68 × 130 公分',225,'12 V／75 Ah ×2','63 公里','147 公斤（原廠總重）',{suffix:'（原廠表列配置）',className:'大型（原廠分類）',detail:'原廠未獨立給出加車罩後的外尺寸與重量；不要把表列配置當作含罩尺寸。'});
-b('TE-888N',603,'125 × 65 × 112 公分',136,'12 V／36 Ah ×2','40 公里','82 公斤（原廠總重）',{className:'中型（原廠分類）',suffix:'（T 型／P 型把手）',detail:'兩頁所列車體尺寸及電池相同；握把形式不同。',links:[{url:ps+'mobile/goods.php?id=51',label:'核對原廠 P 型把手版本'}]});
-b('TE-889N',50,'130 × 58 × 113 公分',136,'12 V／36 Ah ×2','40 公里','85 公斤（原廠總重）',{className:'大型（原廠分類）',suffix:'（P 型把手）',custom:true,detail:'品牌頁只核到 P 型把手；不拿這筆補舊型錄 T 型把手。'});
-b('TE-J-9',53,'125 × 68 公分；高度未列',136,'12 V／50 Ah ×2','42 公里','',{className:'大型（原廠分類）',detail:'原廠列多向旋轉座椅；此頁未核到總高及車重。'});
-b('TE-888iX',663,'125 × 60 × 120 公分',136,'12 V／36 Ah ×2 或 12 V／50 Ah ×2','36 Ah：26–30 公里；50 Ah：26–32 公里','同頁總重有 87／93 公斤與 77 公斤不同標示，暫不採單一車重',{className:'中型（原廠分類）',detail:'兩種標示電池的里程分開，請問實品配置及含電池總重。'});
-b('TE-9AS',221,'140 × 60 × 136 公分',136,'12 V／50 Ah ×2','35–38 公里','105 公斤（原廠總重）',{className:'大型（原廠分類）',detail:'可旋轉座椅，無段式調整把手。'});
+b('TE-SL7-4','https://www.pihsiang.com.tw/?p=2311','97 × 54.8 公分；高度還沒查到，請向廠商確認',113,'12 V／10 Ah ×2','8–10 公里','',{flags:['fold','battery'],className:'摺疊款',stow:'可摺疊、電池快拆；收合尺寸還沒查到，請向廠商確認',detail:'原廠列總長 970 mm；不同通路版本尺寸曾不同，實品高度、輪胎版本請向廠商確認。'});
+b('TE-FS4','','','', '', '', '',{className:'',wheel:undefined,detail:'本型號的尺寸、載重、輪數、收折、電池與續航還沒查到，請向廠商確認。'});
+b('TE-889DXD','https://www.pihsiang.com.tw/?p=2676','140 × 95 公分；高度還沒查到，請向廠商確認',159,'12 V／36 Ah ×4','45–48 公里','',{className:'雙人座',dual:true,detail:'原廠列為雙人座；非身障項次 30 的單人使用規格。'});
+b('TE-889XLSN','','','','','','',{suffix:'（原廠表列配置）',wheel:undefined,detail:'實際車罩、尺寸、輪數、載重與電池版本還沒查到，請向廠商確認。'});
+b('TE-888N','','','','','','',{suffix:'（T 型／P 型把手）',wheel:undefined,detail:'T 型與 P 型把手的實際配置與規格還沒查到，請向廠商確認。'});
+b('TE-889N','','','','','','',{suffix:'（P 型把手）',custom:true,wheel:undefined,detail:'P 型把手版本規格還沒查到，請向廠商確認；不可套到 T 型把手。'});
+b('TE-J-9','','','','','','',{wheel:undefined,detail:'本型號的尺寸、載重、輪數與電池還沒查到，請向廠商確認。'});
+b('TE-888iX','https://www.pihsiang.com.tw/?p=2549','125 × 60 公分；高度還沒查到，請向廠商確認',136,'12 V／36 Ah ×2 或 12 V／50 Ah ×2','36 Ah：26–30 公里；50 Ah：還沒查到，請向廠商確認','',{className:'中型',detail:'50 Ah 續航曾有不同資料，實品電池版本、續航與總重還沒查到，請向廠商確認。'});
+b('TE-9AS','','','','','','',{wheel:undefined,detail:'本型號的尺寸、載重、輪數與電池還沒查到，請向廠商確認。'});
 
 const portal=root.AT_PORTAL_COVERAGE?.scooter||{};
 for(const id of Object.keys(portal)){if(!records.has(id))records.set(id,{...portal[id],id,regOnly:true,load:'',dim:'',turn:'',flags:[]});}
@@ -58,11 +58,11 @@ const pending='尚未核對';
 function get(p){return records.get(p.id);}
 function matches(p,w,how){const x=get(p);return !!x&&(!w||String(x.wheel)===w)&&(!how||(how==='turn'?!!x.turn:x.flags?.includes(how)));}
 const filled=x=>!!(x&&x.id&&window.AT_GAP_V74?.filled?.({id:x.id}));
-function label(x){return x.regOnly?(filled(x)?'入口網登錄｜規格已補查原廠資料':'僅入口網登錄｜還沒查到原廠規格'):x.wheel+' 輪'+(x.className?'｜'+x.className:'');}
+function label(x){return x.regOnly?(filled(x)?'入口網登錄｜規格已補查原廠資料':'僅入口網登錄｜還沒查到原廠規格'):(x.wheel?x.wheel+' 輪':'輪數還沒查到，請向廠商確認')+(x.className?'｜'+x.className:'');}
 function facts(p){const x=get(p);
  if(x.regOnly)return keys.map((k,i)=>[k,i===keys.length-1?(filled(x)?'輔具資源入口網有登錄這款；上方規格是補查的原廠資料（見規格出處）。選購前請用精確型號向廠商確認電池版本與實際配置。':'輔具資源入口網有登錄這款，本站還沒查到原廠規格；請用精確型號向廠商或輔具中心確認尺寸、迴轉與電池。'):pending]);
- return [label(x),x.dim,x.stow||'未核到整車可折或可拆搬運資料',x.turn||'未核到原廠此版本的迴轉數值',
- (x.mass?x.mass+'；':'車重未列；')+'最大載重 '+x.load+' 公斤',x.battery+'；'+x.range+priceLabel,
+ return [label(x),x.dim||pending,x.stow||'未核到整車可折或可拆搬運資料',x.turn||'未核到原廠此版本的迴轉數值',
+ x.load?(x.mass?x.mass+'；':'車重未列；')+'最大載重 '+x.load+' 公斤':pending,x.battery&&x.range?x.battery+'；'+x.range+priceLabel:pending,
  x.detail||'請核對實際車身與電池版本。'].map((v,i)=>[keys[i],v]);
 }
 function subsidy(p){const x=get(p);
@@ -70,7 +70,7 @@ function subsidy(p){const x=get(p);
  return (x.wheel===3?[['還要確認','三輪款能不能申請補助，請帶型號先問臺東縣輔具資源中心或承辦。']]:[]).concat([['長照 EC12｜電動代步車',x.wheel===3?'限租賃；可能不適用：本款是三輪，長照 EC12 能不能租這款請問個管員或承辦；本站未確認本型號在臺東可租。':x.dual?'限租賃；本款為雙人座，是否可依個別情況提供請問承辦。':'限租賃；還沒查到此款兩前輪內側距，也還沒確認臺東有沒有特約廠商，請先問輔具中心。'],
  ['身障項次 30｜電動代步車',x.dual?'本款為雙人座，不符本項單人使用規定。':x.wheel===3?'可能不適用：身障項次 30 以四輪為原則，本款是三輪。':x.disClaim?'原廠列為身障補助品項；前輪內側距與個人核定仍須確認。':'未核到此版本完整規格證據；先評估及核定，不以車寬或相似款推定。']]);
 }
-function sources(p){const x=get(p);if(x.regOnly)return [x.url,...(x.links||[])].map((url,i)=>({url,label:'看輔具資源入口網的同型號登錄'+(i?'（第 '+(i+1)+' 筆）':'')}));return [{url:x.url,label:'看原廠同型號規格與照片'},...(x.links||[])];}
-function copy(p){return (window.AT_GAP_V74?window.AT_GAP_V74.facts(facts(p),p,'scooter'):facts(p)).map(([k,v])=>k+'：'+v).concat([(get(p).regOnly?'入口網登錄：':'原廠資料：')+get(p).url,'詢問時請確認前輪胎內側距、所選電池版本與使用空間。']);}
+function sources(p){const x=get(p);if(x.regOnly)return [x.url,...(x.links||[])].map((url,i)=>({url,label:'看輔具資源入口網的同型號登錄'+(i?'（第 '+(i+1)+' 筆）':'')}));return [...(x.url?[{url:x.url,label:'看原廠同型號規格與照片'}]:[]),...(x.links||[])];}
+function copy(p){return (window.AT_GAP_V74?window.AT_GAP_V74.facts(facts(p),p,'scooter'):facts(p)).map(([k,v])=>k+'：'+v).concat([...(get(p).url?[(get(p).regOnly?'入口網登錄：':'原廠資料：')+get(p).url]:[]),'詢問時請確認前輪胎內側距、所選電池版本與使用空間。']);}
 root.AT_DM_SCOOTER={extra,get,facts,sources,copy,subsidy,label,matches,handling,wheels,noteBase,condition,ltc,dis};
 })(window);

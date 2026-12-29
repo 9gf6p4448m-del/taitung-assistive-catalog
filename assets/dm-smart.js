@@ -26,7 +26,7 @@ const tr={
 };
 const originals={
  142:[['看康揚原廠硬體說明','https://www.karma.com.tw/iseat-faq-hardware/']],
- 144:[['看原廠 Tack GPS Plus 比較','https://www.tackgps.app/zh/pages/tack-at-a-glance']],
+ 144:[['看原廠 Tack GPS Plus 比較','']],
  'sfaa-smart::4bc1e2b49ff927f601a031c8a29302da':[['看原廠 ED1000 沖澡款','https://www.osmile.com.tw/ED1000bath.php']],
  'sfaa-smart::4bc1e2b49be9195a019cb19bd68d7b69':[['看原廠系列（非此款料號證明）','https://www.vistatec.com.tw/solution_detail/17/']]
 };

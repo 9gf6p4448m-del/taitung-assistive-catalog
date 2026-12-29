@@ -65,8 +65,8 @@ for(const [model,v,w,cur,old] of rohoSpecs){
   note:(w===9?'臺灣原廠量尺表把座面寬 40 公分列到 9 顆範圍；這不是坐墊寬 40 公分。':'此料號為 8 顆寬；別把 8 顆版和 9 顆版當同尺寸。')+'同料號登錄與現行系列高度不同，先核實品。',
   l:low?'':'EG04',d:low?'':'116',govExact:true});
 }
-addNew('雃博／ROHO','ROHO SC','ROHO SC 單區氣囊坐墊',wellell+'Singlecompartment',{kind:'single',sz:'原廠有寬深對照表；座面寬 39.5–43.9 公分是原廠查找區間，不等於坐墊寬度',sizes:[],h:'5.5、8.5 或 10.5 公分（依版本）',operation:hand+' 一個連通氣室。',note:'原廠本頁補助問答混列其他系列，不把它當這款的補助證明。'});
-addNew('雃博／ROHO','ROHO CS','ROHO CS 廓形四區氣囊坐墊',wellell+'Contourselect',{kind:'multi',sz:'寬 36.5–62.5、深 38.5–51.5 公分（系列範圍，不是可任意配對）',sizes:[],h:'5.5–10.5 公分（輪廓氣囊）',operation:hand+' 可調四區。',note:'原廠本頁補助問答混列其他系列，不直接沿用。'});
+addNew('雃博／ROHO','ROHO SC','ROHO SC 單區氣囊坐墊',wellell+'Singlecompartment',{kind:'single',sz:'寬深依系列內實際型號，需核對原廠尺寸表；臺灣版實際尺寸還要確認',sizes:[],h:'5.5、8.5 或 10.5 公分（依版本）',operation:hand+' 一個連通氣室。',note:'原廠本頁補助問答混列其他系列，不把它當這款的補助證明。'});
+addNew('雃博／ROHO','ROHO CS','ROHO CS 廓形四區氣囊坐墊',wellell+'Contourselect',{kind:'multi',sz:'國際原廠型錄：寬 36.5–62.5、深 38.5–51.5 公分（系列選項範圍，不可任意配對；臺灣供應尺寸需確認）',sizes:[],h:'5.5–10.5 公分（輪廓氣囊）',operation:hand+' 可調四區。',note:'原廠本頁補助問答混列其他系列，不直接沿用。',links:[{url:'https://permobilwebcdn.azureedge.net/media/sc1pb32p/roho_contour-select-cushion.pdf#page=1',label:'看國際原廠系列尺寸表（臺灣供應需確認）'}]});
 const ar=sourceItem('TS-AR55 / TS-AR85');
 for(const [model,h,z] of [['TS-AR55','5.5','兩區'],['TS-AR85','8.5','四區']]){
  addNew(ar.brand,model,model+' '+z+'橡膠氣囊坐墊',ar.site,{kind:'multi',sz:baseSize+'（同型號入口網）',sizes:['40','45'],h:h+' 公分',operation:hand+' '+rubber+'；可切換連通與分區。',note:'40 × 40 與 45 × 40 分別為 64、72 顆；詢問請帶完整尺寸料號。',l:'EG04',d:'116',gov:ar.gov,links:[third(tnCatalog+encodeURIComponent('DM-AR55AR85-4540-分區型.pdf'))]});

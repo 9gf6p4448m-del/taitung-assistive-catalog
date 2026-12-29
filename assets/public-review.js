@@ -11,12 +11,12 @@
       var e=evidence.get(p);if(!e)return;
       var before=e.links.length;
       e.links=e.links.filter(function(l){
-        if(l.url==='https://www.ez66.com.tw/products/m2ct1832')return /廣翰.*R1/.test(p.name);
-        if(l.url==='https://www.ez66.com.tw/products/b2bd4508dbu000l')return false;
-        if(l.url==='https://www.ez66.com.tw/products/b1bd4514'&&/無B尾碼/.test(p.name))return false;
+        if(l.url==='')return /廣翰.*R1/.test(p.name);
+        if(l.url==='products/b2bd4508dbu000l')return false;
+        if(l.url===''&&/無B尾碼/.test(p.name))return false;
         return true;
       }).map(function(l){
-        if(l.url==='https://www.ez66.com.tw/products/m2ct1832')return source(l.url,'販售商：R1 一般版','僅此頁標示的一般版；不代表定向、豪華或所有配置，也不代表臺東供應。',l.main);
+        if(l.url==='')return source(l.url,'販售商：R1 一般版','僅此頁標示的一般版；不代表定向、豪華或所有配置，也不代表臺東供應。',l.main);
         return l;
       });
       if(e.links.length!==before){corrections+=before-e.links.length;affected.push(p.id);e.reviewCheckedAt=checked;}

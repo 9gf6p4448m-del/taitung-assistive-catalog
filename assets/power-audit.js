@@ -1,6 +1,8 @@
 (function(){
 
   var registry={
+  "必翔::888WA 電動輪椅":["888WA","https://newrepat.sfaa.gov.tw/home/pavs/product/detail/2c90e4c76e7cc273016e7cc3b9590f98"],
+  "必翔::888WNLL 電動輪椅":["888WNLL","https://newrepat.sfaa.gov.tw/home/pavs/product/detail/2c90e4c76e7cc273016e7cc3b9580f97"],
   "維順 Heartway::P23C 電動輪椅": [
     "P23C",
     "https://newrepat.sfaa.gov.tw/home/pavs/product/detail/2c90e4c76e7cc273016e7cc3b80c0d5d"

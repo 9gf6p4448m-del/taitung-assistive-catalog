@@ -67,7 +67,7 @@ window.AT_CATEGORIES.scooter = {
       "url": "https://www.chienti.com.tw/webls-zh-tw/product.html"
     },
     "必翔": {
-      "url": "https://www.pshc.com.tw/"
+      "url": "https://www.pihsiang.com.tw/"
     }
   },
   "brandOrder": [

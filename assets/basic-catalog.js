@@ -62,13 +62,6 @@
           "status": "readable"
         },
         {
-          "url": "https://ulhouse.com.tw/product/8700eb/",
-          "label": "販售商：詢問供應",
-          "detail": "僅供詢問；庫存、配送臺東與費用待確認",
-          "main": true,
-          "status": "readable"
-        },
-        {
           "url": "https://www.novaortho.com.tw/uploads/HqaIepZyHUlIPnJl.pdf#page=1",
           "label": "原廠同號說明書",
           "detail": "鐵製椅架與防滑腳墊；非實品驗收",
@@ -166,13 +159,6 @@
           "detail": "同號產品；請核對實際版本與配備",
           "main": true,
           "status": "readable"
-        },
-        {
-          "url": "https://www.kaineng.com.tw/products/00008",
-          "label": "販售商：詢問供應",
-          "detail": "僅供詢問；庫存、配送臺東與費用待確認",
-          "main": true,
-          "status": "readable"
         }
       ],
       "notes": [
@@ -263,13 +249,6 @@
           "url": "https://www.yao-hong.com.tw/product/223",
           "label": "品牌原廠：規格／照片",
           "detail": "同號產品；請核對實際版本與配備",
-          "main": true,
-          "status": "readable"
-        },
-        {
-          "url": "https://newhome.tw/product-detail.php?arg=Z0JGU2dNRnVKK0NHb0Y5a3hxbHErUT09",
-          "label": "販售商：詢問供應",
-          "detail": "僅供詢問；庫存、配送臺東與費用待確認",
           "main": true,
           "status": "readable"
         }
@@ -366,13 +345,6 @@
           "detail": "同號產品；請核對實際版本與配備",
           "main": true,
           "status": "readable"
-        },
-        {
-          "url": "https://www.linecome.com.tw/products/karma-cane-03",
-          "label": "販售商：詢問供應",
-          "detail": "僅供詢問；庫存、配送臺東與費用待確認",
-          "main": true,
-          "status": "readable"
         }
       ],
       "notes": [
@@ -452,13 +424,6 @@
           "detail": "同號產品；請核對實際版本與配備",
           "main": true,
           "status": "readable"
-        },
-        {
-          "url": "https://www.linecome.com.tw/products/yh127",
-          "label": "販售商：詢問供應",
-          "detail": "僅供詢問；庫存、配送臺東與費用待確認",
-          "main": true,
-          "status": "readable"
         }
       ],
       "notes": [
@@ -496,7 +461,7 @@
       "dispFeats": [
         "鋁製腋下拐，分S／M／L尺寸",
         "腳管高度可調",
-        "原廠S／M／L身高範圍指使用者身高，不是杖長"
+        "原廠列 S／M／L 三種尺寸（未說明量法），杖長及適用身高還沒查到，請向廠商確認"
       ],
       "optFeats": [],
       "ltc": "",
@@ -536,13 +501,6 @@
           "url": "https://www.yao-hong.com.tw/product/266",
           "label": "品牌原廠：規格／照片",
           "detail": "同號產品；請核對實際版本與配備",
-          "main": true,
-          "status": "readable"
-        },
-        {
-          "url": "https://hymedical.com.tw/product/yh128/",
-          "label": "販售商：詢問供應",
-          "detail": "僅供詢問；庫存、配送臺東與費用待確認",
           "main": true,
           "status": "readable"
         }
@@ -625,13 +583,6 @@
           "detail": "同號產品；請核對實際版本與配備",
           "main": true,
           "status": "readable"
-        },
-        {
-          "url": "https://hymedical.com.tw/product/7752/",
-          "label": "販售商：詢問供應",
-          "detail": "僅供詢問；庫存、配送臺東與費用待確認",
-          "main": true,
-          "status": "readable"
         }
       ],
       "notes": [
@@ -712,13 +663,6 @@
           "detail": "同號產品；請核對實際版本與配備",
           "main": true,
           "status": "readable"
-        },
-        {
-          "url": "https://hymedical.com.tw/product/nova-4081/",
-          "label": "販售商：詢問供應",
-          "detail": "僅供詢問；庫存、配送臺東與費用待確認",
-          "main": true,
-          "status": "readable"
         }
       ],
       "notes": [
@@ -796,13 +740,6 @@
           "url": "https://www.yao-hong.com.tw/product/263",
           "label": "品牌原廠：規格／照片",
           "detail": "同號產品；請核對實際版本與配備",
-          "main": true,
-          "status": "readable"
-        },
-        {
-          "url": "https://www.linecome.com.tw/products/yh129",
-          "label": "販售商：詢問供應",
-          "detail": "僅供詢問；庫存、配送臺東與費用待確認",
           "main": true,
           "status": "readable"
         }

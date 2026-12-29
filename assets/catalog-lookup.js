@@ -28,6 +28,10 @@
     [/祥巽|輪昇|sanction/i,'祥巽 輪昇 sanction wheelrise'],
     [/必翔|pihsiang/i,'必翔 pihsiang']
   ];
+  // 原廠同款產品頁 https://www.hengshen-tw.com/product_1510041.html
+  function verifiedModel(p) {
+    return p.id==='居家企業::恆伸有靠背洗澡椅-藍綠色'?'ER50002':'';
+  }
   function makeIndex(categories,names) {
     var items=[];
     Object.keys(categories).forEach(function(k){
@@ -36,9 +40,9 @@
         var shown=window.AT_BRAND_SHOW?window.AT_BRAND_SHOW(p.brand):p.brand;var brand=[p.brand,shown!==p.brand?shown:'',p.officialVendor].filter(Boolean).join(' ');
         var identity=brand+' '+p.name;
         var brandKeys=[brand].concat(aliases.filter(function(a){return a[0].test(identity);}).map(function(a){return a[1];}));
-        var models=[p.model,p.registry].concat(p.searchAliases||[],modelCodes(p.name)).filter(Boolean);
+        var models=[verifiedModel(p),p.model,p.registry].concat(p.searchAliases||[],modelCodes(p.name)).filter(Boolean);
         var fields=[p.name].concat(brandKeys,models,[p.type]).filter(Boolean);
-        items.push({id:p.id,catKey:k,category:names[k]||c.tabLabel||c.heading,brand:shown,name:p.name,model:p.model||'',old:!!p.govOnly,
+        items.push({id:p.id,catKey:k,category:names[k]||c.tabLabel||c.heading,brand:shown,name:p.name,model:verifiedModel(p)||p.model||'',old:!!p.govOnly,
           keys:fields.map(compact),brandKeys:brandKeys.map(compact),names:[p.name].map(compact),models:models.map(compact)});
       });
     });
@@ -108,5 +112,5 @@
       b.addEventListener('click',function(){input.value=b.textContent.trim();form.requestSubmit();});
     });
   }
-  root.AT_CATALOG_LOOKUP={makeIndex:makeIndex,search:search,mount:mount,returnFocus:returnFocus};
+  root.AT_CATALOG_LOOKUP={verifiedModel:verifiedModel,makeIndex:makeIndex,search:search,mount:mount,returnFocus:returnFocus};
 })(window);

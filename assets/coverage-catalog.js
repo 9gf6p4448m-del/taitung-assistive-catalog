@@ -61,13 +61,6 @@
           "detail": "同號產品；實際配置請確認",
           "main": true,
           "status": "readable"
-        },
-        {
-          "url": "https://www.uryard.com.tw/products/er50005",
-          "label": "販售商：詢問供應",
-          "detail": "僅供詢問；庫存、配送臺東與費用待確認",
-          "main": true,
-          "status": "readable"
         }
       ],
       "notes": [
@@ -165,13 +158,6 @@
           "url": "https://www.yao-hong.com.tw/product/227",
           "label": "品牌原廠：規格／照片",
           "detail": "同號產品；實際配置請確認",
-          "main": true,
-          "status": "readable"
-        },
-        {
-          "url": "https://hymedical.com.tw/product/yh122-1/",
-          "label": "販售商：詢問供應",
-          "detail": "僅供詢問；庫存、配送臺東與費用待確認",
           "main": true,
           "status": "readable"
         }

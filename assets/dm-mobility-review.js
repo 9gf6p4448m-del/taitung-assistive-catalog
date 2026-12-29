@@ -559,24 +559,7 @@ window.AT_DM_MOBILITY_REVIEW={
     "label": "",
     "basis": "photo"
   },
-  "台灣製造與其他入口網品牌::日華 ZHCN2201 健步車（散步購物車）": {
-    "k": "cart",
-    "flags": [
-      "F",
-      "S",
-      "B"
-    ],
-    "fields": [
-      "",
-      "",
-      "",
-      "原廠列有煞車；操控與駐車方式未核對",
-      "115 公斤（原廠列耐重）"
-    ],
-    "note": "日華把 ZHCN2201-Move X2 定位為散步購物車，不與 Move-X 混用。",
-    "url": "https://zuhua.com.tw/page/product/show.aspx?lang=TW&num=230",
-    "label": "看原廠同型號資料"
-  },
+  "台灣製造與其他入口網品牌::日華 ZHCN2201 健步車（散步購物車）": {"k":"cart","flags":[],"fields":["","","","",""],"note":"品名為散步購物車，具體規格與煞車方式請向廠商確認。","url":"","label":"同型號規格還沒查到"},
   "台灣製造與其他入口網品牌::艾品 B+B-CAPERO 四輪助行推車（含 IC-308／IC-408）": {
     "k": "four",
     "flags": [],
@@ -738,21 +721,5 @@ window.AT_DM_MOBILITY_REVIEW={
     "url": "https://www.novaortho.com.tw/product/122",
     "label": "看原廠同型號資料"
   },
-  "感恩使者::ZHCN1921-2 健步前兩輪助行器": {
-    "k": "two",
-    "flags": [
-      "H",
-      "F"
-    ],
-    "fields": [
-      "81–86 公分（圖示：地面至握把頂）",
-      "",
-      "",
-      "",
-      ""
-    ],
-    "note": "日華系列有多種前後腳配備；這筆僅指第 2 種前定向輪＋後止滑腳套。",
-    "url": "https://www.zuhua.com.tw/page/product/show.aspx?kind=69&lang=TW&num=247&page=1",
-    "label": "看原廠同型號資料"
-  }
+  "感恩使者::ZHCN1921-2 健步前兩輪助行器": {"k":"two","flags":[],"fields":["","","","",""],"note":"品名為前兩輪助行器，握把高度與實際配備請向廠商確認。","url":"","label":"同型號規格還沒查到"}
 };

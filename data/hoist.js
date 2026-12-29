@@ -8,7 +8,7 @@
     '耀宏儀器 YAHO': { url: 'https://www.yao-hong.com.tw/product-162' },
     '天群 Guldmann': { url: 'https://www.gumt.com.tw/products/display/guldmann' },
     '全能照護 Full-Care': { url: 'https://fullcare-tech.tw/product_detail.php?board_sid=00001' },
-    '強生醫療 Molift': { url: 'https://www.just4u.tw/products/molift-raiser-pro' },
+    '強生醫療 Molift': { url: '' },
     '普達康 Promedical': { url: 'https://www.promedical.com.tw/page/products_v2/tw/36/78/181/417' }
   };
 
@@ -553,7 +553,7 @@
       '官網明確標示「身障補助可申請 $15,000~30,000」（對應項次 55 移位機-人力型，10 年）',
       '官網標示「身障補助可申請 $15,000~30,000」',
       '2c90e4c76e7cc273016e7cc40b051801',
-      'https://www.just4u.tw/products/molift-raiser-pro',
+      '',
       '衛部醫器輸壹字第022452號',
       '官網與入口網未標示保固年限',
       '免電力人力操作，適合下肢尚有支撐能力之個案；官網另列有 Molift mover 180／Smart 150 等電動機型（尚未見於本次入口網）',

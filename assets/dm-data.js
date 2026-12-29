@@ -10,8 +10,8 @@ const front5={id:'光星 NOVA::4080 推推GO 5 前兩輪助行器',brand:'光星
 const frontRh={id:'感恩使者::ZHCN1921-2 健步前兩輪助行器',brand:'感恩使者',name:'ZHCN1921-2 健步前兩輪助行器',model:'ZHCN1921-2',type:'前兩輪助行器',searchAliases:['日華國際','感恩使者','ZHCN1921-2']};
 const extraItems={walker:[front5,frontRh],hoist:root.AT_DM_HOIST?.extras||[],transfer:root.AT_DM_TRANSFER?.extras||[],mattress:root.AT_DM_MATTRESS.extra,cushion:root.AT_DM_CUSHION.extra,scooter:root.AT_DM_SCOOTER.extra};
 const exact={
-  [frontRh.id]:{model:frontRh.model,url:'https://www.zuhua.com.tw/page/product/show.aspx?kind=69&lang=TW&num=247&page=1',label:'看臺灣進口商產品頁（選項 ②）',
-    manual:'https://www.zuhua.com.tw/upload/web/images/ZHCN1921/zhcn1921-%e5%81%a5%e6%ad%a5%e5%8a%a9%e8%a1%8c%e5%99%a8-2025_%e7%b6%b2%e8%b7%af%e4%b8%8a%e6%9e%b6%e7%94%a8dm_%e6%95%b4%e9%a0%81.jpg',
+  [frontRh.id]:{model:frontRh.model,url:'',label:'看臺灣進口商產品頁（選項 ②）',
+    manual:'upload/web/images/ZHCN1921/zhcn1921-%e5%81%a5%e6%ad%a5%e5%8a%a9%e8%a1%8c%e5%99%a8-2025_%e7%b6%b2%e8%b7%af%e4%b8%8a%e6%9e%b6%e7%94%a8dm_%e6%95%b4%e9%a0%81.jpg',
     manualLabel:'看進口商尺寸圖（選項 ②）',facts:['地面到握把頂 81–86 公分','前方兩個 5 吋定向輪；後方是橡膠止滑腳套','底部寬 52 公分、深 41 公分',''],
     note:'僅選項 ② ZHCN1921-2，採臺灣進口商 2025 尺寸圖；產品頁預設為另一個輪組，請切到選項 ②。'},
 
@@ -185,7 +185,7 @@ function sources(cat,p){
   if(!audit)return [];
   const links=[];
   if(spec)links.push({url:spec.url,label:spec.sourceType?'看'+spec.sourceType:/\.pdf(?:#|$)/i.test(spec.url)?'看原廠同型號手冊或型錄':'看原廠同型號產品頁'});
-  if(p.id==='光星 NOVA::Caneo RX 電動輪椅 收合型')links.push({url:oem+'/product/view/3',label:'看原廠同型號產品頁'});
+  if(p.id==='光星 NOVA::Caneo RX 電動輪椅 收合型')links.push({url:oem+'/uploads/lHMdbgnAqZvmGhqN.pdf#page=8',label:'看原廠同型號使用說明書'});
   const policy=root.AT_DM_POWER_POLICY.get(p);
   if(policy&&!links.some(s=>s.url===policy.url))links.push({url:policy.url,label:'看原廠型錄的補助分類'});
   if(reg)links.push({url:reg[1],label:'看輔具資源入口網的同型號登錄'});

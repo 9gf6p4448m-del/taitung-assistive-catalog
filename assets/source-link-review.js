@@ -15,7 +15,7 @@
   var reopened={
     'https://www.singa.com.tw/product/nuy418bf-b1/':/::NUY418BF\/B1 /,
     'https://www.singa.com.tw/product/ma1925m-m1/':/::MA1925M\/M1 /,
-    'https://www.redhealthtech.com/show-1240915.html':/::睿德 Balance Walker（MW-113）/
+    '':/::睿德 Balance Walker（MW-113）/
   };
   var nonModelIds={
     'https://newrepat.sfaa.gov.tw/home/pavs/product/detail/4bc1e2b48513d36301852ee8e752559c':'歷史 TiLite 系列登錄',
