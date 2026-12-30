@@ -380,3 +380,26 @@ footer{border-radius:0;background:#382920;margin-top:24px}
  html.dm-compare-page .compare-pair-card{padding:6px}
  html.dm-compare-page .compare-brief,html.dm-compare-page .compare-limit{margin-top:4px}
 }
+
+/* v111: selected links are actual navigations, not fake checkboxes. */
+.dm-selected-filters{margin:12px 0;padding:12px 14px;border:1px solid var(--line,#d3d8d2);border-radius:8px}
+.dm-selected-filters p{margin:0 0 8px;font-weight:700}
+.dm-filter-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.dm-filter-chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;max-width:100%;padding:6px 12px;border:1px solid #2c6056;border-radius:6px;background:#e7f2ec;color:#16483e;text-decoration:none;overflow-wrap:anywhere}
+.dm-filter-chip:focus-visible,.dm-filter [data-choice-key]:focus-visible{outline:3px solid #173e36;outline-offset:3px}
+.dm-filter [data-choice-selected="true"]::before{content:"✓";display:inline-block;margin-right:5px;font-weight:800}
+.dm-filter [data-choice-key]{min-height:44px}
+.dm-filter-count{font-weight:700;margin:0 0 12px;overflow-wrap:anywhere}
+.dm-filter-rule{margin:4px 0 8px}
+
+/* v112: search scope and source hierarchy (no device data changes). */
+.dm-search-scope{margin:14px 0 18px;padding:14px;border:1px solid #d7c7bb;border-radius:8px;background:#fff}
+.dm-search-scope h2{margin:0 0 6px;font-size:1.125rem}
+.dm-search-scope .actions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.dm-search-scope [data-search-cat],.dm-search-all{display:inline-flex;align-items:center;min-height:44px;max-width:100%;overflow-wrap:anywhere;padding:6px 10px}
+.dm-search-all{border-radius:6px;background:#e7f2ec;border:1px solid #2c6056;color:#16483e;font-weight:700}
+.dm-source-primary-lane[data-source-priority="product"] a,.dm-source-primary-lane[data-source-priority="image"] a{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
+.dm-license-details>summary{cursor:pointer;min-height:44px;padding:8px 0;font-weight:700;line-height:1.45;overflow-wrap:anywhere}
+.dm-license-notice>p{margin:0 0 4px}
+.dm-license-details:focus-within,.dm-search-scope a:focus-visible{outline-offset:3px}
+#dm-product-specs{scroll-margin-top:12px;margin-top:1rem}
