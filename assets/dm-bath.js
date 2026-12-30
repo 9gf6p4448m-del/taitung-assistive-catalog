@@ -16,11 +16,11 @@ const verifiedBath=new Set([
 ]);
 const wheels=[['none','無輪'],['wheeled','有輪']];
 const review=p=>root.AT_BATH_REVIEW.get(p);
-const info=p=>root.AT_BATH_INFO.info(p);
-function use(p){return p.type==='沐浴椅'?'shower':p.type==='純便盆椅'?'toilet':p.type==='便盆／沐浴兩用'?'dual':'';}
+const info=p=>{const a=root.AT_BATH_INFO.info(p), v=root.AT_GAP_V74?.bathProof?.(p);return v?.wheel?{...a,wheel:v.wheel}:a;};
+function use(p){const v=root.AT_GAP_V74?.bathProof?.(p);if(v?.use)return v.use;return p.type==='沐浴椅'?'shower':p.type==='純便盆椅'?'toilet':p.type==='便盆／沐浴兩用'?'dual':'';}
 const useLabel=p=>uses.find(([k])=>k===use(p))?.[1]||'用途待確認';
-function matchesUse(p,key){return !key|| (key==='wash'?verifiedBath.has(p.id):use(p)===key);}
-const useNote=p=>use(p)==='toilet'?'原廠未標示可洗澡':verifiedBath.has(p.id)?'原廠明示可沐浴':'沐浴用途待確認';
+function matchesUse(p,key){return !key|| (key==='wash'?(verifiedBath.has(p.id)||!!root.AT_GAP_V74?.bathProof?.(p)?.wash):use(p)===key);}
+const useNote=p=>use(p)==='toilet'?'原廠未標示可洗澡':(verifiedBath.has(p.id)||root.AT_GAP_V74?.bathProof?.(p)?.wash)?'原廠明示可沐浴':'沐浴用途待確認';
 
 const condition='有輪不等於符合身障 169；須至少 2 輪可鎖固，且配備骨盆帶。';
 function lookup(p){

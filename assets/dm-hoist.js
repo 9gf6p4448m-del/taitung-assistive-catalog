@@ -50,7 +50,7 @@ for(const [model,kind,url,load,detail,flag='',included=''] of rows){
  records.set(item.id,{id:item.id,model,kind,url,load,detail,flag,included});
 }
 const get=p=>records.get(p.id), fields=[['型式',x=>label(x)],['原廠標示承重（非整組）',x=>x.load||'此處未列；以原廠或銘牌為準'],['構造／配備',x=>x.detail],['吊帶配對資料',x=>status(x)]];
-function label(x){return x.kind==='sling'?'替換吊帶':types.find(([k])=>k===x.kind)[1];}
+function label(x){return x.flag==='training'?'站立／步態訓練背心':x.kind==='sling'?'替換吊帶':types.find(([k])=>k===x.kind)[1];}
 function status(x){
  if(x.flag==='molift')return '原廠手冊列 Smart 150 可搭配 MediumBack Padded（XS 至 XXL）及 MediumBack Net（XXS 至 XXL）。臺灣代理頁未分材質與料號，請核對實際版本及吊架。原廠料號可按版本與尺寸查表。';
  if(x.flag==='training')return '不同於全身懸吊移位吊帶；可以搭配哪幾台移位機，請向廠商確認。';

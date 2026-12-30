@@ -20,8 +20,8 @@ const preset={
  '光星 NOVA::STAR mini 收合式助步車':standardRoll(star),
  '光星 NOVA::STAR 收合式助步車':standardRoll(star),
  '光星 NOVA::R82 Crocodile 姿勢控制型助步車':{d:['47'],url:'https://www.novaortho.com.tw/product/148',note:'同型號可後拉，原廠列定向控制及單向防倒退／阻力調整。按實際配備評估。'},
- '光星 NOVA::friend 前臂支撐型助步車（姿勢控制型）':{l:['EB04'],d:['46','47'],url:'https://www.novaortho.com.tw/uploads/oVkKRRkvyLdHblgI.pdf',note:'原廠型錄列身障 47 或 46，依實品與評估對照，不是兩項都適用。'},
- '光星 NOVA::friend II 前臂支撐型助步車（姿勢控制型）':{l:['EB04'],d:['46','47'],url:'https://www.novaortho.com.tw/uploads/oVkKRRkvyLdHblgI.pdf#page=18',note:'原廠型錄列身障 47 或 46，依實品與評估對照，不是兩項都適用。'},
+ '光星 NOVA::friend 前臂支撐型助步車（姿勢控制型）':{l:['EB04'],d:['46','47'],url:'https://www.novaortho.com.tw/uploads/hbPVqzBZghLFApGP.pdf#page=2',note:'原廠型錄列身障 47 或 46，依實品與評估對照，不是兩項都適用。'},
+ '光星 NOVA::friend II 前臂支撐型助步車（姿勢控制型）':{l:['EB04'],d:['46','47'],url:'https://www.novaortho.com.tw/uploads/hbPVqzBZghLFApGP.pdf#page=2',note:'原廠型錄列身障 47 或 46，依實品與評估對照，不是兩項都適用。'},
  '光星 NOVA::R82 Mustang 軀幹支撐型步態訓練器':{d:['48'],url:'https://www.novaortho.com.tw/product/149',note:'臺灣原廠列胸部支撐，另有定向控制、單向防倒退／阻力調整、座椅及前臂支撐；須核對實配與評估。'}
 };
 function byRegex(s,r){return [...new Set((s.match(r)||[]).map(x=>x.padStart(2,'0')))];}

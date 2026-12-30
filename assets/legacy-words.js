@@ -1,5 +1,6 @@
 (function(){
   'use strict';
+  if(typeof document!=='undefined'&&document.body&&document.body.getAttribute('data-catalog-archive')==='safe')return;
   var G=window.AT_GAP_V74;if(!G||!G.words||typeof document==='undefined'||!document.body||typeof MutationObserver==='undefined')return;
 
   var NOTMAKER=/(^|\.)(wheelchair\.com\.tw|gothe\.tw|ezcare2525\.com\.tw|shopify\.com|fliphtml5\.com|yaozh\.com|neww\.tw|amazonaws\.com|line\.me|medicalexpo\.com|webnode\.tw|webnode\.page|just4u\.tw|ez66\.com\.tw|ez66\.com|momoshop\.com\.tw|pchome\.com\.tw|shopee\.tw|rakuten\.com\.tw)$|^shop\.(?!mayo-care\.)/;

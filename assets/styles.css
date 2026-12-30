@@ -693,3 +693,59 @@ html{scroll-padding-top:120px}
 @media(max-height:520px){.quick-nav{position:static}html{scroll-padding-top:16px}}
 
 footer .muted,footer small,footer [class*="note"]{color:#f3dccb}
+
+/* v96 | 臺東輔具中心的暖橘、米白與深棕語彙；電子型錄獨立識別。 */
+:root {
+ --bg:#fff9ef; --card:#fff; --ink:#30241d; --mute:#5a4b41;
+ --line:#d8c7b5; --main:#903e24; --main-soft:#fae8d9;
+ --text-orange:#933a20; --orange:#e87536; --blue:#15566c;
+ --shadow:none;
+}
+body{background:var(--bg);font-size:1.125rem;line-height:1.65;font-variant-numeric:tabular-nums}
+header{margin:0;border-radius:0;box-shadow:none;border-top:5px solid var(--orange);border-bottom:1px solid var(--line);padding:16px 24px}
+header h1{font-size:clamp(1.35rem,4.5vw,1.7rem);line-height:1.25;overflow-wrap:anywhere}
+header h1::before{background-color:var(--main)}
+.head-inner,main{max-width:1120px}
+.head-inner>div{min-width:0}
+.font-ctl{gap:4px}
+.fbtn{min-height:44px;min-width:44px;border-radius:8px;border-color:#a88d79;background:#fff;color:var(--ink)}
+.fbtn[aria-pressed="true"],.btn-inline.pri{background:var(--main);border-color:var(--main)}
+.quick-nav{position:static;margin:0;border:0;border-bottom:1px solid var(--line);background:#fff}
+.quick-nav-inner{max-width:1120px;gap:8px;padding:8px 24px}
+.quick-nav a,#all-categories{border:1px solid transparent;min-height:44px;padding:8px 12px;border-radius:6px;background:transparent;color:var(--main)}
+body[data-view="home"] #all-categories{background:var(--main-soft)}
+main{padding:24px}
+#dm-model-home{margin:0 0 24px;border:1px solid var(--line);border-left:5px solid var(--orange);padding:20px 24px;background:#fff;border-radius:8px;box-shadow:none}
+#dm-model-home h2,#category-picker h2{font-size:1.55rem;color:var(--ink);line-height:1.35}
+#dm-model-home p,.category-intro{color:var(--mute);margin:6px 0 12px}
+.catalog-lookup-controls{max-width:100%;gap:8px}
+#dm-model-home-q{flex:1 1 15rem;width:auto;min-width:0;border:1px solid #a88d79;border-radius:8px;background:#fff}
+.catalog-lookup-controls button{flex:0 0 auto;min-height:48px;border-radius:8px}
+.catalog-home-types{gap:12px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.catalog-home-types a{border-color:var(--line);border-radius:8px;box-shadow:none;min-height:100px;padding:12px;gap:12px;align-items:center}
+.catalog-home-types a::after{font-size:1.4rem}
+.catalog-home-types .dm-ico{width:44px;height:44px;border-radius:8px}
+.catalog-home-types .home-type-text strong{font-size:1.2rem}
+.catalog-home-types .home-type-text span{font-size:1rem;line-height:1.5}
+#taitung-next.catalog-official,.home-ask,#contact.help{border-radius:8px;box-shadow:none;margin:24px 0;padding:16px;background:#fff}
+.home-ask{border-top:3px solid var(--orange);gap:8px}
+.home-ask-call{background:var(--main);border-radius:8px}
+.home-ask-link{color:var(--main)}
+.prior-catalog{margin-top:32px}
+footer{border-radius:0;background:#382920;color:#fff8ed}
+:focus-visible{outline:3px solid #155e75;outline-offset:3px}
+html{scroll-padding-top:16px}
+@media(max-width:850px){.catalog-home-types{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){
+ header{padding:12px 16px;margin:0}
+ header h1::before{width:32px;height:32px}
+ .head-inner{gap:8px}
+ .font-ctl span{font-size:.95rem}
+ .quick-nav-inner{padding:4px 12px;gap:4px}
+ .quick-nav a,#all-categories{font-size:1rem;padding:6px 8px}
+ main{padding:16px}
+ #dm-model-home{padding:16px;margin-bottom:24px}
+ .catalog-home-types{grid-template-columns:minmax(0,1fr);gap:8px}
+ .catalog-home-types a{min-height:68px;padding:10px 12px}
+ .catalog-lookup-controls button{flex:1 0 auto}
+}

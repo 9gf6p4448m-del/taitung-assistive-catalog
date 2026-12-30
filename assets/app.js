@@ -1,4 +1,6 @@
 (function(){
+  // Public index routes legacy URLs through the safe identity-only controller.
+  if(typeof document!=="undefined"&&document.body&&document.body.getAttribute("data-catalog-archive")==="safe")return;
   var SAVED_KEY='at_saved_v1';
   var LEGACY_KEY='wheelchair_saved_v1';
   var FONT_KEY='wheelchair_font_v1';

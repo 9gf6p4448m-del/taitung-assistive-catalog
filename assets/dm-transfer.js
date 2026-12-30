@@ -23,7 +23,6 @@ const specs=[
  ['EZ-900／EZ-910','belt','seat stand','','EZ-900：107 × 16；EZ-910：128 × 16 公分','協助者抓握；含胯下帶的 B 版是其他型號','b','提把數及接觸面仍需核對。'],
  ['EZ-510','board','seat','','76 × 25 × 1 公分（±3%）；約 1.4 公斤','弧形坐姿移位板；背面有防滑墊；原廠最大承重 130 公斤（移位間距小於 30 公分），間距小於 20 公分時 150 公斤；台灣製','p','標稱厚度在 1 公分邊界，請核對實品厚度。'],
  ['豪紳 翻身移位輔助墊','turn','bed','https://asiatic.com.tw/product/positioning-bed-pad/','','原廠列 6 個拉環，作翻身及人力移位；原廠對照人力移位吊帶','h','原廠承載數值不是照顧者可抬重量；不可自行接到移位機。'],
- ['EZ-950','turn','bed',ez+'EZ-950','160 × 35 公分（±3%）','原廠列床上翻身用途','','不因可翻身就當成可搬運或可接移位機的吊帶。'],
  ['EZ-251','slide','seat','','','天群列短版滑布（A 款）','a','仍須核對同型號尺寸與低摩擦結構。'],
  ['EZ-221','long','lateral','','展開 172 × 70 公分（±3%）','天群列長版滑布','d','標稱長度含公差，實品是否至少 170 公分須核對。'],
  ['EZ-150','slide','','','','天群列短版硬式滑墊（A 款）','','原廠標示不直接當成符合；未核實本款適用姿勢，不放入床椅捷徑。'],
@@ -57,7 +56,7 @@ for(const [model,kind,use,url,size,detail,codes,check,oldName] of specs){
  if(records.has(p.id))throw Error('重複移位輔具 '+p.id);
  records.set(p.id,{model,kind,use:use.split(' ').filter(Boolean),url,size,detail,codes,check,oldName});
 }
-const get=p=>records.get(p.id);
+const get=p=>{const old=records.get(p.id);const v=root.AT_GAP_V74?.transferHoistProof?.(p);return old&&v?{...old,kind:v.kind||old.kind,use:v.use||old.use}:old;};
 const label=x=>types.find(([k])=>k===x.kind)[1];
 function lookup(p){
  const rules=Array.from(get(p)?.codes||'',k=>criteria[k]);
